@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qotd-usecase
+  namespace: qotd-load
+  labels:
+    app: qotd
+    tier: load
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: qotd-usecase
+  template:
+    metadata:
+      labels:
+        app: qotd-usecase
+    spec:
+      containers:
+        - name: main
+          image: registry.gitlab.com/quote-of-the-day/qotd-usecase-generator:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 3012
+              protocol: TCP
+          env:
+            - name: LOCAL_LOGGING
+              value: "false"
+            - name: QOTD_WEB_HOST
+              value: "http://qotd-web-qotd.apps.sabine-okd.coc-ibm.com/"
+            - name: QOTD_WEB_SVC
+              value: "http://qotd-web-svc-qotd.apps.sabine-okd.coc-ibm.com/"
+            - name: QOTD_QUOTE_HOST
+              value: "http://qotd-quote-qotd.apps.sabine-okd.coc-ibm.com/"
+            - name: QUOTE_SVC_HOST
+              value: "http://qotd-quote-svc-qotd.apps.sabine-okd.coc-ibm.com/"
+            - name: QOTD_AUTHOR_HOST
+              value: "http://qotd-author-qotd.apps.sabine-okd.coc-ibm.com/"
+            - name: QOTD_AUTHOR_SVC
+              value: "http://qotd-author-svc-qotd.apps.sabine-okd.coc-ibm.com/"
+            - name: QOTD_IMAGE_HOST
+              value: "http://qotd-image-qotd.apps.sabine-okd.coc-ibm.com/"
+            - name: QOTD_IMAGE_SVC
+              value: "http://qotd-image-svc-qotd.apps.sabine-okd.coc-ibm.com/"
+            - name: QOTD_RATING_HOST
+              value: "http://qotd-rating-qotd.apps.sabine-okd.coc-ibm.com/"
+            - name: QOTD_RATING_SVC
+              value: "http://qotd-rating-svc-qotd.apps.sabine-okd.coc-ibm.com/"
+            - name: QOTD_PDF_HOST
+              value: "http://qotd-pdf-qotd.apps.sabine-okd.coc-ibm.com/"
+            - name: QOTD_PDF_SVC
+              value: "http://qotd-pdf-svc-qotd.apps.sabine-okd.coc-ibm.com/"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qotd-usecase
+  namespace: qotd-load
+  labels:
+    app: qotd
+    tier: load
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3012
+      targetPort: 3012
+      protocol: TCP
+      name: http
+  selector:
+    app: qotd-usecase
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: qotd-usecase
+  namespace: qotd-load
+  labels:
+    app: qotd
+    tier: load
+spec:
+  path: /
+  to:
+    kind: Service
+    name: qotd-usecase
+  port:
+    targetPort: http
+  tls:
+    termination: edge
