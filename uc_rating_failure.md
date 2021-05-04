@@ -10,7 +10,7 @@ WARNING - memory checksum doesn't match {{WORD}}`
 Where `{{WORD}}` is a randomly generated word.  An example of such a log entry might be:
 
 ```
-WARNING - memory checksum doesn't match lorum`
+WARNING - memory checksum doesn't match lorum
 ```
 Then there is a pause for 100 seconds.
 

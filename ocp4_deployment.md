@@ -20,7 +20,7 @@ oc adm policy add-scc-to-user anyuid -z default
 3. Run the `oc create -f` command on all the files in the `k8s` directory of this repository.  If you have cloned this repository, you can just run the following command from the top of the project.
 
 ```shell
-oc create -f k8s/app/
+oc create -f k8s/
 ```
 
 You should see a confirmation of the creation of the new resources.
