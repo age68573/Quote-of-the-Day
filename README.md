@@ -10,9 +10,13 @@ The application itself is very simple.  Navigate to the home page and you will b
 
 Some of the authors bio's and pictures don't exist and these will result in errors added to the log.  This is expected, and part of the overall function of the app.
 
+In addition to the application itself there is a load generator and anomaly generator (both metadata driven), that is expected to be deployed with the application.  It is preferred to deploy these applications to a separate namespace, so that is easier to isolate demo application activity and logs.
+
 ## Installation
 
+This application does not have a helm chart (yet), nor has an operator been written for kubernetes deployments.  Therefore you will need to manually deploy the components directly from yaml files.
 
+[Deploy to OpenShift 4.x](ocp4_deployment.md)
 
 ## Service Architecture
 
@@ -58,12 +62,12 @@ In all of the scenarios there is an optional delay after executing each step.  T
 
 The following are the load use cases:
 
-- [Daily Quote](daily.md)
-- [Random Quote](random.md)
-- [Author Daily](author_daily.md)
-- [Author Random](author_random.md)
-- [PDF Daily](pdf_daily.md)
-- [PDF Random](pdf_random.md)
+- [Daily Quote](uc_daily.md)
+- [Random Quote](uc_random.md)
+- [Author Daily](uc_author_daily.md)
+- [Author Random](uc_author_random.md)
+- [PDF Daily](uc_pdf_daily.md)
+- [PDF Random](uc_pdf_random.md)
 
 
 
