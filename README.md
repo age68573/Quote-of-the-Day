@@ -10,6 +10,10 @@ The application itself is very simple.  Navigate to the home page and you will b
 
 Some of the authors bio's and pictures don't exist and these will result in errors added to the log.  This is expected, and part of the overall function of the app.
 
+## Installation
+
+
+
 ## Service Architecture
 
 The QotD application is spread out over 6 services and one database, as shown in teh figure below.  The "ratings db" is conceptual, the actual implementation for the ratings service is just a random number generator - in some ways truer to life.   
