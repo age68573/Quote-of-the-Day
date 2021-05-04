@@ -1,6 +1,6 @@
 # Load Use Case: PDF of Daily Quote
 
-This use case is a simple extension of the daily use case.  After navigating to the home page, and waiting for 3 seconds (nominally), the browser navigates the PDF link.  This will request a newly generated PDF from the PDF component. The PDF component directly accesses the quote component to get the text of the quote, and the author name.
+This use case is a simple extension of the daily use case.  After navigating to the home page, and waiting for 2 seconds (nominally), the browser navigates the PDF link.  This will request a newly generated PDF from the PDF component. The PDF component directly accesses the quote component to get the text of the quote, and the author name.
 
 ```plantuml
 @startuml
@@ -8,12 +8,12 @@ browser -> web: GET /
 web -> quote: GET /daily
 web -> rating: GET /rating/:id
 browser -> web: GET /images/pdf.png
-browser -> browser: pause 3s
+browser -> browser: pause 2s
 browser -> web: GET /random
 web -> quote: GET /random
 web -> rating: GET /rating/:id
 browser -> web: GET /images/pdf.png
-web -> web: pause 3s
+web -> web: pause 1s
 browser -> web: GET /pdf/:id
 web -> pdf: GET /pdf/:id
 pdf -> quote: GET /quote/:id
@@ -75,3 +75,35 @@ pdf
 [334013] Building PDF for Nelson Goodman quote.
 [334013] Quote PDF provided for quote 432.
 ```
+
+## Source
+
+```json
+{
+    "id": "pdf_random",
+    "name": "PDF from random quote",
+    "description": "This use case navigates to the QotD home page, then clicks on the link to view a Random quote.  Then requests a pdf of the quote.",
+    "type": "normal",
+    "steps": [
+        {
+            "name": "Navigate to home page",
+            "type": "url",
+            "service": "web",
+            "nominal_delay": 2000
+        },
+        {
+            "name": "Navigate to Random quote",
+            "type": "url_from_anchor",
+            "anchor": "random_link",
+            "nominal_delay": 1000
+        },
+        {
+            "name": "Request PDF",
+            "type": "url_from_anchor",
+            "anchor": "pdf_link"
+        }
+
+    ]
+}
+```
+

@@ -63,3 +63,29 @@ image
 [868221] Image request id: 203
 [868221] Image supplied id: 203
 ```
+
+## Source
+
+```json
+{
+    "id": "daily",
+    "name": "Daily Author Bio",
+    "description": "This use case navigates to the QotD home page, then clicks on the link to view the biography about the author.",
+    "type": "normal",
+    "steps": [
+        {
+            "name": "Navigate to home page",
+            "type": "url",
+            "service": "web",
+            "nominal_delay": 3000
+        },
+        {
+            "name": "Request PDF",
+            "type": "url_from_anchor",
+            "anchor": "pdf_link",
+            "ignore_page": true,
+            "nominal_delay": 3000
+        }
+    ]
+}
+```

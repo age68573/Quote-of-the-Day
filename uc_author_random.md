@@ -84,3 +84,35 @@ image
 [223727] Image request id: 270
 [223727] Image supplied id: 270
 ```
+
+## Source
+
+```json
+{
+    "id": "author_random",
+    "name": "Random Author Bio",
+    "description": "This use case navigates to the QotD home page, then clicks on the link to view a Random quote.  Then follows the link to the biography about the author.",
+    "type": "normal",
+    "steps": [
+        {
+            "name": "Navigate to home page",
+            "type": "url",
+            "service": "web",
+            "nominal_delay": 3000
+        },
+        {
+            "name": "Navigate to Random quote",
+            "type": "url_from_anchor",
+            "anchor": "random_link",
+            "nominal_delay": 3000
+        },
+        {
+            "name": "View Author bio",
+            "type": "url_from_anchor",
+            "anchor": "author_link",
+            "nominal_delay": 3000
+        }
+
+    ]
+}
+```

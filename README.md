@@ -6,7 +6,7 @@ The Quote of the Day (QotD) application is demonstration microservice applicatio
 
 The application itself is very simple.  Navigate to the home page and you will be greeted with a quote from a famous (our nearly famous) person that has been selected for the current day of the year.  The quotes come from a database of over 500 quotes, and have been categorized by genre. Each quote is rated (with a banner of stars). The user can then optionaly request a new random quote, or request the quote in PDF form.  Finally the user can click on the authors link to get a short biography and picture (graciously obtained from wikipedia).
 
-![home page](images/home_page.png){: .shadow}
+![home page](images/home_page.png)
 
 Some of the authors bio's and pictures don't exist and these will result in errors added to the log.  This is expected, and part of the overall function of the app.
 
@@ -22,7 +22,7 @@ This application does not have a helm chart (yet), nor has an operator been writ
 
 The QotD application is spread out over 6 services and one database, as shown in teh figure below.  The "ratings db" is conceptual, the actual implementation for the ratings service is just a random number generator - in some ways truer to life.   
 
-![Service dependencies overview](images/service-dependencies.png){: .shadow}
+![Service dependencies overview](images/service-dependencies.png)
 
 The arrows in the diagram indicate a dependency, or more specifically they represent a call from the one component to another.  All calls in the outward function of this application are HTTP REST (GET) calls.
 
@@ -73,10 +73,7 @@ The following are the load use cases:
 
 ## Anomaly Scenarios
 
-Ratings Memory Failure
+More involved scenarios can be defined and run against the application, with the ability to manipulate the metrics, response time and introduce new log entries.  The following scenarios have been pre-defined.  Future releases of this application (assuming anyone uses it), will make it much easier to define your own scenarios and add it to the Use Case generator application.
 
-Author missing:  
+- [Ratings Memory Failure](uc_rating_failure.md)
 
-author/29
-author/4582
-author/8159

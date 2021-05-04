@@ -55,3 +55,28 @@ rating
 [662725] Ratings request, id: 4
 [662725] The monkey's dart hit the 7
 ```
+
+## Source
+
+```json
+{
+    "id": "random",
+    "name": "Random Quote",
+    "description": "This use case navigates to the QotD home page, then selects a random quote.",
+    "type": "normal",
+    "steps": [
+        {
+            "name": "Navigate to home page",
+            "type": "url",
+            "service": "web",
+            "nominal_delay": 3000
+        },
+        {
+            "name": "Navigate to Random quote",
+            "type": "url_from_anchor",
+            "anchor": "random_link",
+            "nominal_delay": 3000
+        }
+    ]
+}
+```

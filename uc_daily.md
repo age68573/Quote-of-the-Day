@@ -38,3 +38,22 @@ rating
 [641069] Ratings request, id: 124
 [641069] The monkey's dart hit the 8
 ```
+
+## Source
+
+```json
+{
+    "id": "daily",
+    "name": "Daily Quote",
+    "description": "This use case simply navigates to the QotD home page.",
+    "type": "normal",
+    "steps": [
+        {
+            "name": "Navigate to home page",
+            "type": "url",
+            "service": "web",
+            "nominal_delay": 3000
+        }
+    ]
+}
+```

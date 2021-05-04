@@ -65,7 +65,7 @@ route.route.openshift.io/qotd-web created
 route.route.openshift.io/qotd-web-svc created
 ```
 
-4. With the application deployed you will need to determine the actual URLs that the services and service helpers have exposed. These need to be used in teh environment variables of the load and use case (anomaly) applications.
+4. With the application deployed you will need to determine the actual URLs that the services and service helpers have exposed. These need to be used in the environment variables of the load and use case (anomaly) applications.
 
 
 5. Once you've updated the deployment yaml files, you can create the resources on your cluster.
