@@ -21,7 +21,7 @@ oc adm policy add-scc-to-user anyuid -z default
 3. Run the `oc create -f` command on all the files in the `k8s` directory of this repository.  If you have cloned this repository, you can just run the following command from the top of the project.
 
 ```shell
-oc create -f k8s/
+oc create -f k8s/app/
 ```
 
 You should see a confirmation of the creation of the new resources.
@@ -39,9 +39,6 @@ service/qotd-image created
 service/qotd-image-svc created
 route.route.openshift.io/qotd-image created
 route.route.openshift.io/qotd-image-svc created
-deployment.apps/qotd-load created
-service/qotd-load created
-route.route.openshift.io/qotd-load created
 deployment.apps/qotd-pdf created
 configmap/qotd-pdf-factory-settings created
 service/qotd-pdf created
@@ -60,9 +57,6 @@ service/qotd-rating created
 service/qotd-rating-svc created
 route.route.openshift.io/qotd-rating created
 route.route.openshift.io/qotd-rating-svc created
-deployment.apps/qotd-usecase created
-service/qotd-usecase created
-route.route.openshift.io/qotd-usecase created
 deployment.apps/qotd-web created
 configmap/qotd-web-factory-settings created
 service/qotd-web created
@@ -71,3 +65,22 @@ route.route.openshift.io/qotd-web created
 route.route.openshift.io/qotd-web-svc created
 ```
 
+4. With the application deployed you will need to determine the actual URLs that the services and service helpers have exposed. These need to be used in teh environment variables of the load and use case (anomaly) applications.
+
+
+5. Once you've updated the deployment yaml files, you can create the resources on your cluster.
+
+```shell
+oc create -f k8s/load/
+```
+
+The output of this command will look something like:
+
+```
+deployment.apps/qotd-load created
+service/qotd-load created
+route.route.openshift.io/qotd-load created
+deployment.apps/qotd-usecase created
+service/qotd-usecase created
+route.route.openshift.io/qotd-usecase created
+```
