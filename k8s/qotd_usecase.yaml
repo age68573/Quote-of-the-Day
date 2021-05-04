@@ -27,27 +27,27 @@ spec:
           env:
             - name: LOCAL_LOGGING
               value: "false"
-            - name: QOTD_WEB
+            - name: QOTD_WEB_HOST
               value: "qotd-web.qotd.svc.cluster.local:3000"
             - name: QOTD_WEB_SVC
               value: "qotd-web-svc.qotd.svc.cluster.local:8080"
-            - name: QOTD_QUOTE
+            - name: QOTD_QUOTE_HOST
               value: "qotd-quote.qotd.svc.cluster.local:3001"
             - name: QOTD_QUOTE_SVC
               value: "qotd-quote-svc.qotd.svc.cluster.local:3001"
-            - name: QOTD_AUTHOR
+            - name: QOTD_AUTHOR_HOST
               value: "qotd-author.qotd.svc.cluster.local:3002"
             - name: QOTD_AUTHOR_SVC
               value: "qotd-author-svc.qotd.svc.cluster.local:3001"
-            - name: QOTD_IMAGE
+            - name: QOTD_IMAGE_HOST
               value: "qotd-image.qotd.svc.cluster.local:3003"
             - name: QOTD_IMAGE_SVC
               value: "qotd-image-svc.qotd.svc.cluster.local:3003"
-            - name: QOTD_RATING
+            - name: QOTD_RATING_HOST
               value: "qotd-rating.qotd.svc.cluster.local:3004"
             - name: QOTD_RATING_SVC
               value: "qotd-rating-svc.qotd.svc.cluster.local:3004"
-            - name: QOTD_PDF
+            - name: QOTD_PDF_HOST
               value: "qotd-pdf.qotd.svc.cluster.local:3005"
             - name: QOTD_PDF_SVC
               value: "qotd-pdf-svc.qotd.svc.cluster.local:3005"
