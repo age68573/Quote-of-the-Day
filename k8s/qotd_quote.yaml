@@ -97,37 +97,3 @@ spec:
       name: svc
   selector:
     app: qotd-quote
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-quote
-labels:
-    app: qotd
-    tier: api
-spec:
-  subdomain: ''
-  to:
-    kind: Service
-    name: qotd-quote
-    weight: 100
-  port:
-    targetPort: http
-  wildcardPolicy: None
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-quote-svc
-  labels:
-    app: qotd
-    tier: api
-spec:
-  subdomain: ''
-  to:
-    kind: Service
-    name: qotd-quote-svc
-    weight: 100
-  port:
-    targetPort: svc
-  wildcardPolicy: None

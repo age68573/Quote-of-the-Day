@@ -90,37 +90,4 @@ spec:
       name: svc
   selector:
     app: qotd-rating
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-rating
-  labels:
-    app: qotd
-    tier: api
-spec:
-  subdomain: ''
-  to:
-    kind: Service
-    name: qotd-rating
-    weight: 100
-  port:
-    targetPort: http
-  wildcardPolicy: None
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-rating-svc
-  labels:
-    app: qotd
-    tier: api
-spec:
-  subdomain: ''
-  to:
-    kind: Service
-    name: qotd-rating-svc
-    weight: 100
-  port:
-    targetPort: svc
-  wildcardPolicy: None
+

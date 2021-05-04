@@ -42,10 +42,8 @@ spec:
               value: "false"
             - name: ENABLE_INSTANA
               value: "true"
-            - name: IMAGE_SVC_HOST
-              value: "qotd-image.qotd.svc.cluster.local"
-            - name: IMAGE_SVC_PORT
-              value: "3003"
+            - name: IMAGE_SVC
+              value: "qotd-image.qotd.svc.cluster.local:3003"
             - name: DB_HOST
               value: "qotd-db.qotd.svc.cluster.local"
             - name: DB_USER
@@ -87,37 +85,4 @@ spec:
       name: http
   selector:
     app: qotd-author
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-author
-  labels:
-    app: qotd
-    tier: api
-spec:
-  subdomain: ''
-  to:
-    kind: Service
-    name: qotd-author
-    weight: 100
-  port:
-    targetPort: http
-  wildcardPolicy: None
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-author-svc
-  labels:
-    app: qotd
-    tier: api
-spec:
-  subdomain: ''
-  to:
-    kind: Service
-    name: qotd-author-svc
-    weight: 100
-  port:
-    targetPort: svc
-  wildcardPolicy: None
+

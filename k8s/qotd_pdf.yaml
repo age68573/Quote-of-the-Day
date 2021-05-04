@@ -36,10 +36,8 @@ spec:
               value: "false"
             - name: ENABLE_INSTANA
               value: "true"
-            - name: QUOTES_SVC_HOST
-              value: "qotd-quote.qotd.svc.cluster.local"
-            - name: QUOTES_SVC_PORT
-              value: "3001"
+            - name: QUOTES_SVC
+              value: "qotd-quote.qotd.svc.cluster.local:3001"
           imagePullPolicy: Always
           volumeMounts:
             - name: settings
@@ -95,37 +93,3 @@ spec:
       name: svc
   selector:
     app: qotd-pdf
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-pdf
-labels:
-    app: qotd
-    tier: api
-spec:
-  subdomain: ''
-  to:
-    kind: Service
-    name: qotd-pdf
-    weight: 100
-  port:
-    targetPort: http
-  wildcardPolicy: None
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-pdf-svc
-labels:
-    app: qotd
-    tier: api
-spec:
-  subdomain: ''
-  to:
-    kind: Service
-    name: qotd-pdf-svc
-    weight: 100
-  port:
-    targetPort: svc
-  wildcardPolicy: None

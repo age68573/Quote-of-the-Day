@@ -4,11 +4,10 @@ These instructions are by no means the only way QotD can be deployed.  Feel free
 
 ## Quick Start
 
-1. After logging into OCP with cluster admin role, create two projects (namespaces) for the application and the load and anomaly generators.   
+1. After logging into OCP with cluster admin role, create a project (namespaces) for the application called `qotd`. Feel free to use another namespace, however you will have to edit all the provided yaml files.
 
 ```shell
 oc new-project qotd
-oc new-project qotd-load
 ```
 
 2. Unfortunately the current version of the database component (based on [MariaDB base image](https://hub.docker.com/_/mariadb/)) runs as root in the container.  So for now, you will have to give this container privledges to run in the `qotd` namespace.
@@ -63,20 +62,6 @@ service/qotd-web created
 service/qotd-web-svc created
 route.route.openshift.io/qotd-web created
 route.route.openshift.io/qotd-web-svc created
-```
-
-4. With the application deployed you will need to determine the actual URLs that the services and service helpers have exposed. These need to be used in the environment variables of the load and use case (anomaly) applications.
-
-
-5. Once you've updated the deployment yaml files, you can create the resources on your cluster.
-
-```shell
-oc create -f k8s/load/
-```
-
-The output of this command will look something like:
-
-```
 deployment.apps/qotd-load created
 service/qotd-load created
 route.route.openshift.io/qotd-load created
@@ -84,3 +69,5 @@ deployment.apps/qotd-usecase created
 service/qotd-usecase created
 route.route.openshift.io/qotd-usecase created
 ```
+
+4. Give the system a chance to start up.  You should see three routes defined; the main web front end of the application, and two auxiliary applications, one for the load generator, and the other for a use case (anomaly) generator.
