@@ -18,34 +18,54 @@ The QotD application is spread out over 6 services and one database, as shown in
 
 The arrows in the diagram indicate a dependency, or more specifically they represent a call from the one component to another.  All calls in the outward function of this application are HTTP REST (GET) calls.
 
-Each service generates its own logs.  Each service also provides Prometheus compatible metrics of the underlying Node.js environment, but more importantly with some custom metrics that are varied when simulating a service or application failure.
+Each service generates its own logs and provides metrics which are modified to simulate anomalous behaviors.
 
-### Service Metrics
+## Components
 
+### Web 
 
+The [web](https://gitlab.com/quote-of-the-day/qotd-web) component is the web front end of the application and the starting point for all scenarios in the application.  It is implemented as a Node.js Express application, and like all the service components has additional APIs that are called by the anomaly generator, which can introduce new log messages, modify the CPU and memory metrics as well as modify the built in time delay of every API (and web) call.
 
-## Web Front End
+### Quote 
 
-## Services
+The [quote](https://gitlab.com/quote-of-the-day/quote-service) service provides the quotes to the web tier.  It queries a MariaDB database with over 500 quotes in it.  The quote database includes only the quote, author name and genre.  It does not include author bio information.  This is provided by the author service.
 
-The web service provides the main user interface.
+### Rating
 
-### Quote
+The [rating]() service provides a rating.  The rating is actually randomly generated, but conceptually the information might come from another database.  The rating is 0 to 5 stars, with half stars allowed, which effectively permits an integer value of 0 to 10 (inclusive).
 
 ### Author
 
+The [author]() service provides biographical information of an author.  A link around the author's name driects the browser to the author's page.  The web front end calls the author service to get the author's biographical information (as found on Wikipedia), and also calls it for the author's image.  The author service then calls the image service to get an actual image (if available).  
+
 ### Image
 
-### Ratings
+The [image]() service provide JPG images of authors. Not all authors have an image available, in which case a placeholder is returned.
 
 ### PDF
 
+The [pdf]() service generates a new PDF resource with the quote and author name in it.  The PDF is generated on the fly with the help of the [`pdf-lib` module](https://www.npmjs.com/package/pdf-lib). 
+
+## Load Scenarios
+
+The [load generator](https://gitlab.com/quote-of-the-day/qotd-load-generator) for this application has 6 configurable use cases (scenarios) that are executed abut every 3 seconds each (this is configurable).  Each use case is metadata defined, so that it is possible to easily create additional scenarios, both for load and anomaly generation.  
+
+In all of the scenarios there is an optional delay after executing each step.  This delay is either exactly specified or nominally specified, in which case the delay time is generated from a normal distribution with a given mean and standard deviation (and optional upper and lower limits).  This [number generator](https://en.wikipedia.org/wiki/Box%E2%80%93Muller_transform) is used throughout the application whenever a random value is needed with a normal distribution.
+
+The following are the load use cases:
+
+- [Daily Quote](daily.md)
+- [Random Quote](random.md)
+- [Author Daily](author_daily.md)
+- [Author Random](author_random.md)
+- [PDF Daily](pdf_daily.md)
+- [PDF Random](pdf_random.md)
 
 
 
-### Service Dependencies
+## Anomaly Scenarios
 
-
+Ratings Memory Failure
 
 Author missing:  
 

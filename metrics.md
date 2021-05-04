@@ -1,88 +1,36 @@
-# nominal (factory settings) values
+# Service Metrics
 
+Each service in QotD provides Prometheus compatible metrics.  The node module [`prom-client`](https://www.npmjs.com/package/prom-client/v/11.0.0) provides this functionality.  This module also provide actual node.js metrics of the underlying Node.js engine.  These metrics have been augmented with several custom metrics that are used in the process of simulating failures and anomalies.  Two of the metrics are completely simulated; cpu and memory usage.  They are represented with the metrics; `qotd_web_memory_usage_bytes`, `qotd_web_memory_limit_bytes`, `qotd_web_cpu_seconds_total`, `qotd_web_cpu_user_seconds_total` and `qotd_web_cpu_idle_seconds_total`.
 
-## Web
+The API response time metric however is an actual reflection of the time the API takes to complete. These metrics are `qotd_web_request_duration_seconds_sum` and `qotd_web_request_duration_seconds_count`. While this is a real measurement, the QotD inserts a controllable delay in the response time.  This delay is changed when executing anomalies.
 
-apiRes: {"min":1,"max":20,"skew":1}
+Example metrics scrape:
+```
+# HELP qotd_web_request_duration_seconds_sum Response time in seconds of an API call that this application provides
+# TYPE qotd_web_request_duration_seconds_sum counter
+qotd_web_request_duration_seconds_sum 309519.7650000004
 
-mem: {"min":1048576,"max":4194304,"skew":1,"limit":4718592}
+# HELP qotd_web_request_duration_seconds_count Number of API calls that contribute to this metric
+# TYPE qotd_web_request_duration_seconds_count counter
+qotd_web_request_duration_seconds_count 174021
 
-cpu: {"min":0.5,"max":1,"skew":1}
+# HELP qotd_web_memory_usage_bytes Current amount of memory in use (simulated)
+# TYPE qotd_web_memory_usage_bytes gauge
+qotd_web_memory_usage_bytes 2680585
 
+# HELP qotd_web_memory_limit_bytes Memory limit
+# TYPE qotd_web_memory_limit_bytes gauge
+qotd_web_memory_limit_bytes 4718592
 
-## Quote
+# HELP qotd_web_cpu_seconds_total Current sum of cpu seconds (simulated)
+# TYPE qotd_web_cpu_seconds_total counter
+qotd_web_cpu_seconds_total 95580
 
-apiRes: {"min":1,"max":20,"skew":1}
+# HELP qotd_web_cpu_user_seconds_total Current sum of cpu seconds (simulated)
+# TYPE qotd_web_cpu_user_seconds_total counter
+qotd_web_cpu_user_seconds_total 47770.846424796815
 
-mem: {"min":1048576,"max":4194304,"skew":1,"limit":4718592}
-
-cpu: {"min":0.1,"max":0.5,"skew":0.25}
-
-## Rating
-
-apiRes: {"min":1,"max":20,"skew":1}
-
-mem: {"min":1048576,"max":4194304,"skew":1,"limit":4718592}
-
-cpu: {"min":0.1,"max":0.5,"skew":0.25}
-
-## Author
-
-apiRes: {"min":1,"max":20,"skew":1}
-
-mem: {"min":1048576,"max":4194304,"skew":1,"limit":4718592}
-
-cpu: {"min":0.1,"max":0.5,"skew":0.25}
-
-## Image
-
-apiRes: {"min":1,"max":20,"skew":1}
-
-mem: {"min":1048576,"max":4194304,"skew":1,"limit":4718592}
-
-cpu: {"min":0.1,"max":0.5,"skew":0.25}
-
-## PDF
-
-apiRes: {"min":1,"max":20,"skew":1}
-
-mem: {"min":1048576,"max":4194304,"skew":1,"limit":4718592}
-
-cpu: {"min":0.1,"max":0.5,"skew":0.25}
-
----------
-
-## API Response (delay in ms)
-
-|  service   |   min    |   max    |  skew   |
-|------------|----------|----------|---------|
-|  web       |  500     |  3000    | 1       |
-|  quote     |  200     |  2000    | 1       |
-|  rating    |  400     |  2500    | 1       |
-|  author    |  1000    |  3000    | 1       |
-|  image     |  800     |  3200    | 1       |
-|  pdf       |  1100    |  4000    | 1       |
-
-
-## CPU Usage % (simulated)
-
-|  service   |   min    |   max    |  skew   |
-|------------|----------|----------|---------|
-|  web       |  0.25    |  0.75    | 1       |
-|  quote     |  0.4     |  0.65    | 1       |
-|  rating    |  0.2     |  0.4     | 1       |
-|  author    |  0.5     |  0.7     | 1       |
-|  image     |  0.5     |  0.75    | 1       |
-|  pdf       |  0.25    |  0.5     | 1       |
-
-## Mem Usage in bytes (simulated)
-
-|  service   |   min    |   max    |  skew   |  limit  |
-|------------|----------|----------|---------|---------|
-|  web       |  104857  | 4194304  | 0.25    | 4718592 |
-|  quote     |  104857  | 4194304  | 0.35    | 4718592 |
-|  rating    |  104857  | 4194304  | 0.75    | 4718592 |
-|  author    |  104857  | 4194304  | 0.4     | 4718592 |
-|  image     |  104857  | 4194304  | 0.8     | 4718592 |
-|  pdf       |  104857  | 4194304  | 0.9     | 4718592 |
-
+# HELP qotd_web_cpu_idle_seconds_total Current sum of idle cpu seconds (simulated)
+# TYPE qotd_web_cpu_idle_seconds_total counter
+qotd_web_cpu_idle_seconds_total 47809.153575203185
+```
