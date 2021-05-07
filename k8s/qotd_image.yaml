@@ -20,6 +20,7 @@ spec:
         - name: settings
           configMap:
             name: qotd-image-factory-settings
+      restartPolicy: Always
       containers:
         - name: qotd-image
           image: registry.gitlab.com/quote-of-the-day/qotd-image-service:latest
@@ -39,7 +40,19 @@ spec:
           volumeMounts:
             - name: settings
               mountPath: /app/data
-      restartPolicy: Always
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3003
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "40Mi"
+            limits:
+              cpu: "200m"
+              memory: "200Mi"
 ---
 kind: ConfigMap
 apiVersion: v1

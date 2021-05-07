@@ -2,10 +2,10 @@
 
 This simulated anomaly does the following
 
-1. Tells the rating service to start generating a new type of log every 3 seconds.  The template for the log is:
+1. Tells the rating service to start generating a new type of log about every 3 seconds.  The template for the log is:
 
 ```
-WARNING - memory checksum doesn't match {{WORD}}`
+WARNING - memory checksum doesn't match {{WORD}}
 ```
 Where `{{WORD}}` is a randomly generated word.  An example of such a log entry might be:
 
@@ -24,13 +24,19 @@ Then there is a pause for 100 seconds.
 
 6. The sytem is reset.  The service is turned back on, and all metrics are returned to thier factory settings.
 
+## Log Anomaly
+
+The log anomaly appears in the log aggregator as:
+
+![elk](images/ratings_kibana.png)
+
+## Instana View
+
+The following screen shot show the Instana console (10 min window) of the ratings service, alongside the completed output of the anomaly generator.
+
+![ratings anomaly](images/ratings_anomaly.png)
 
 
-
-
-## Grafana View
-
-![Grafana view of metrics during Rating Failure use case](images/ratings_grafana.png)
 
 ## Source
 
@@ -63,30 +69,22 @@ Then there is a pause for 100 seconds.
             "delay": 100000
         },
         {
-            "name": "Increase memory usage (still under limit)",
+            "name": "Increase memory usage",
             "type": "metric",
             "service": "rating",
             "metric": "mem",
             "value": {
-                "mean": 3548570, 
-                "stdev": 1000000, 
-                "min":104857, 
-                "max":4718592
-            },
-            "ramp": 100000
+                "hogs": 10
+            }
         },
         {
-            "name": "Increase cpu usage (still under limit)",
+            "name": "Increase cpu usage",
             "type": "metric",
             "service": "rating",
             "metric": "cpu",
             "value": {
-                "mean": 0.6, 
-                "stdev": 2, 
-                "min": 0.4, 
-                "max":1
-            },
-            "ramp": 100000
+                "hogs": 15
+            }
         },
         {
             "name": "Increase service delay (0.8s)",
@@ -103,30 +101,22 @@ Then there is a pause for 100 seconds.
             "delay": 120000
         },
         {
-            "name": "Increase average memory usage (hit limit most of the time)",
+            "name": "Increase average memory usage (near limit)",
             "type": "metric",
             "service": "rating",
             "metric": "mem",
             "value": {
-                "mean": 4254850, 
-                "stdev": 1000000, 
-                "min":3004857, 
-                "max":4718592
-            },
-            "ramp": 100000
+                "hogs": 15
+            }
         },
         {
-            "name": "Increase cpu usage (hit limit most of the time)",
+            "name": "Increase cpu usage (near limit)",
             "type": "metric",
             "service": "rating",
             "metric": "cpu",
             "value": {
-                "mean": 0.95, 
-                "stdev": 1, 
-                "min": 0.9, 
-                "max":1
-            },
-            "ramp": 100000
+                "hogs": 30
+            }
         },
         {
             "name": "Increase service delay again (1.1s)",

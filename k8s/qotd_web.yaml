@@ -48,6 +48,19 @@ spec:
               value: "qotd-rating.qotd.svc.cluster.local:3004"
             - name: PDF_SVC
               value: "qotd-pdf.qotd.svc.cluster.local:3005"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "40Mi"
+            limits:
+              cpu: "200m"
+              memory: "200Mi"
 ---
 kind: ConfigMap
 apiVersion: v1

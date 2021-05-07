@@ -20,9 +20,14 @@ spec:
         - name: settings
           configMap:
             name: qotd-ratings-factory-settings
+      restartPolicy: Always
       containers:
         - name: qotd-rating
           image: registry.gitlab.com/quote-of-the-day/qotd-ratings-service:latest
+          imagePullPolicy: Always
+          volumeMounts:
+            - name: settings
+              mountPath: /app/data
           ports:
             - name: http
               containerPort: 3004
@@ -35,11 +40,19 @@ spec:
               value: "false"
             - name: ENABLE_INSTANA
               value: "true"
-          imagePullPolicy: Always
-          volumeMounts:
-            - name: settings
-              mountPath: /app/data
-      restartPolicy: Always
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3004
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "40Mi"
+            limits:
+              cpu: "200m"
+              memory: "200Mi"
 ---
 kind: ConfigMap
 apiVersion: v1
@@ -53,14 +66,15 @@ data:
   factory_settings.json: |-
     {
         "api": {"mean": 100, "stdev": 200, "min":10, "max":500},
-        "cpu": {"mean": 0.4, "stdev": 0.5, "min":0.03, "max":1},
-        "mem": {"mean": 2048570, "stdev": 250000, "min":104857, "max":4718592}
+        "cpu": {"hogs": 0},
+        "mem": {"hogs": 0}
     }
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: qotd-rating
+  namespace: qotd
   labels:
     app: qotd
     tier: api
@@ -78,6 +92,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: qotd-rating-svc
+  namespace: qotd
   labels:
     app: qotd
     tier: api

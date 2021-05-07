@@ -47,11 +47,24 @@ spec:
             - name: DB_HOST
               value: "qotd-db.qotd.svc.cluster.local"
             - name: DB_USER
-              value: "<YOUR DB USER>"
+              value: "root"
             - name: DB_PASS
-              value: "<YOUR DB PASS>"
+              value: "<YOUR ROOT PASSWORD>"
             - name: DB_NAME
               value: "qotd"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3002
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "40Mi"
+            limits:
+              cpu: "200m"
+              memory: "200Mi"
 ---
 kind: ConfigMap
 apiVersion: v1
