@@ -17,7 +17,10 @@ oc project qotd
 oc adm policy add-scc-to-user anyuid -z default
 ```
 
-3. Run the `oc create -f` command on all the files in the `k8s` directory of this repository.  If you have cloned this repository, you can just run the following command from the top of the project.
+3. The kubernetes yaml files are in the `k8s` directory of this repository. Before you can apply them, you must edit the database password environment variable in the `qotd_db.yaml`, `qotd_author.yaml` and `qotd_quote.yaml` files.
+
+
+4. Run the `oc create -f` command on all the files in the `k8s` directory of this repository.  If you have cloned this repository, you can just run the following command from the top of the project.
 
 ```shell
 oc create -f k8s/
@@ -70,4 +73,17 @@ service/qotd-usecase created
 route.route.openshift.io/qotd-usecase created
 ```
 
-4. Give the system a chance to start up.  You should see three routes defined; the main web front end of the application, and two auxiliary applications, one for the load generator, and the other for a use case (anomaly) generator.
+5. Give the system a chance to start up.  You should see three routes defined; the main web front end of the application, and two auxiliary applications, one for the load generator, and the other for a use case (anomaly) generator.
+
+![routes](images/routes.png)
+
+6. Verify the app is working.  Navigate to the app's home page; route `qotd-web`.
+
+![home page](images/home_page.png)
+
+7. By default the load generator is not started.  Navigate to the `qotd-load` route.  Then press the Start button.  You will see the number of rounds of load use cases being updated every two seconds.
+
+![load generator](images/load_generator.png)
+
+8. You can iniated an anomaly with the Anomaly generator app (separate from load generation).  Open it up with the `qotd-usecase` route.  Press the **Start Rating Service Failure** button to initiated an anomaly (see [Ratings Service Failure](uc_rating_failure.md)).
+
