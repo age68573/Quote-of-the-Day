@@ -10,7 +10,7 @@ The application itself is very simple.  Navigate to the home page and you will b
 
 Some of the authors bio's and pictures don't exist and these will result in errors added to the log.  This is expected, and part of the overall function of the app.
 
-In addition to the application itself there is a load generator and anomaly generator (both metadata driven), that is expected to be deployed with the application.  It is preferred to deploy these applications to a separate namespace, so that is easier to isolate demo application activity and logs.
+In addition to the application itself there is a load generator and anomaly generator (both metadata driven), that is expected to be deployed with the application.  The load and anomaly generator can be deployed to the same namespace as the app (simpler), or can be deployed to another namespace.  If deployed to another namespace, ensure the network policies are such that the `qotd` project pods can accept connections from other namespaces.
 
 ## Installation
 
