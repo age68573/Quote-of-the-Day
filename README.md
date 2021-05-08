@@ -20,13 +20,17 @@ This application does not have a helm chart (yet), nor has an operator been writ
 
 ## Service Architecture
 
-The QotD application is spread out over 6 services and one database, as shown in teh figure below.  The "ratings db" is conceptual, the actual implementation for the ratings service is just a random number generator - in some ways truer to life.   
+The QotD application is spread out over 6 services and one database, as shown in the figure below.  The "ratings db" is conceptual, the actual implementation for the ratings service is just a random number generator - in some ways truer to life.   
 
 ![Service dependencies overview](images/service-dependencies.png)
 
 The arrows in the diagram indicate a dependency, or more specifically they represent a call from the one component to another.  All calls in the outward function of this application are HTTP REST (GET) calls.
 
 Each service generates its own logs and provides metrics which are modified to simulate anomalous behaviors.
+
+Services are instrumented for Instana.  This enables it to construct a topology of the services.
+
+![Instana view](images/instana_dependencies.png)
 
 ## Components
 
@@ -75,5 +79,5 @@ The following are the load use cases:
 
 More involved scenarios can be defined and run against the application, with the ability to manipulate the metrics, response time and introduce new log entries.  The following scenarios have been pre-defined.  Future releases of this application (assuming anyone uses it), will make it much easier to define your own scenarios and add it to the Use Case generator application.
 
-- [Ratings Memory Failure](uc_rating_failure.md)
+- [Ratings Service Failure](uc_rating_failure.md)
 
