@@ -13,12 +13,11 @@ browser -> web: GET /random
 web -> quote: GET /random
 web -> rating: GET /rating/:id
 browser -> web: GET /images/pdf.png
-web -> web: pause 1s
+browser -> browser: pause 1s
 browser -> web: GET /pdf/:id
 web -> pdf: GET /pdf/:id
 pdf -> quote: GET /quote/:id
 browser -> web: GET /images/pdf.png
-browser -> browser: pause 3s
 @enduml
 ```
 

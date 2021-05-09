@@ -7,13 +7,12 @@ This use case is a simple extension of the daily use case.  After navigating to 
 browser -> web: GET /
 web -> quote: GET /daily
 web -> rating: GET /rating/:id
-web -> web: pause 3s
 browser -> web: GET /images/pdf.png
+browser -> browser: pause 3s
 browser -> web: GET /random
 web -> quote: GET /random
 web -> rating: GET /rating/:id
 browser -> web: GET /images/pdf.png
-web -> web: pause 3s
 @enduml
 ```
 

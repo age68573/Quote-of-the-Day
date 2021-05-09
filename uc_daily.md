@@ -1,6 +1,6 @@
 # Load Use Case: Daily
 
-This is the simplest scenario.  The browser simply navigates to the home page, then pauses for approximately 3 seconds.  
+This is the simplest scenario. The browser navigates to the home page, then pauses for approximately 3 seconds.  
 
 ```plantuml
 @startuml

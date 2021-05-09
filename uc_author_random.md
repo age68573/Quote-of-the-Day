@@ -14,14 +14,13 @@ browser -> web: GET /random
 web -> quote: GET /random
 web -> rating: GET /rating/:id
 browser -> web: GET /images/pdf.png
-web -> web: pause 3s
+browser -> browser: pause 3s
 browser -> web: GET /author/:id
 web -> author: GET /author/:id
 browser -> web: GET /image/:id
 web -> author: GET /image/:id
 author -> image: GET /image/:id
 browser -> web: GET /images/pdf.png
-browser -> browser: pause 3s
 @enduml
 ```
 
