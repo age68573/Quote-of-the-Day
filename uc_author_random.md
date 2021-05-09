@@ -1,6 +1,6 @@
 # Load Use Case: Random Author
 
-In this scenario the user browses to a random quote after getting the daily quote.  Then selects the author bio link for the author of the random quote.
+In this scenario the user browses to a random quote after getting the daily quote.  Then selects the author bio link for the author of the random quote.  35 log messages are generated each time this use case is executed.
 
 
 ```plantuml
@@ -48,7 +48,6 @@ Starting new request token: 394762 for IP: 192.168.10.1
 Starting new request token: 223727 for IP: 192.168.10.1
 [223727] Author image request id: 270
 [223727] Author image provided.
-
 ```
 
 quote

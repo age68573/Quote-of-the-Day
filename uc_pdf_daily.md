@@ -1,6 +1,6 @@
 # Load Use Case: PDF of Random Quote
 
-This use case is a simple extension of the random quote use case.  After navigating to the home page, and waiting for 3 seconds (nominally), the browser navigates to a random quote.  Then after another 3s wait the browser selects the PDF link.  This will request a newly generated PDF from the PDF component. The PDF component directly accesses the quote component to get the text of the quote, and the author name.
+This use case is a simple extension of the random quote use case.  After navigating to the home page, and waiting for 3 seconds (nominally), the browser navigates to a random quote.  Then after another 3s wait the browser selects the PDF link.  This will request a newly generated PDF from the PDF component. The PDF component directly accesses the quote component to get the text of the quote, and the author name.  21 log messages are generated each time this use case is generated.
 
 ```plantuml
 @startuml

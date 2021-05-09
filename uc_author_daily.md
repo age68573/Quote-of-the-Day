@@ -1,6 +1,6 @@
 # Load Use Case: Author Daily
 
-This use case is also an extension of the daily use case.  After navigating to the home page, and waiting for 3 seconds (nominally), the browser navigates the author's link.  This will request the author's biography info page.  
+This use case is also an extension of the daily use case.  After navigating to the home page, and waiting for 3 seconds (nominally), the browser navigates the author's link.  This will request the author's biography info page.  21 log messages are generated each time this use case is executed.
 
 ```plantuml
 @startuml

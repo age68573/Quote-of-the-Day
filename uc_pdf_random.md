@@ -1,6 +1,6 @@
 # Load Use Case: PDF of Daily Quote
 
-This use case is a simple extension of the daily use case.  After navigating to the home page, and waiting for 2 seconds (nominally), the browser navigates the PDF link.  This will request a newly generated PDF from the PDF component. The PDF component directly accesses the quote component to get the text of the quote, and the author name.
+This use case is a simple extension of the daily use case.  After navigating to the home page, and waiting for 2 seconds (nominally), the browser navigates the PDF link.  This will request a newly generated PDF from the PDF component. The PDF component directly accesses the quote component to get the text of the quote, and the author name.  34 log messages are generated each time this use case is executed.
 
 ```plantuml
 @startuml

@@ -60,24 +60,27 @@ The [pdf]() service generates a new PDF resource with the quote and author name 
 
 ## Load Scenarios
 
-The [load generator](https://gitlab.com/quote-of-the-day/qotd-load-generator) for this application has 6 configurable use cases (scenarios) that are executed abut every 3 seconds each (this is configurable).  Each use case is metadata defined, so that it is possible to easily create additional scenarios, both for load and anomaly generation.  
+The [load generator](https://gitlab.com/quote-of-the-day/qotd-load-generator) for this application has 6 configurable use cases (scenarios).  Each use case is metadata defined, so that it is possible to easily create additional scenarios, both for load and anomaly generation (however the features to do this at runtime are not yet built, and any permanent changes to the scenarios require a rebuild of the app).
 
-In all of the scenarios there is an optional delay after executing each step.  This delay is either exactly specified or nominally specified, in which case the delay time is generated from a normal distribution with a given mean and standard deviation (and optional upper and lower limits).  This [number generator](https://en.wikipedia.org/wiki/Box%E2%80%93Muller_transform) is used throughout the application whenever a random value is needed with a normal distribution.
+- [Daily Quote](uc_daily.md) [11]
+- [Random Quote](uc_random.md) [23]
+- [Author Daily](uc_author_daily.md) [21]
+- [Author Random](uc_author_random.md) [35]
+- [PDF Daily](uc_pdf_daily.md) [21]
+- [PDF Random](uc_pdf_random.md) [34]
 
-The following are the load use cases:
+In all of the scenarios there is an optional delay after executing each step.  This delay is either exactly specified or nominally specified, in which case the delay time is generated from a normal distribution with a given mean and standard deviation (and optional upper and lower limits). 
 
-- [Daily Quote](uc_daily.md)
-- [Random Quote](uc_random.md)
-- [Author Daily](uc_author_daily.md)
-- [Author Random](uc_author_random.md)
-- [PDF Daily](uc_pdf_daily.md)
-- [PDF Random](uc_pdf_random.md)
+The load varys according to the time of day. Each round of use case executions (one run of each of the above use cases) results in the generation of 145 log entries.  This means the variation of the number of log ,essages goes from 145 per minute to about 725 a minute.  Other messages are (i.e. from Instana agent) are also sent to the log aggregator, so the total number of log messages at any given time will be slightly higher.
 
+![Use case execution schedule](images/schedule.png)
 
 
 ## Anomaly Scenarios
 
 More involved scenarios can be defined and run against the application, with the ability to manipulate the metrics, response time and introduce new log entries.  The following scenarios have been pre-defined.  Future releases of this application (assuming anyone uses it), will make it much easier to define your own scenarios and add it to the Use Case generator application.
+
+This application makes heavy use of a normal distribtion [number generator](https://en.wikipedia.org/wiki/Box%E2%80%93Muller_transform).  It is used to vary the delays between execution of use case steps, as well as in the api response time of all the app's components as well as the load generator.
 
 - [Ratings Service Failure](uc_rating_failure.md)
 

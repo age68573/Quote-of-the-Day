@@ -1,6 +1,6 @@
 # Load Use Case: Random
 
-This use case is a simple extension of the daily use case.  After navigating to the home page, and waiting for 3 seconds (nominally), the browser navigates the "Random" link.  This will request a new random quote to be displayed.  
+This use case is a simple extension of the daily use case.  After navigating to the home page, and waiting for 3 seconds (nominally), the browser navigates the "Random" link.  This will request a new random quote to be displayed. 23 log messages are generated each time this use case is executed.
 
 ```plantuml
 @startuml
