@@ -83,7 +83,12 @@ route.route.openshift.io/qotd-usecase created
 
 7. By default the load generator is not started.  Navigate to the `qotd-load` route.  Then press the Start button.  You will see the number of rounds of load use cases being updated every two seconds.
 
-![load generator](images/load_generator.png)
+![load generator](images/load_home.png)
 
-8. You can iniated an anomaly with the Anomaly generator app (separate from load generation).  Open it up with the `qotd-usecase` route.  Press the **Start Rating Service Failure** button to initiated an anomaly (see [Ratings Service Failure](uc_rating_failure.md)).
+8. You can initiate an anomaly with the Anomaly generator app (separate from load generation).  Open it up with the `qotd-usecase` route. Select the anomaly you want to execute.
 
+![Anomaly home page](images/anomaly_home.png)
+
+9. Press the **Start** button to being the anomaly use case.  Each time a step is completed, the line will be marked with a green circle check.  A full green circle indicates the step is actively executing.  This page is auto refreshed every 2 seconds.
+
+![Anomaly run](images/anomaly_run.png)

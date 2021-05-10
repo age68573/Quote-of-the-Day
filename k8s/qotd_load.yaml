@@ -27,8 +27,8 @@ spec:
           env:
             - name: LOCAL_LOGGING
               value: "false"
-            - name: DELAY
-              value: "5000"
+            - name: AUTOSTART
+              value: "false"
             - name: QOTD_WEB_HOST
               value: "qotd-web.qotd.svc.cluster.local:3000"
             - name: QOTD_WEB_SVC

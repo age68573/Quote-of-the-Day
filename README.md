@@ -71,7 +71,7 @@ The [load generator](https://gitlab.com/quote-of-the-day/qotd-load-generator) fo
 
 In all of the scenarios there is an optional delay after executing each step.  This delay is either exactly specified or nominally specified, in which case the delay time is generated from a normal distribution with a given mean and standard deviation (and optional upper and lower limits). 
 
-The load varys according to the time of day. Each round of use case executions (one run of each of the above use cases) results in the generation of 145 log entries.  This means the variation of the number of log ,essages goes from 145 per minute to about 725 a minute.  Other messages are (i.e. from Instana agent) are also sent to the log aggregator, so the total number of log messages at any given time will be slightly higher.
+The load varys according to the time of day. Each round of use case executions (one run of each of the above use cases) results in the generation of 145 log entries.  This means the variation of the number of log messages is anywhere from 145 to about 725 a minute.  Other messages may be sent to the log aggregator (i.e. Instana), so the total number of log messages at any given time will be slightly higher.
 
 ![Use case execution schedule](images/schedule.png)
 
