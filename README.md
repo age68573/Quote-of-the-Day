@@ -60,7 +60,7 @@ The [pdf]() service generates a new PDF resource with the quote and author name 
 
 ## Load Scenarios
 
-The [load generator](https://gitlab.com/quote-of-the-day/qotd-load-generator) for this application has 6 configurable use cases (scenarios).  Each use case is metadata defined, so that it is possible to easily create additional scenarios, both for load and anomaly generation (however the features to do this at runtime are not yet built, and any permanent changes to the scenarios require a rebuild of the app).
+The [load generator](https://gitlab.com/quote-of-the-day/qotd-load-generator) for this application has 6 configurable use cases (scenarios).  Each use case is metadata defined, so that it is possible to easily create additional scenarios, both for load and anomaly generation (however the features to do this at runtime are not yet built, and any permanent changes to the scenarios require a rebuild of the app). (note: the value in the square brackets indicates the total number of log entries produced by the use case)
 
 - [Daily Quote](uc_daily.md) [11]
 - [Random Quote](uc_random.md) [23]
@@ -83,4 +83,13 @@ More involved scenarios can be defined and run against the application, with the
 This application makes heavy use of a normal distribtion [number generator](https://en.wikipedia.org/wiki/Box%E2%80%93Muller_transform).  It is used to vary the delays between execution of use case steps, as well as in the api response time of all the app's components as well as the load generator.
 
 - [Ratings Service Failure](uc_rating_failure.md)
+- [Author and Rating Service Slow](uc_author_rating_slow.md)
+
+![anomaly home](images/anomaly_home.png)
+
+Note: if you stop the anomaly before it completes itself, then it will remain in the state it was stopped.  You will probably want to go back to the home page and press the **Reset All Services to Factory Settings** button to ensure the application's components are in a known state.
+
+As the anomaly plays out the UI will indicated completed and current tasks.
+
+![anomaly run](images/anomaly_run.png)
 
