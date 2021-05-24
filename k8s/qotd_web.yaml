@@ -16,18 +16,11 @@ spec:
       labels:
         app: qotd-web
     spec:
-      volumes:
-        - name: settings
-          configMap:
-            name: qotd-web-factory-settings
       restartPolicy: Always
       containers:
         - name: qotd-web
           image: registry.gitlab.com/quote-of-the-day/qotd-web:latest
           imagePullPolicy: Always
-          volumeMounts:
-            - name: settings
-              mountPath: /app/data
           ports:
             - name: http
               containerPort: 3000
@@ -61,22 +54,6 @@ spec:
             limits:
               cpu: "200m"
               memory: "200Mi"
----
-kind: ConfigMap
-apiVersion: v1
-metadata:
-  name: qotd-web-factory-settings
-  namespace: qotd
-  labels:
-    app: qotd
-    tier: web
-data:
-  factory_settings.json: |-
-    {
-        "api": {"mean": 100, "stdev": 200, "min":10,"max":500},
-        "cpu": {"mean": 0.5, "stdev": 0.5, "min":0.03,"max":1},
-        "mem": {"mean": 2648570, "stdev": 250000, "min":104857, "max":4718592}
-    }
 ---
 apiVersion: v1
 kind: Service
@@ -128,5 +105,21 @@ spec:
   port:
     targetPort: http
   wildcardPolicy: None
-
-
+---
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: qotd-web-svc
+  namespace: qotd
+  labels:
+    app: qotd
+    tier: web
+spec:
+  subdomain: ''
+  to:
+    kind: Service
+    name: qotd-web-svc
+    weight: 100
+  port:
+    targetPort: svc
+  wildcardPolicy: None
