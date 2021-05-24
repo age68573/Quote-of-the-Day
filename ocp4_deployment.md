@@ -4,10 +4,11 @@ These instructions are by no means the only way QotD can be deployed.  Feel free
 
 ## Quick Start
 
-1. After logging into OCP with cluster admin role, create a project (namespaces) for the application called `qotd`. Feel free to use another namespace, however you will have to edit all the provided yaml files.
+1. After logging into OCP with cluster admin role, create a project (namespace) for the application called `qotd` and another called `qotd-load` for the load and anomaly generators. Feel free to use another namespaces, however you will have to edit all the provided yaml files.
 
 ```shell
 oc new-project qotd
+oc new-project qotd-load
 ```
 
 2. Unfortunately the current version of the database component (based on [MariaDB base image](https://hub.docker.com/_/mariadb/)) runs as root in the container.  So for now, you will have to give this container privledges to run in the `qotd` namespace.
@@ -19,8 +20,10 @@ oc adm policy add-scc-to-user anyuid -z default
 
 3. The kubernetes yaml files are in the `k8s` directory of this repository. Before you can apply them, you must edit the database password environment variable in the `qotd_db.yaml`, `qotd_author.yaml` and `qotd_quote.yaml` files.
 
+4. Edit the `qotd_load.yaml` and `qotd_usecase.yaml` files, replacing `<YOUR OCP HOST>` with the base hostname of your cluster (i.e. `cluster1.example.com`).
 
-4. Run the `oc create -f` command on all the files in the `k8s` directory of this repository.  If you have cloned this repository, you can just run the following command from the top of the project.
+
+5. Run the `oc create -f` command on all the files in the `k8s` directory of this repository.  If you have cloned this repository, you can just run the following command from the top of the project.
 
 ```shell
 oc create -f k8s/
