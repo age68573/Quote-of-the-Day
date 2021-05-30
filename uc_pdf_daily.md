@@ -30,11 +30,9 @@ Starting new request token: 710739 for IP: 192.168.10.1
 [710739] Getting rating for quote: 124
 [710739] Got rating for quote: 124
 Starting new request token: 276317 for IP: 192.168.10.1
-[276317] Author bio request: /author/203 .
-[276317] Author bio received.  Author id: 203
-Starting new request token: 868221 for IP: 192.168.10.1
-[868221] Author image request id: 203
-[868221] Author image provided.
+[276317] PDF request for quote id: 432
+[276317] PDF received.
+[276317] PDF image sent.
 ```
 
 quote
@@ -50,18 +48,15 @@ rating
 [710739] The monkey's dart hit the 7
 ```
 
-author
+pdf
 ```
-[276317] Author request, id: 203
-[276317] Author summary supplied for id: 203
-[868221] Author image request id: 203
-[868221] Author image provided.
+[276317] PDF request for quote id: 432
+[276317] Getting quote information for id: 432
+[276317] Obtained quote id: 432
+[276317] Building PDF for Nelson Goodman quote.
+[276317] Quote PDF provided for quote 432.
 ```
 
-image
-```
-[868221] Image request id: 203
-[868221] Image supplied id: 203
 ```
 
 ## Source

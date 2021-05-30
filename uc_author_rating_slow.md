@@ -4,38 +4,21 @@ This use case executes the following steps:
 
 1. Two new types of log entries are introduced in the Author and Rating service.  The first is of the form:
 
-```
-Incoming request for resource {{URL}} source: {{IP}} 
-```
-It repeats nominally eveyr 3 seconds.
+    ```
+    Incoming request for resource {{URL}} source: {{IP}} 
+    ```
+    It repeats about every 3 seconds.
 
-The second of the form:
+    The second of the form:
 
-```
-WARNING incoming {{VERB}} request from {{IP}} rejected 
-```
+    ```
+    WARNING incoming {{VERB}} request from {{IP}} rejected 
+    ```
+    It repeats about every 3 seconds.
 
-It repeats about every second.
+    The use case pauses for 2 minutes.
 
-The use case pauses for 2 minutes.
-
-2. After the 2 minutes, the Author and Rating services experience additional 0.8 second delays.  
-
-3. The use case pauses for a minute.
-
-4. The Author and Rating service delay extends to 2 seconds nominally.
-
-5. Another minute pause.
-
-6. Both the Author and Rating service crash.
-
-## Log Anomaly
-
-The log anomaly appears in the log aggregator as:
-
-![elk](images/ar_kibana.png)
-
-## Instana View
+2. The Author and Rating service latency is set to delay 2 seconds nominally.
 
 
 
@@ -44,41 +27,18 @@ The log anomaly appears in the log aggregator as:
 
 ```json
 {
-    "id": "author_rating_slow",
-    "name": "Author and Ratings Service Slow",
-    "description": "This use case progressively makes both the author and rating service slower.  This is preceded with new log entry types in both services.  Eventually both services crash.",
-    "type": "anomaly",
+    "id": "image_author_slow",
+    "name": "Author and Image Service Slowage",
+    "description": "New log entries are added to author and image services.  A minute later they both experience harp increases in CPU and memory usage. The response time of their primary services near 2 seconds.",
     "steps": [
-        {
-            "name": "Start log warning about requests for resource fro IP address (rating service).  Repeats every 3 seconds.",
-            "type": "add_logger",
-            "service": "rating",
-            "log": {
-                "id": "resreq1",
-                "template": "Incoming request for resource {{URL}} source: {{IP}} ",
-                "fields": {
-                    "URL": {
-                        "type": "url"
-                    },
-                    "IP": {
-                        "type": "ip"
-                    }
-                },
-                "repeat": {
-                    "mean": 3000,
-                    "stdev": 100,
-                    "min": 2000,
-                    "max": 4000
-                }
-            }
-        },
         {
             "name": "Start log warning about requests for resource fro IP address (author service).  Repeats every 3 seconds.",
             "type": "add_logger",
-            "service": "rating",
+            "service": "author",
             "log": {
                 "id": "resreq1",
-                "template": "Incoming request for resource {{URL}} source: {{IP}} ",
+                "name": "dangerwill",
+                "template": "DANGER Will Robinson. Unexpected request for {{URL}} from source: {{IP}} ",
                 "fields": {
                     "URL": {
                         "type": "url"
@@ -96,11 +56,36 @@ The log anomaly appears in the log aggregator as:
             }
         },
         {
-            "name": "Start log warning about incoming HTTP requests from external IP address (rating service).  Repeats about every second.",
+            "name": "Start log warning about requests for resource fro IP address (image service).  Repeats every 3 seconds.",
             "type": "add_logger",
-            "service": "rating",
+            "service": "image",
+            "log": {
+                "id": "resreq1",
+                "name": "possible hack",
+                "template": "ERROR possible hacking to access resource {{URL}} from source: {{IP}} ",
+                "fields": {
+                    "URL": {
+                        "type": "url"
+                    },
+                    "IP": {
+                        "type": "ip"
+                    }
+                },
+                "repeat": {
+                    "mean": 3000,
+                    "stdev": 100,
+                    "min": 2000,
+                    "max": 4000
+                }
+            }
+        },
+        {
+            "name": "Start log warning about incoming HTTP requests from external IP address (author service).  Repeats about every second.",
+            "type": "add_logger",
+            "service": "author",
             "log": {
                 "id": "in_req",
+                "name": "warn incoming",
                 "template": "WARNING incoming {{VERB}} request from {{IP}} rejected ",
                 "fields": {
                     "IP": {
@@ -128,9 +113,10 @@ The log anomaly appears in the log aggregator as:
         {
             "name": "Start log warning about incoming HTTP requests from external IP address (author service).  Repeats about every second.",
             "type": "add_logger",
-            "service": "author",
+            "service": "image",
             "log": {
                 "id": "in_req",
+                "name": "warn incoming",
                 "template": "WARNING incoming {{VERB}} request from {{IP}} rejected ",
                 "fields": {
                     "IP": {
@@ -156,44 +142,10 @@ The log anomaly appears in the log aggregator as:
             }
         },
         {
-            "name": "Pause for 2 min",
-            "type": "delay",
-            "duration": 120000
-        },
-        {
-            "name": "Increase rating service delay (0.8s)",
-            "type": "metric",
-            "service": "rating",
-            "metric": "apiRes",
-            "value": {
-                "mean": 800,
-                "stdev": 200,
-                "min": 200,
-                "max": 1100
-            }
-        },
-        {
-            "name": "Increase author service delay (0.8s)",
-            "type": "metric",
-            "service": "author",
-            "metric": "apiRes",
-            "value": {
-                "mean": 800,
-                "stdev": 200,
-                "min": 200,
-                "max": 1100
-            }
-        },         
-        {
-            "name": "Pause for 1 min",
-            "type": "delay",
-            "duration": 60000
-        },
-        {
             "name": "Increase rating service delay (2s)",
             "type": "metric",
-            "service": "rating",
-            "metric": "apiRes",
+            "service": "author",
+            "metric": "api",
             "value": {
                 "mean": 2000,
                 "stdev": 200,
@@ -204,8 +156,8 @@ The log anomaly appears in the log aggregator as:
         {
             "name": "Increase author service delay (2s)",
             "type": "metric",
-            "service": "author",
-            "metric": "apiRes",
+            "service": "image",
+            "metric": "api",
             "value": {
                 "mean": 2000,
                 "stdev": 200,
@@ -213,28 +165,6 @@ The log anomaly appears in the log aggregator as:
                 "max": 1100
             },
             "ramp": 100000
-        },         
-        {
-            "name": "Pause for 1 min",
-            "type": "delay",
-            "duration": 60000
-        },
-        {
-            "name": "Crash rating service",
-            "type": "service_action",
-            "service": "rating",
-            "action": "crash"
-        },
-        {
-            "name": "Pause for a min",
-            "type": "delay",
-            "duration": 60000
-        },
-        {
-            "name": "Crash author service",
-            "type": "service_action",
-            "service": "author",
-            "action": "crash"
         }
     ]
 }
