@@ -255,47 +255,503 @@ Example New Logger:
 
 Generates a integer value based off a normal curve.  The mean, std deviation, min and max are specified.
 
+Example:
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "outside temp",
+        "template": "The outside temperature is a nice {{temp}}F. ",
+        "fields": {
+            "temp": {
+                "type": "normalInt",
+                "mean": 70,
+                "stdev": 10,
+                "min": 60,
+                "max": 90
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
+
 **Normal Float** `normalFloat`
+
+Generates a numeric value from a normal distribution with the given mean and standard deviation.  The optional parameter `toFixed` is applied to the resulting value to fix the number of decimal places in the output.
+
+Example:
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "outside temp",
+        "template": "The outside temperature is a nice {{temp}}F. ",
+        "fields": {
+            "temp": {
+                "type": "normalFloat",
+                "mean": 70,
+                "stdev": 10,
+                "min": 60,
+                "max": 90,
+                "toFixed": 2
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
 
 **Random Int** `randomInt`
 
-min, max
+Generates a random integer from a flat distribution.  Parameters `min` and `max` set the range (inclusive).
+
+Example:
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "customer id number",
+        "template": "Failed accessing customer ID: {{custId}} ",
+        "fields": {
+            "custId": {
+                "type": "randomInt",
+                "min": 1000000,
+                "max": 9999999
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
+
 
 **Random Float** `randomFloat`
 
-min,max
+Generates a random number with decimal places.  The params `min` and `max` set the range (inclusive).  The optional parameter `toFixed` will set the number of decimal places.
+
+
+Example:
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "customer id number",
+        "template": "Failed accessing customer ID: {{custId}} ",
+        "fields": {
+            "custId": {
+                "type": "randomFloat",
+                "min": 1000000,
+                "max": 9999999
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
 
 **IP** `ip`
 
+Generates a random IP address (i.e. 169.14.199.4).
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "threat warning",
+        "template": "Unexpected service access from {{IP}} ",
+        "fields": {
+            "IP": {
+                "type": "ip"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
+
 **Email Address** `email`
+
+Generates a generic email address.
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "new user",
+        "template": "Created new user account for {{newEmail}}",
+        "fields": {
+            "newEmail": {
+                "type": "email"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
 
 **User Name** `userName`
 
+Generates an example user name (i.e. name following typical name guidelines like no spaces, or control characters, etc.)
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "new user",
+        "template": "User {{user}} requested access to a forbidden directory.",
+        "fields": {
+            "user": {
+                "type": "userName"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
+
 **URL** `url`
+
+Generates a generic URL.
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "access url warning",
+        "template": "Unable to access arbitrary URL: {{aurl}}.",
+        "fields": {
+            "aurl": {
+                "type": "url"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
 
 **MAC Address** `mac`
 
+Generates a sample MAC address.
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "access MAC warning",
+        "template": "Duplicate MAC value warning {{dupMac}}.",
+        "fields": {
+            "dupMac": {
+                "type": "mac"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
+
 **Domain Name** `domainName`
+
+Generates a sample domain name.
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "Unavailable domain name",
+        "template": "Who would have thought the domain name {{dn}} would be taken already.",
+        "fields": {
+            "dn": {
+                "type": "domainName"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
 
 **Word** `word`
 
+Generates a nonsensical word (pig latin).  
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "Baby name",
+        "template": "Only a billionare would name thier child {{name}}.",
+        "fields": {
+            "name": {
+                "type": "word"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
+
 **Sentence** `sentence`
+
+Generates a sentence worth of nonsensical words.
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "strange comment",
+        "template": "User submitted comment {{comment}}.",
+        "fields": {
+            "comment": {
+                "type": "sentence"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
 
 **Recent Date** `dateRecent`
 
-Moment.js format
+Generates a recent date (something within days).  The format of the date time can be specified with a string that corresponds to the [Moment.js formats](https://momentjs.com/docs/#/displaying/format/).
+
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "order fulfilled",
+        "template": "Order fulfilled on {{dt}}.",
+        "fields": {
+            "dt": {
+                "type": "dateRecent",
+                "format": "dddd, MMMM Do YYYY, h:mm:ss a"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
 
 **Formatted Current Timestamp** `formattedTimestamp`
 
-Moment.js format
+Generates the current timestamp, and allows for formatting with [Moment.js formats](https://momentjs.com/docs/#/displaying/format/).
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "xaction completed",
+        "template": "Transaction completed on {{now}}.",
+        "fields": {
+            "now": {
+                "type": "dateRecent",
+                "format": "dddd, MMMM Do YYYY, h:mm:ss a"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
 
 **UTC Timestamp** `utcTimestamp`
 
+Generated the current time in UTC format.
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "esperanto now",
+        "template": "Transaction completed on {{now}}.",
+        "fields": {
+            "now": {
+                "type": "utcTimestamp"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
+
 **Filename** `fileName`
+
+Generates a sample filename.
+
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "file missong",
+        "template": "Unable to access file: {{fn}} in current directory.",
+        "fields": {
+            "now": {
+                "type": "fileName"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
 
 **Filetype** `fileType`
 
+Generates a known file type extension (i.e. png, pdf, gif, pptx)
 
+```JSON
+{
+    "name": "Sample log entry",
+    "type": "add_logger",
+    "service": "rating",
+    "log": {
+        "id": "log1",
+        "name": "file ext not accepted",
+        "template": "File types with {{ext}} are not accepted here.",
+        "fields": {
+            "now": {
+                "type": "fileType"
+            }
+        },
+        "repeat": {
+            "mean": 3000,
+            "stdev": 1000,
+            "min": 1000,
+            "max": 5000
+        }
+    }
+}
+```
 
 ### Examples
 
