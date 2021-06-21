@@ -93,3 +93,7 @@ As the anomaly plays out the UI will indicated completed and current tasks.
 
 ![anomaly run](images/anomaly_run.png)
 
+
+## Managing Anomalies (Use Cases)
+
+You can add your own anomalies to the default list included with this app.  These anomalies (use cases) must be constructed as JSON objects and uploaded to this application.  See the documentation of the [Anomaly Generator](anomaly_generator.md) for details.
