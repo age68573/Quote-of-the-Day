@@ -1,6 +1,6 @@
 # Anomaly (Use Case) Generator
 
-The Quote of the Day Anomaly Generator is a separate Node.js web application that allows you to initiate anomalous behavior in any of the QotD services. Out of the box, the generator app comes with some built in anomalies, but you can [add your own](create_usecase.md).
+The Quote of the Day Anomaly Generator is a separate Node.js web application that allows you to initiate anomalous behavior in any of the QotD services. Out of the box, the generator app comes with some built in anomalies, but you can add your own.
 
 ## JSON Use Case Definition
 
