@@ -1,0 +1,15 @@
+V:{"uniqueId":"qotd-web","entityTypes":["component"],"name":"Web","matchTokens":["qotd-web"],"tags":["qotd:app"]} 
+V:{"uniqueId":"qotd-ratings","entityTypes":["component"],"name":"Rating","matchTokens":["qotd-rating"],"tags":["qotd:app"]} 
+V:{"uniqueId":"qotd-quote","entityTypes":["component"],"name":"Quote","matchTokens":["qotd-quote"],"tags":["qotd:app"]} 
+V:{"uniqueId":"qotd-author","entityTypes":["component"],"name":"Author","matchTokens":["qotd-author"],"tags":["qotd:app"]} 
+V:{"uniqueId":"qotd-image","entityTypes":["component"],"name":"Image","matchTokens":["qotd-image"],"tags":["qotd:app"]} 
+V:{"uniqueId":"qotd-pdf","entityTypes":["component"],"name":"PDF","matchTokens":["qotd-pdf"],"tags":["qotd:app"]} 
+V:{"uniqueId":"qotd-db","entityTypes":["database"],"name":"DB","matchTokens":["qotd-db"],"tags":["qotd:app"]} 
+E:{"_fromUniqueId":"qotd-web", "_toUniqueId":"qotd-ratings", "_edgeType":"communicatesWith" }
+E:{"_fromUniqueId":"qotd-web", "_toUniqueId":"qotd-quote", "_edgeType":"communicatesWith" }
+E:{"_fromUniqueId":"qotd-web", "_toUniqueId":"qotd-author", "_edgeType":"communicatesWith" }
+E:{"_fromUniqueId":"qotd-web", "_toUniqueId":"qotd-pdf", "_edgeType":"communicatesWith" }
+E:{"_fromUniqueId":"qotd-pdf", "_toUniqueId":"qotd-quote", "_edgeType":"communicatesWith" }
+E:{"_fromUniqueId":"qotd-author", "_toUniqueId":"qotd-image", "_edgeType":"communicatesWith" }
+E:{"_fromUniqueId":"qotd-quote", "_toUniqueId":"qotd-db", "_edgeType":"communicatesWith" }
+E:{"_fromUniqueId":"qotd-author", "_toUniqueId":"qotd-db", "_edgeType":"communicatesWith" }
