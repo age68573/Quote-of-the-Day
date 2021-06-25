@@ -18,10 +18,9 @@ oc project qotd
 oc adm policy add-scc-to-user anyuid -z default
 ```
 
-3. The kubernetes yaml files are in the `k8s` directory of this repository. Before you can apply them, you must edit the database password environment variable in the `qotd_db.yaml`, `qotd_author.yaml` and `qotd_quote.yaml` files.
+3. The kubernetes yaml files are in the `resources/k8s` directory of this repository. Before you can apply them, you must edit the database password environment variable in the `qotd_db.yaml`, `qotd_author.yaml` and `qotd_quote.yaml` files.
 
 4. Edit the `qotd_load.yaml` and `qotd_usecase.yaml` files, replacing `<YOUR OCP HOST>` with the base hostname of your cluster (i.e. `cluster1.example.com`).
-
 
 5. Run the `oc create -f` command on all the files in the `k8s` directory of this repository.  If you have cloned this repository, you can just run the following command from the top of the project.
 
@@ -95,3 +94,10 @@ route.route.openshift.io/qotd-usecase created
 9. Press the **Start** button to being the anomaly use case.  Each time a step is completed, the line will be marked with a green circle check.  A full green circle indicates the step is actively executing.  This page is auto refreshed every 2 seconds.
 
 ![Anomaly run](images/anomaly_run.png)
+
+
+## Prometheus Resources
+
+As a convience to those using Prometheus to collect metrics and generate alerts, there a few rule files in the `resources/prometheus` (thanks Ricardo) that you can use as a start.  You'll need to edit them to use your specific end points.  These alerts have been designed (values of thresholds) that will work in most environments.
+
+
