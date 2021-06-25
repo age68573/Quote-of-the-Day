@@ -11,14 +11,14 @@ oc new-project qotd
 oc new-project qotd-load
 ```
 
-2. Unfortunately the current version of the database component (based on [MariaDB base image](https://hub.docker.com/_/mariadb/)) runs as root in the container.  So for now, you will have to give this container privledges to run in the `qotd` namespace.
+2. **Note:** Unfortunately the current version of the database component (based on [MariaDB base image](https://hub.docker.com/_/mariadb/)) runs as `root` user in the container.  This means you will have to give this container privledges to run in the `qotd` namespace.  
 
 ```shell
 oc project qotd
 oc adm policy add-scc-to-user anyuid -z default
 ```
 
-3. The kubernetes yaml files are in the `resources/k8s` directory of this repository. Before you can apply them, you must edit the database password environment variable in the `qotd_db.yaml`, `qotd_author.yaml` and `qotd_quote.yaml` files.
+3. The kubernetes yaml files are in the `resources/k8s` directory of this repository. Before you can apply them, you must edit the database password  environment variable in the `qotd_db.yaml`, `qotd_author.yaml` and `qotd_quote.yaml` files.  At this time, the **value of the password must be `root`**. This is because that was the initial password used when the database was configured in the Dockerfile.  If anyone knows how to make this better please let me know!  Also if you are wondering why I just don't edit it for you, I can't. This is because security scanning processes will find it and make me change it - it already happened once :-). 
 
 4. Edit the `qotd_load.yaml` and `qotd_usecase.yaml` files, replacing `<YOUR OCP HOST>` with the base hostname of your cluster (i.e. `cluster1.example.com`).
 
