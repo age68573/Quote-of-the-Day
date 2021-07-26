@@ -1,27 +1,24 @@
-# Anomaly: Author and Rating Services Slow
+# Anomaly: Author and Image Services Slowage
 
 This use case executes the following steps:
 
-1. Two new types of log entries are introduced in the Author and Rating service.  The first is of the form:
-
-    ```
-    Incoming request for resource {{URL}} source: {{IP}} 
-    ```
-    It repeats about every 3 seconds.
-
-    The second of the form:
+1. One new type of log entry is introduced in the Author and Image services, which is of the form:
 
     ```
     WARNING incoming {{VERB}} request from {{IP}} rejected 
     ```
-    It repeats about every 3 seconds.
 
-    The use case pauses for 2 minutes.
+    Such log entry repeats about every second.
 
-2. The Author and Rating service latency is set to delay 2 seconds nominally.
+1. The Author and Image services latency is set to delay 2 seconds nominally.
 
+1. Execution of the use case pauses for about 5 seconds.
 
+1. No more anomalous log entries are introduced in the Author and Image services, while the introduced latency in both services is kept.
 
+As reference, see Kibana screenshot below.
+
+![Author and Image Services Slowage Logs](./uc_author_image_slow-logs.png "Author and Image Services Slowage Logs")
 
 ## Source
 
