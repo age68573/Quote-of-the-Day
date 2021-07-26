@@ -83,7 +83,7 @@ More involved scenarios can be defined and run against the application, with the
 This application makes heavy use of a normal distribtion [number generator](https://en.wikipedia.org/wiki/Box%E2%80%93Muller_transform).  It is used to vary the delays between execution of use case steps, as well as in the api response time of all the app's components as well as the load generator.
 
 - [Ratings Service Failure](uc_rating_failure.md)
-- [Author and Rating Service Slow](uc_author_rating_slow.md)
+- [Author and Image Service Slowage](./uc_author_image_slow.md)
 
 ![anomaly home](images/anomaly_home.png)
 
