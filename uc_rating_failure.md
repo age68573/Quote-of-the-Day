@@ -27,85 +27,102 @@ The log anomaly appears in the log aggregator as:
 
 ```json
 {
-    "id": "a_ratings_failure",
-    "name": "Rating service failure",
-    "description": "This use case simulates a failure in the ratings service.  It starts with the introduction of a new type of log entry.  Then the service latency, CPU and memory usage are all increased.  ",
-    "steps": [
-        {
-            "name": "Start new repeating log warning about memory checksum every 2 seconds",
-            "type": "add_logger",
-            "service": "rating",
-            "log": {
-                "id": "log1",
-                "name": "memory checksum",
-                "template": "WARNING - memory checksum doesn't match {{WORD}} ",
-                "fields": {
-                    "WORD": {
-                        "type": "word"
-                    }
-                },
-                "repeat": {
-                    "mean": 2000,
-                    "stdev": 1000,
-                    "min": 2000,
-                    "max": 4000
-                }
-            }
+  "id": "a_ratings_failure",
+  "name": "Rating service failure",
+  "description": "This use case simulates a failure in the ratings service.  It starts with the introduction of a new type of log entry.  Then the service latency, CPU and memory usage are all increased.  ",
+  "steps": [
+    {
+      "name": "Start new repeating log warning about memory checksum every 2 seconds",
+      "type": "add_logger",
+      "service": "rating",
+      "log": {
+        "id": "log1",
+        "name": "memory checksum",
+        "template": "WARNING - memory checksum doesn't match {{WORD}} ",
+        "fields": {
+          "WORD": {
+            "type": "word"
+          }
         },
-        {
-            "name": "Start log warning about requests for resource fro IP address (author service).  Repeats every 1.5 seconds.",
-            "type": "add_logger",
-            "service": "rating",
-            "log": {
-                "id": "resreq1",
-                "name": "dangerwill",
-                "template": "DANGER Will Robinson. Unexpected request for {{URL}} from source: {{IP}} ",
-                "fields": {
-                    "URL": {
-                        "type": "url"
-                    },
-                    "IP": {
-                        "type": "ip"
-                    }
-                },
-                "repeat": {
-                    "mean": 1500,
-                    "stdev": 100,
-                    "min": 2000,
-                    "max": 4000
-                }
-            }
-        },
-        {
-            "name": "Increase memory usage",
-            "type": "metric",
-            "service": "rating",
-            "metric": "mem",
-            "value": {
-                "hogs": 8
-            }
-        },
-        {
-            "name": "Increase cpu usage",
-            "type": "metric",
-            "service": "rating",
-            "metric": "cpu",
-            "value": {
-                "hogs": 8
-            }
-        },
-        {
-            "name": "Increase service delay (2s)",
-            "type": "metric",
-            "service": "rating",
-            "metric": "api",
-            "value": {
-                "mean": 2000,
-                "stdev": 200,
-                "min": 200,
-                "max": 1100
-            }
+        "repeat": {
+          "mean": 4000,
+          "stdev": 1000,
+          "min": 2000,
+          "max": 8000
         }
-    ]
+      }
+    },
+    {
+      "name": "Start log warning about requests for resource fro IP address (author service).  Repeats every 1.5 seconds.",
+      "type": "add_logger",
+      "service": "rating",
+      "log": {
+        "id": "resreq1",
+        "name": "dangerwill",
+        "template": "DANGER Will Robinson. Unexpected request for {{URL}} from source: {{IP}} ",
+        "fields": {
+          "URL": {
+            "type": "url"
+          },
+          "IP": {
+            "type": "ip"
+          }
+        },
+        "repeat": {
+          "mean": 3500,
+          "stdev": 100,
+          "min": 2000,
+          "max": 7000
+        }
+      }
+    },
+    {
+      "name": "Increase memory usage",
+      "type": "metric",
+      "service": "rating",
+      "metric": "mem",
+      "value": {
+        "hogs": 8
+      }
+    },
+    {
+      "name": "Increase cpu usage",
+      "type": "metric",
+      "service": "rating",
+      "metric": "cpu",
+      "value": {
+        "hogs": 8
+      }
+    },
+    {
+      "name": "Increase service delay (2s)",
+      "type": "metric",
+      "service": "rating",
+      "metric": "api",
+      "value": {
+        "mean": 2000,
+        "stdev": 200,
+        "min": 200,
+        "max": 1100
+      }
+    },
+    {
+      "name": "Pause 5 seconds",
+      "type": "delay",
+      "duration": "5000"
+    },
+    {
+      "name": "Remove first logger",
+      "type": "remove_logger",
+      "service": "rating",
+      "logid": "log1"
+    },
+    {
+      "name": "Remove second logger",
+      "type": "remove_logger",
+      "service": "rating",
+      "logid": "resreq1"
+    }
+  ]
 }
 ```
