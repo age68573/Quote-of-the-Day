@@ -84,7 +84,7 @@ This application makes heavy use of a normal distribution [number generator](htt
 
 - [Ratings service failure](uc_rating_failure.md)
 - [Author and Image Service Slowage](./uc_author_image_slow.md)
-- Rating, author, image service cascade failure
+- [Rating, author, image service cascade failure](uc_rating_author_image_failure.md)
 
 ![anomaly home](images/anomaly_home.png)
 

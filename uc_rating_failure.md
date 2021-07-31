@@ -8,21 +8,20 @@ This use case executes the following steps:
     WARNING - memory checksum doesn't match {{WORD}}
     ```
     and
+
     ```
     DANGER Will Robinson. Unexpected request for {{URL}} from source: {{IP}} 
     ```
 
-2. Next an increase in CPU, memory and latency is introduced.  The CPU and memory are near but do not reach thier limits (when deployed in a kubernetes pod).  The latency is about 2 seconds.
+1. Next, an increase in CPU, memory and latency is introduced.  The CPU and memory are near but do not reach their limits (when deployed in a Kubernetes pod).  The latency is about 2 seconds.
 
+1. After about 5 secs, no more anomalous log entries are introduced in the ratings service, while the introduced latency and CPU and memory high usage are kept.
 
 ## Log Anomaly
 
 The log anomaly appears in the log aggregator as:
 
 ![elk](images/ratings_kibana.png)
-
-
-
 
 ## Source
 
