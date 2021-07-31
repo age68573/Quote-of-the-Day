@@ -2,23 +2,32 @@
 
 This use case executes the following steps:
 
-1. One new type of log entry is introduced in the Author and Image services, which is of the form:
+1. Several new types of log entries are introduced in the Author and Image services. The templates for these are shown below.
 
-    ```
-    WARNING incoming {{VERB}} request from {{IP}} rejected 
-    ```
+    * Added in Author service about every second:
+        ```
+        WARNING incoming {{VERB}} request from {{IP}} rejected 
+        ```
 
-    Such log entry repeats about every second.
+    * Added in Author service about every three seconds:
+        ```
+        DANGER Will Robinson. Unexpected request for {{URL}} from source: {{IP}}
+        ```
+
+    * Added in Image service about every three seconds:
+        ```
+        ERROR possible hacking to access resource {{URL}} from source: {{IP}} 
+        ```
+
+    * Added in Image service about every second:
+
+        ```
+        DANGER external {{VERB}} request from known malicious {{IP}} was rejected 
+        ```
 
 1. The Author and Image services latency is set to delay 2 seconds nominally.
 
-1. Execution of the use case pauses for about 5 seconds.
-
-1. No more anomalous log entries are introduced in the Author and Image services, while the introduced latency in both services is kept.
-
-As reference, see Kibana screenshot below.
-
-![Author and Image Services Slowage Logs](./uc_author_image_slow-logs.png "Author and Image Services Slowage Logs")
+1. After about 5 seconds, no more anomalous log entries are introduced in the Author and Image services, while the introduced latency in both services is kept.
 
 ## Source
 
@@ -26,10 +35,58 @@ As reference, see Kibana screenshot below.
 {
   "id": "image_author_slow",
   "name": "Author and Image Service Slowage",
-  "description": "New log entries are added to author and image services.  A minute later they both experience harp increases in CPU and memory usage. The response time of their primary services near 2 seconds.",
+  "description": "New log entries are added to author and image services. They both experience sharp increases in response time of their primary services, near 2 seconds.",
   "steps": [
     {
-      "name": "Start log warning about incoming HTTP requests from external IP address (author service).  Repeats about every second.",
+      "name": "Start log warning about requests for resource from IP address (author service). Repeats every 3 seconds.",
+      "type": "add_logger",
+      "service": "author",
+      "log": {
+        "id": "resreq1",
+        "name": "dangerwill",
+        "template": "DANGER Will Robinson. Unexpected request for {{URL}} from source: {{IP}} ",
+        "fields": {
+          "URL": {
+            "type": "url"
+          },
+          "IP": {
+            "type": "ip"
+          }
+        },
+        "repeat": {
+          "mean": 3000,
+          "stdev": 100,
+          "min": 2000,
+          "max": 4000
+        }
+      }
+    },
+    {
+      "name": "Start log warning about requests for resource from IP address (image service). Repeats every 3 seconds.",
+      "type": "add_logger",
+      "service": "image",
+      "log": {
+        "id": "resreq1",
+        "name": "possible hack",
+        "template": "ERROR possible hacking to access resource {{URL}} from source: {{IP}} ",
+        "fields": {
+          "URL": {
+            "type": "url"
+          },
+          "IP": {
+            "type": "ip"
+          }
+        },
+        "repeat": {
+          "mean": 3000,
+          "stdev": 100,
+          "min": 2000,
+          "max": 4000
+        }
+      }
+    },
+    {
+      "name": "Start log warning about incoming HTTP requests from external IP address (author service). Repeats about every second.",
       "type": "add_logger",
       "service": "author",
       "log": {
@@ -80,13 +137,13 @@ As reference, see Kibana screenshot below.
       }
     },
     {
-      "name": "Start log warning about incoming HTTP requests from external IP address (author service).  Repeats about every second.",
+      "name": "Start log warning about incoming HTTP requests from external IP address (author service). Repeats about every second.",
       "type": "add_logger",
       "service": "image",
       "log": {
         "id": "in_req",
         "name": "warn incoming",
-        "template": "WARNING incoming {{VERB}} request from {{IP}} rejected ",
+        "template": "DANGER external {{VERB}} request from known malicious {{IP}} was rejected ",
         "fields": {
           "IP": {
             "type": "ip"
@@ -131,7 +188,7 @@ As reference, see Kibana screenshot below.
       }
     },
     {
-      "name": "Increase author service delay (2s)",
+      "name": "Increase rating service delay (2s)",
       "type": "metric",
       "service": "author",
       "metric": "api",
@@ -152,8 +209,7 @@ As reference, see Kibana screenshot below.
         "stdev": 200,
         "min": 200,
         "max": 1100
-      },
-      "ramp": 100000
+      }
     },
     {
       "name": "Pause 5 seconds",
@@ -161,13 +217,25 @@ As reference, see Kibana screenshot below.
       "duration": "5000"
     },
     {
-      "name": "Remove first logger - author",
+      "name": "Remove first logger",
+      "type": "remove_logger",
+      "service": "author",
+      "logid": "resreq1"
+    },
+    {
+      "name": "Remove second logger",
       "type": "remove_logger",
       "service": "author",
       "logid": "in_req"
     },
     {
-      "name": "Remove second logger - image",
+      "name": "Remove first logger",
+      "type": "remove_logger",
+      "service": "image",
+      "logid": "resreq1"
+    },
+    {
+      "name": "Remove second logger",
       "type": "remove_logger",
       "service": "image",
       "logid": "in_req"
