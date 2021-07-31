@@ -71,7 +71,7 @@ spec:
         expiryTime: "60"
 
     - alert: AuthorServiceDown
-      expr: up{container="qotd-author"} != 1
+      expr: (up{container="qotd-author"} OR on() vector(0)) != 1
       for: 20s
       labels:
         severity: critical
