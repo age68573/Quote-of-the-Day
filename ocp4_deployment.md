@@ -133,7 +133,7 @@ As a convenience to those using or wanting to use Prometheus on OpenShift to col
 1. Deploy the the alerting rules.
 
     ```
-    oc apply -f rules*.yml
+    oc apply -f rules_author.yml -f rules_image.yml -f rules_rating.yml -f rules_web.yml
     ```
 
 1. Once all steps above are completed, wait about a minute or so and then validate that Prometheus metrics from QotD are scraped as expected by going to your OpenShift console and navigating to the `Monitoring` -> `Metrics` view. On the `Metrics` panel, execute the `nodejs_heap_size_used_bytes{container="qotd-image"}` query to gather the `nodejs_heap_size_used_bytes` metric from the container named `qotd-image`:
