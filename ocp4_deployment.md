@@ -20,12 +20,14 @@ These instructions are by no means the only way QotD can be deployed.  Feel free
 
 1. The Kubernetes yaml files are in the `resources/k8s` directory of this repository. Before you can apply them, you must edit the database password  environment variable in the `qotd_db.yaml`, `qotd_author.yaml` and `qotd_quote.yaml` files.  At this time, the **value of the password must be `root`**. This is because that was the initial password used when the database was configured in the Dockerfile.  If anyone knows how to make this better please let me know!  Also if you are wondering why I just don't edit it for you, I can't. This is because security scanning processes will find it and make me change it - it already happened once :-). 
 
-1. Edit the `qotd_load.yaml` and `qotd_usecase.yaml` files, replacing `<YOUR OCP HOST>` with the base hostname of your cluster (i.e. `cluster1.example.com`).
+1. Edit the `qotd_load.yaml` and `qotd_usecase.yaml` files, replacing `<YOUR OCP HOST>` with the base hostname of your cluster (e.g. `cluster1.example.com`, `demo-apps.cp.fyre.ibm.com`).
 
-1. Run the `oc create -f` command on all the files in the `k8s` directory of this repository.  If you have cloned this repository, you can just run the following command from the top of the project.
+1. If you are not using Instana, you should edit the `qotd_author.yaml`, `qotd_image_yaml`, `qotd_pdf.yaml`, `qotd_quote.yaml`, `qotd_rating.yaml`, and `qotd_web.yaml` files, updating the value of `ENABLE_INSTANA` to `false`.
+
+1. Run the `oc apply -f` command on all the files in the `k8s` directory of this repository.  If you have cloned this repository, you can just run the following command from the top of the project.
 
     ```shell
-    oc create -f k8s/
+    oc apply -f k8s/
     ```
 
     You should see a confirmation of the creation of the new resources.
@@ -92,14 +94,13 @@ These instructions are by no means the only way QotD can be deployed.  Feel free
 
     ![Anomaly home page](images/anomaly_home.png)
 
-1. Press the **Start** button to being the anomaly use case.  Each time a step is completed, the line will be marked with a green circle check.  A full green circle indicates the step is actively executing.  This page is auto refreshed every 2 seconds.
+1. Press the **Start** button on the anomaly use case page.  Each time a step is completed, the line will be marked with a green circle check.  A full green circle indicates the step is actively executing.  This page is auto refreshed every 2 seconds.
 
     ![Anomaly run](images/anomaly_run.png)
 
-
 ## Prometheus Resources
 
-As a convenience to those using or wanting to use Prometheus on OpenShift to collect QotD metrics and generate alerts, we have included the OpenShift assets for doing so in the `resources/prometheus` (thanks Ricardo) folder. For deploying such assets to your OpenShift cluster, we assume you will use an OpenShift cluster administrator userID. Otherwise, you'll need to take additional steps for monitoring and collecting QotD metrics (doing so using a **non** administrative userID is beyond the scope of this document). Also, we assume you are using OpenShift version that supports monitoring of user-defined projects (for more details see [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.6/monitoring/enabling-monitoring-for-user-defined-projects.html)).
+As a convenience to those using or wanting to use Prometheus on OpenShift to collect QotD metrics and generate alerts, we have included the OpenShift assets for doing so in the `resources/prometheus` (thanks Ricardo) folder. For deploying such assets to your OpenShift cluster, we assume you will use an OpenShift cluster administrator userID. Otherwise, you'll need to take additional steps for monitoring and collecting QotD metrics (doing so using a **non** administrative userID is beyond the scope of this document). Also, we assume you are using OpenShift version that supports monitoring of user-defined projects (for more details see [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.6/monitoring/enabling-monitoring-for-user-defined-projects.html)). We've tested the commands below on OPenShift v4.6.
 
 1. First navigate to the `resources/prometheus` folder on your local workstation.
 
