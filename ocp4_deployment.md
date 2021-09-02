@@ -24,10 +24,10 @@ These instructions are by no means the only way QotD can be deployed.  Feel free
 
 1. If you are not using Instana, you should edit the `qotd_author.yaml`, `qotd_image_yaml`, `qotd_pdf.yaml`, `qotd_quote.yaml`, `qotd_rating.yaml`, and `qotd_web.yaml` files, updating the value of `ENABLE_INSTANA` to `false`.
 
-1. Run the `oc apply -f` command on all the files in the `k8s` directory of this repository.  If you have cloned this repository, you can just run the following command from the top of the project.
+1. Run the `oc apply -f` command on all the files in the `k8s/ocp_okd` directory of this repository.  If you have cloned this repository, you can just run the following command from the top of the project.
 
     ```shell
-    oc apply -f k8s/
+    oc apply -f k8s/ocp_okd/
     ```
 
     You should see a confirmation of the creation of the new resources.
