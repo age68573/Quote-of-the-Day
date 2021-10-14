@@ -8,7 +8,7 @@ spec:
   - name: image
     rules:
     - alert: ImageHighRequestLatency
-      expr: sum(rate(http_request_duration_seconds_sum{instance="qotd-image-qotd.apps.<YOUR OCP HOST>:80",job="qotd",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{instance="qotd-image-qotd.apps.<YOUR OCP HOST>:80",job="qotd",method="GET",route="/images/#val",status="2XX"}[3m]))  > 0.5
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[3m]))  > 0.5
       for: 1m
       labels:
         severity: major
@@ -18,7 +18,7 @@ spec:
         alertGroup: qotd-latency
         expiryTime: "60"
     - alert: ImageVeryHighRequestLatency
-      expr: sum(rate(http_request_duration_seconds_sum{instance="qotd-image-qotd.apps.<YOUR OCP HOST>:80",job="qotd",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{instance="qotd-image-qotd.apps.<YOUR OCP HOST>:80",job="qotd",method="GET",route="/images/#val",status="2XX"}[3m]))  > 1.0
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[3m]))  > 1.0
       for: 1m
       labels:
         severity: critical
@@ -29,7 +29,7 @@ spec:
         expiryTime: "60"
 
     - alert: ImageHighCPUUsage
-      expr: rate(process_cpu_seconds_total{instance="qotd-image-qotd.apps.<YOUR OCP HOST>:80",job="qotd"}[1m]) > 0.015
+      expr: rate(process_cpu_seconds_total{container="qotd-image"}[1m]) > 0.015
       for: 1m
       labels:
         severity: major
@@ -39,7 +39,7 @@ spec:
         alertGroup: qotd-cpu
         expiryTime: "60"
     - alert: ImageVeryHighCPUUsage
-      expr: rate(process_cpu_seconds_total{instance="qotd-image-qotd.apps.<YOUR OCP HOST>:80",job="qotd"}[1m]) > 0.020
+      expr: rate(process_cpu_seconds_total{container="qotd-image"}[1m]) > 0.020
       for: 1m
       labels:
         severity: critical
@@ -50,7 +50,7 @@ spec:
         expiryTime: "60"
 
     - alert: ImageHighMemoryUsage
-      expr: nodejs_heap_size_used_bytes{instance="qotd-image-qotd.apps.<YOUR OCP HOST>:80",job="qotd"} > 40000000
+      expr: nodejs_heap_size_used_bytes{container="qotd-image"} > 40000000
       for: 1m
       labels:
         severity: major
@@ -60,7 +60,7 @@ spec:
         alertGroup: qotd-memory
         expiryTime: "60"
     - alert: ImageVeryHighMemoryUsage
-      expr: nodejs_heap_size_used_bytes{instance="qotd-image-qotd.apps.<YOUR OCP HOST>:80",job="qotd"} > 50000000
+      expr: nodejs_heap_size_used_bytes{container="qotd-image"} > 50000000
       for: 1m
       labels:
         severity: critical
@@ -71,7 +71,7 @@ spec:
         expiryTime: "60"
 
     - alert: ImageServiceDown
-      expr: up{instance="qotd-image-qotd.apps.<YOUR OCP HOST>:80",job="qotd-k8s"} < 1
+      expr: (up{container="qotd-image"} OR on() vector(0)) != 1
       for: 20s
       labels:
         severity: critical

@@ -8,7 +8,7 @@ spec:
   - name: web
     rules:
     - alert: WebHighRequestLatencyDailyQuote
-      expr: sum(rate(http_request_duration_seconds_sum{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",method="GET",route="/",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",method="GET",route="/",status="2XX"}[1m]))  > 1.0
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) > 1.0
       for: 1m
       labels:
         severity: major
@@ -18,7 +18,7 @@ spec:
         alertGroup: qotd-latency
         expiryTime: "60"
     - alert: WebVeryHighRequestLatencyRandomQuote
-      expr: sum(rate(http_request_duration_seconds_sum{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",method="GET",route="/",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",method="GET",route="/",status="2XX"}[1m]))  > 2.0
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) > 2.0
       for: 1m
       labels:
         severity: critical
@@ -28,7 +28,7 @@ spec:
         alertGroup: qotd-latency
         expiryTime: "60"
     - alert: WebHighRequestLatencyRandomQuote
-      expr: sum(rate(http_request_duration_seconds_sum{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",method="GET",route="/random",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",method="GET",route="/random",status="2XX"}[1m]))  > 1.0
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) > 1.0
       for: 1m
       labels:
         severity: major
@@ -38,7 +38,7 @@ spec:
         alertGroup: qotd-latency
         expiryTime: "60"
     - alert: WebVeryHighRequestLatencyDailyQuote
-      expr: sum(rate(http_request_duration_seconds_sum{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",method="GET",route="/random",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",method="GET",route="/random",status="2XX"}[1m]))  > 2.0
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) > 2.0
       for: 1m
       labels:
         severity: critical
@@ -49,7 +49,7 @@ spec:
         expiryTime: "60"
 
     - alert: WebHighCPUUsage
-      expr: rate(process_cpu_seconds_total{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",job="qotd"}[1m]) > 0.025
+      expr: rate(process_cpu_seconds_total{container="qotd-web"}[1m]) > 0.025
       for: 1m
       labels:
         severity: major
@@ -59,7 +59,7 @@ spec:
         alertGroup: qotd-cpu
         expiryTime: "60"
     - alert: WebVeryHighCPUUsage
-      expr: rate(process_cpu_seconds_total{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",job="qotd"}[1m]) > 0.05
+      expr: rate(process_cpu_seconds_total{container="qotd-web"}[1m]) > 0.05
       for: 1m
       labels:
         severity: critical
@@ -70,7 +70,7 @@ spec:
         expiryTime: "60"
 
     - alert: WebHighMemoryUsage
-      expr: nodejs_heap_size_used_bytes{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",job="qotd"} > 40000000
+      expr: nodejs_heap_size_used_bytes{container="qotd-web"} > 40000000
       for: 1m
       labels:
         severity: major
@@ -80,7 +80,7 @@ spec:
         alertGroup: qotd-memory
         expiryTime: "60"
     - alert: WebVeryHighMemoryUsage
-      expr: nodejs_heap_size_used_bytes{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",job="qotd"} > 50000000
+      expr: nodejs_heap_size_used_bytes{container="qotd-web"} > 50000000
       for: 1m
       labels:
         severity: critical
@@ -91,7 +91,7 @@ spec:
         expiryTime: "60"
 
     - alert: WebServiceDown
-      expr: up{instance="qotd-web-qotd.apps.<YOUR OCP HOST>:80",job="qotd-k8s"} < 1
+      expr: (up{container="qotd-web"} OR on() vector(0)) != 1
       for: 20s
       labels:
         severity: critical

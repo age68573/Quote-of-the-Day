@@ -1,6 +1,6 @@
 # Quote of the Day
 
-The Quote of the Day (QotD) application is demonstration microservice application, specifically for use with IBM Watson AIOps.  It is optionally instrumented for Istana, and provides a wealth of logs and metrics (Prometheus compatible).
+The Quote of the Day (QotD) application is demonstration micro-service application, specifically for use with IBM Watson AIOps.  It is optionally instrumented for Istana, and provides a wealth of logs and metrics (Prometheus compatible).
 
 ## What it does
 
@@ -14,7 +14,7 @@ In addition to the application itself there is a load generator and anomaly gene
 
 ## Installation
 
-This application does not have a helm chart (yet), nor has an operator been written for kubernetes deployments.  Therefore you will need to manually deploy the components directly from yaml files.
+This application does not have a helm chart (yet), nor has an operator been written for Kubernetes deployments.  Therefore you will need to manually deploy the components directly from yaml files.
 
 [Deploy to OpenShift 4.x](ocp4_deployment.md)
 
@@ -80,16 +80,17 @@ The load varys according to the time of day. Each round of use case executions (
 
 More involved scenarios can be defined and run against the application, with the ability to manipulate the metrics, response time and introduce new log entries.  The following scenarios have been pre-defined.  Future releases of this application (assuming anyone uses it), will make it much easier to define your own scenarios and add it to the Use Case generator application.
 
-This application makes heavy use of a normal distribtion [number generator](https://en.wikipedia.org/wiki/Box%E2%80%93Muller_transform).  It is used to vary the delays between execution of use case steps, as well as in the api response time of all the app's components as well as the load generator.
+This application makes heavy use of a normal distribution [number generator](https://en.wikipedia.org/wiki/Box%E2%80%93Muller_transform).  It is used to vary the delays between execution of use case steps, as well as in the api response time of all the app's components as well as the load generator.
 
-- [Ratings Service Failure](uc_rating_failure.md)
-- [Author and Rating Service Slow](uc_author_rating_slow.md)
+- [Ratings service failure](uc_rating_failure.md)
+- [Author and Image Service Slowage](./uc_author_image_slow.md)
+- [Rating, author, image service cascade failure](uc_rating_author_image_failure.md)
 
 ![anomaly home](images/anomaly_home.png)
 
 Note: if you stop the anomaly before it completes itself, then it will remain in the state it was stopped.  You will probably want to go back to the home page and press the **Reset All Services to Factory Settings** button to ensure the application's components are in a known state.
 
-As the anomaly plays out the UI will indicated completed and current tasks.
+As the anomaly plays out, the UI will indicate completed and current tasks.
 
 ![anomaly run](images/anomaly_run.png)
 
