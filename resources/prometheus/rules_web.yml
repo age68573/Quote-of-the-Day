@@ -7,56 +7,25 @@ spec:
   groups:
   - name: web
     rules:
-    - alert: WebHighRequestLatencyDailyQuote
-      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) > 1.0
-      for: 1m
-      labels:
-        severity: Major
-      annotations:
-        summary: Web service response time over past minute is significantly high (> 0.5s)
-        nodeName: qotd-web
-        alertGroup: qotd-latency
-        expiryTime: "300"
-    - alert: WebVeryHighRequestLatencyRandomQuote
+    - alert: WebVeryHighRequestLatencyDailyQuote
       expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) > 2.0
       for: 1m
       labels:
         severity: Critical
       annotations:
-        summary: Web service response time over past minute is significantly high (> 1.0s)
+        summary: Web service response time (for daily quote) over past minute is significantly high (> 2.0s)
         nodeName: qotd-web
         alertGroup: qotd-latency
         expiryTime: "300"
-    - alert: WebHighRequestLatencyRandomQuote
-      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) > 1.0
-      for: 1m
-      labels:
-        severity: Major
-      annotations:
-        summary: Web service response time over past minute is significantly high (> 0.5s)
-        nodeName: qotd-web
-        alertGroup: qotd-latency
-        expiryTime: "300"
-    - alert: WebVeryHighRequestLatencyDailyQuote
+    - alert: WebVeryHighRequestLatencyRandomQuote
       expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) > 2.0
       for: 1m
       labels:
         severity: Critical
       annotations:
-        summary: Web service response time over past minute is significantly high (> 1.0s)
+        summary: Web service response time (for random quote) over past minute is significantly high (> 2.0s)
         nodeName: qotd-web
         alertGroup: qotd-latency
-        expiryTime: "300"
-
-    - alert: WebHighCPUUsage
-      expr: rate(process_cpu_seconds_total{container="qotd-web"}[1m]) > 0.025
-      for: 1m
-      labels:
-        severity: Major
-      annotations:
-        summary: Web service CPU usage high
-        nodeName: qotd-web
-        alertGroup: qotd-cpu
         expiryTime: "300"
     - alert: WebVeryHighCPUUsage
       expr: rate(process_cpu_seconds_total{container="qotd-web"}[1m]) > 0.05
@@ -68,17 +37,6 @@ spec:
         nodeName: qotd-web
         alertGroup: qotd-cpu
         expiryTime: "300"
-
-    - alert: WebHighMemoryUsage
-      expr: nodejs_heap_size_used_bytes{container="qotd-web"} > 40000000
-      for: 1m
-      labels:
-        severity: Major
-      annotations:
-        summary: Web service Mem usage high
-        nodeName: qotd-web
-        alertGroup: qotd-memory
-        expiryTime: "300"
     - alert: WebVeryHighMemoryUsage
       expr: nodejs_heap_size_used_bytes{container="qotd-web"} > 50000000
       for: 1m
@@ -89,7 +47,6 @@ spec:
         nodeName: qotd-web
         alertGroup: qotd-memory
         expiryTime: "300"
-
     - alert: WebServiceDown
       expr: (up{container="qotd-web"} OR on() vector(0)) != 1
       for: 20s
@@ -100,4 +57,3 @@ spec:
         nodeName: qotd-web
         alertGroup: qotd-service
         expiryTime: "300"
-

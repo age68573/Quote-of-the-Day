@@ -7,16 +7,6 @@ spec:
   groups:
   - name: rating
     rules:
-    - alert: RatingHighRequestLatency
-      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 0.5
-      for: 1m
-      labels:
-        severity: Major
-      annotations:
-        summary: Rating service response time over past minute is significantly high (> 0.5s) 
-        nodeName: qotd-rating
-        alertGroup: qotd-latency
-        expiryTime: "300"
     - alert: RatingVeryHighRequestLatency
       expr: sum(rate(http_request_duration_seconds_sum{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 1.0
       for: 1m
@@ -26,17 +16,6 @@ spec:
         summary: Rating service response time over past minute is significantly high (> 1.0s)
         nodeName: qotd-rating
         alertGroup: qotd-latency
-        expiryTime: "300"
-
-    - alert: RatingHighCPUUsage
-      expr: rate(process_cpu_seconds_total{container="qotd-rating"}[1m]) > 0.015
-      for: 1m
-      labels:
-        severity: Major
-      annotations:
-        summary: Rating service CPU usage high 
-        nodeName: qotd-rating
-        alertGroup: qotd-cpu
         expiryTime: "300"
     - alert: RatingVeryHighCPUUsage
       expr: rate(process_cpu_seconds_total{container="qotd-rating"}[1m]) > 0.020
@@ -48,17 +27,6 @@ spec:
         nodeName: qotd-rating
         alertGroup: qotd-cpu
         expiryTime: "300"
-        
-    - alert: RatingHighMemoryUsage
-      expr: nodejs_heap_size_used_bytes{container="qotd-rating"} > 40000000
-      for: 1m
-      labels:
-        severity: Major
-      annotations:
-        summary: Rating service Mem usage high
-        nodeName: qotd-rating
-        alertGroup: qotd-memory
-        expiryTime: "300"
     - alert: RatingVeryHighMemoryUsage
       expr: nodejs_heap_size_used_bytes{container="qotd-rating"} > 60000000
       for: 1m
@@ -69,7 +37,6 @@ spec:
         nodeName: qotd-rating
         alertGroup: qotd-memory
         expiryTime: "300"
-
     - alert: RatingServiceDown
       expr: (up{container="qotd-rating"} OR on() vector(0)) != 1
       for: 20s
@@ -80,4 +47,3 @@ spec:
         nodeName: qotd-rating
         alertGroup: qotd-service
         expiryTime: "300"
-

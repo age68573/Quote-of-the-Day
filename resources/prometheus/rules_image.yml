@@ -7,16 +7,6 @@ spec:
   groups:
   - name: image
     rules:
-    - alert: ImageHighRequestLatency
-      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[3m]))  > 0.5
-      for: 1m
-      labels:
-        severity: Major
-      annotations:
-        summary: Image service response time over past minute is significantly high (> 0.5s)
-        nodeName: qotd-image
-        alertGroup: qotd-latency
-        expiryTime: "300"
     - alert: ImageVeryHighRequestLatency
       expr: sum(rate(http_request_duration_seconds_sum{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[3m]))  > 1.0
       for: 1m
@@ -26,17 +16,6 @@ spec:
         summary: Image service response time over past minute is significantly high (> 1.0s)
         nodeName: qotd-image
         alertGroup: qotd-latency
-        expiryTime: "300"
-
-    - alert: ImageHighCPUUsage
-      expr: rate(process_cpu_seconds_total{container="qotd-image"}[1m]) > 0.015
-      for: 1m
-      labels:
-        severity: Major
-      annotations:
-        summary: Image service CPU usage high
-        nodeName: qotd-image
-        alertGroup: qotd-cpu
         expiryTime: "300"
     - alert: ImageVeryHighCPUUsage
       expr: rate(process_cpu_seconds_total{container="qotd-image"}[1m]) > 0.020
@@ -48,17 +27,6 @@ spec:
         nodeName: qotd-image
         alertGroup: qotd-cpu
         expiryTime: "300"
-
-    - alert: ImageHighMemoryUsage
-      expr: nodejs_heap_size_used_bytes{container="qotd-image"} > 40000000
-      for: 1m
-      labels:
-        severity: Major
-      annotations:
-        summary: Image service Mem usage high
-        nodeName: qotd-image
-        alertGroup: qotd-memory
-        expiryTime: "300"
     - alert: ImageVeryHighMemoryUsage
       expr: nodejs_heap_size_used_bytes{container="qotd-image"} > 50000000
       for: 1m
@@ -69,7 +37,6 @@ spec:
         nodeName: qotd-image
         alertGroup: qotd-memory
         expiryTime: "300"
-
     - alert: ImageServiceDown
       expr: (up{container="qotd-image"} OR on() vector(0)) != 1
       for: 20s
@@ -80,4 +47,3 @@ spec:
         nodeName: qotd-image
         alertGroup: qotd-service
         expiryTime: "300"
-
