@@ -17,16 +17,6 @@ spec:
         nodeName: qotd-web
         alertGroup: qotd-latency
         expiryTime: "300"
-    - alert: WebVeryHighRequestLatencyRandomQuote
-      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) > 2.0
-      for: 1m
-      labels:
-        severity: Critical
-      annotations:
-        summary: Web service response time (for random quote) over past minute is significantly high (> 2.0s)
-        nodeName: qotd-web
-        alertGroup: qotd-latency
-        expiryTime: "300"
     - alert: WebVeryHighCPUUsage
       expr: rate(process_cpu_seconds_total{container="qotd-web"}[1m]) > 0.05
       for: 1m
