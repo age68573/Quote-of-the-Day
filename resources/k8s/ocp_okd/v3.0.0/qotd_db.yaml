@@ -34,6 +34,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: qotd-db
+  namespace: qotd
   labels:
     app: qotd-db
     tier: data
