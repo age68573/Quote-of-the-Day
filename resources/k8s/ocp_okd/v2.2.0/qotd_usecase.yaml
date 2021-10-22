@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: main
-          image: registry.gitlab.com/quote-of-the-day/qotd-usecase-generator:latest
+          image: registry.gitlab.com/quote-of-the-day/qotd-usecase-generator:2.2.0
           imagePullPolicy: Always
           ports:
             - name: http
@@ -27,28 +27,16 @@ spec:
           env:
             - name: LOCAL_LOGGING
               value: "false"
-            - name: QOTD_WEB_HOST
-              value: "http://qotd-web-qotd.apps.<YOUR OCP HOST>"
             - name: QOTD_WEB_SVC
               value: "http://qotd-web-svc-qotd.apps.<YOUR OCP HOST>"
-            - name: QOTD_QUOTE_HOST
-              value: "http://qotd-quote-qotd.apps.<YOUR OCP HOST>"
             - name: QOTD_QUOTE_SVC
               value: "http://qotd-quote-svc-qotd.apps.<YOUR OCP HOST>"
-            - name: QOTD_AUTHOR_HOST
-              value: "http://qotd-author-qotd.apps.<YOUR OCP HOST>"
             - name: QOTD_AUTHOR_SVC
               value: "http://qotd-author-svc-qotd.apps.<YOUR OCP HOST>"
-            - name: QOTD_IMAGE_HOST
-              value: "http://qotd-image-qotd.apps.<YOUR OCP HOST>"
             - name: QOTD_IMAGE_SVC
               value: "http://qotd-image-svc-qotd.apps.<YOUR OCP HOST>"
-            - name: QOTD_RATING_HOST
-              value: "http://qotd-rating-qotd.apps.<YOUR OCP HOST>"
             - name: QOTD_RATING_SVC
               value: "http://qotd-rating-svc-qotd.apps.<YOUR OCP HOST>"
-            - name: QOTD_PDF_HOST
-              value: "http://qotd-pdf-qotd.apps.<YOUR OCP HOST>"
             - name: QOTD_PDF_SVC
               value: "http://qotd-pdf-svc-qotd.apps.<YOUR OCP HOST>"
 ---

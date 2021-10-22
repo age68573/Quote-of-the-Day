@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: qotd-db
-          image: registry.gitlab.com/quote-of-the-day/qotd-db:latest
+          image: registry.gitlab.com/quote-of-the-day/qotd-db:2.2.0
           imagePullPolicy: Always
           ports:
             - name: mysql
@@ -26,7 +26,7 @@ spec:
               protocol: TCP
           env:
             - name: MYSQL_ROOT_PASSWORD
-              value: "<ROOT PASSWORD>"
+              value: "<YOUR ROOT PASSWORD>"
             - name: MYSQL_DATABASE
               value: "qotd"
 ---
@@ -34,7 +34,6 @@ apiVersion: v1
 kind: Service
 metadata:
   name: qotd-db
-  namespace: qotd
   labels:
     app: qotd-db
     tier: data

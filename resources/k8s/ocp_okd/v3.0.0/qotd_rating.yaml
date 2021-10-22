@@ -115,7 +115,7 @@ spec:
             - name: LOCAL_LOGGING
               value: "false"
             - name: ENABLE_INSTANA
-              value: "true"
+              value: "false"
           livenessProbe:
             httpGet:
               path: /health

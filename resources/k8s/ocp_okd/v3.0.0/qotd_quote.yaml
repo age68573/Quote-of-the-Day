@@ -32,7 +32,7 @@ spec:
             - name: LOCAL_LOGGING
               value: "false"
             - name: ENABLE_INSTANA
-              value: "true"
+              value: "false"
             - name: DB_HOST
               value: "qotd-db.qotd.svc.cluster.local"
             - name: DB_USER

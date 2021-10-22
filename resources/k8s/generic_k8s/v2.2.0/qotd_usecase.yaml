@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: main
-          image: registry.gitlab.com/quote-of-the-day/qotd-usecase-generator:latest
+          image: registry.gitlab.com/quote-of-the-day/qotd-usecase-generator:2.2.0
           imagePullPolicy: Always
           ports:
             - name: http
@@ -27,28 +27,16 @@ spec:
           env:
             - name: LOCAL_LOGGING
               value: "false"
-            - name: QOTD_WEB_HOST
-              value: "http://qotd-web-int.qotd.svc.cluster.local:3000"
             - name: QOTD_WEB_SVC
               value: "http://qotd-web-svc.qotd.svc.cluster.local:8080"
-            - name: QOTD_QUOTE_HOST
-              value: "http://qotd-quote.qotd.svc.cluster.local:3001"
             - name: QOTD_QUOTE_SVC
               value: "http://qotd-quote-svc.qotd.svc.cluster.local:8081"
-            - name: QOTD_AUTHOR_HOST
-              value: "http://qotd-author.qotd.svc.cluster.local:3002"
             - name: QOTD_AUTHOR_SVC
               value: "http://qotd-author-svc.qotd.svc.cluster.local:8082"
-            - name: QOTD_IMAGE_HOST
-              value: "http://qotd-image.qotd.svc.cluster.local:3003"
             - name: QOTD_IMAGE_SVC
               value: "http://qotd-image-svc.qotd.svc.cluster.local:8083"
-            - name: QOTD_RATING_HOST
-              value: "http://qotd-rating.qotd.svc.cluster.local:3004"
             - name: QOTD_RATING_SVC
               value: "http://qotd-rating-svc.qotd.svc.cluster.local:8084"
-            - name: QOTD_PDF_HOST
-              value: "http://qotd-pdf.qotd.svc.cluster.local:3005"
             - name: QOTD_PDF_SVC
               value: "http://qotd-pdf-svc.qotd.svc.cluster.local:8085"
 ---

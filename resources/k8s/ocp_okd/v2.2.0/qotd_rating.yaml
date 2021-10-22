@@ -1,7 +1,7 @@
 kind: Deployment
 apiVersion: apps/v1
 metadata:
-  name: qotd-image
+  name: qotd-ratings
   namespace: qotd
   labels:
     app: qotd
@@ -10,33 +10,33 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: qotd-image
+      app: qotd-rating
   template:
     metadata:
       labels:
-        app: qotd-image
+        app: qotd-rating
     spec:
       restartPolicy: Always
       containers:
-        - name: qotd-image
-          image: registry.gitlab.com/quote-of-the-day/qotd-image-service:latest
+        - name: qotd-rating
+          image: registry.gitlab.com/quote-of-the-day/qotd-ratings-service:2.2.0
+          imagePullPolicy: Always
           ports:
             - name: http
-              containerPort: 3003
+              containerPort: 3004
               protocol: TCP
             - name: svc
-              containerPort: 8083
+              containerPort: 8084
               protocol: TCP
           env:
             - name: LOCAL_LOGGING
               value: "false"
             - name: ENABLE_INSTANA
               value: "false"
-          imagePullPolicy: Always
           livenessProbe:
             httpGet:
               path: /health
-              port: 3003
+              port: 3004
             initialDelaySeconds: 10
             periodSeconds: 5
           resources:
@@ -50,7 +50,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: qotd-image
+  name: qotd-rating
   namespace: qotd
   labels:
     app: qotd
@@ -58,17 +58,17 @@ metadata:
 spec:
   type: ClusterIP
   ports:
-    - port: 3003
-      targetPort: 3003
+    - port: 3004
+      targetPort: 3004
       protocol: TCP
       name: http
   selector:
-    app: qotd-image
+    app: qotd-rating
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: qotd-image-svc
+  name: qotd-rating-svc
   namespace: qotd
   labels:
     app: qotd
@@ -76,9 +76,48 @@ metadata:
 spec:
   type: ClusterIP
   ports:
-    - port: 8083
-      targetPort: 8083
+    - port: 8084
+      targetPort: 8084
       protocol: TCP
       name: svc
   selector:
-    app: qotd-image
+    app: qotd-rating
+---
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: qotd-rating
+  namespace: qotd
+  labels:
+    app: qotd
+    tier: web
+spec:
+  subdomain: ''
+  to:
+    kind: Service
+    name: qotd-rating
+    weight: 100
+  port:
+    targetPort: http
+  wildcardPolicy: None
+---
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: qotd-rating-svc
+  namespace: qotd
+  labels:
+    app: qotd
+    tier: web
+spec:
+  subdomain: ''
+  to:
+    kind: Service
+    name: qotd-rating-svc
+    weight: 100
+  port:
+    targetPort: svc
+  wildcardPolicy: None
+
+
+

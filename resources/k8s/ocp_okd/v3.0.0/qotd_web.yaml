@@ -98,7 +98,7 @@ spec:
             - name: LOCAL_LOGGING
               value: "false"
             - name: ENABLE_INSTANA
-              value: "true"
+              value: "false"
             - name: QUOTE_SVC
               value: "qotd-quote.qotd.svc.cluster.local:3001"
             - name: AUTHOR_SVC

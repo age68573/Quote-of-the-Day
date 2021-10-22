@@ -28,9 +28,13 @@ spec:
             - name: LOCAL_LOGGING
               value: "false"
             - name: AUTOSTART
-              value: "false"
+              value: "true"
             - name: QOTD_WEB_HOST
               value: "qotd-web.qotd.svc.cluster.local:3000"
+            - name: HEADLESS
+              value: "true"
+            - name: RUNS_PER_HOUR
+              value: "95"
 
 ---
 apiVersion: v1

@@ -1,7 +1,7 @@
 kind: Deployment
 apiVersion: apps/v1
 metadata:
-  name: qotd-author
+  name: qotd-pdf
   namespace: qotd
   labels:
     app: qotd
@@ -10,54 +10,41 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: qotd-author
+      app: qotd-pdf
   template:
     metadata:
       labels:
-        app: qotd-author
+        app: qotd-pdf
     spec:
       restartPolicy: Always
       containers:
-        - name: qotd-author
-          image: registry.gitlab.com/quote-of-the-day/qotd-author-service:latest
+        - name: qotd-pdf
+          image: registry.gitlab.com/quote-of-the-day/qotd-pdf-service:2.2.0
           imagePullPolicy: Always
           ports:
             - name: http
-              containerPort: 3002
+              containerPort: 3005
               protocol: TCP
             - name: svc
-              containerPort: 8082
+              containerPort: 8085
               protocol: TCP
           env:
-            - name: PORT
-              value: "3002"
             - name: LOCAL_LOGGING
               value: "false"
             - name: ENABLE_INSTANA
-              value: "true"
-            - name: IMAGE_SVC
-              value: "qotd-image.qotd.svc.cluster.local:3003"
-            - name: DB_HOST
-              value: "qotd-db.qotd.svc.cluster.local"
-            - name: DB_USER
-              value: "root"
-            - name: DB_PASS
-              value: "<YOUR ROOT PASSWORD>"
-            - name: DB_NAME
-              value: "qotd"
+              value: "false"
+            - name: QUOTES_SVC
+              value: "qotd-quote.qotd.svc.cluster.local:3001"
           livenessProbe:
             httpGet:
               path: /health
-              port: 3002
+              port: 3005
             initialDelaySeconds: 10
-            timeoutSeconds: 10
-            periodSeconds: 20
-            successThreshold: 1
-            failureThreshold: 10
+            periodSeconds: 5
           resources:
             requests:
               cpu: "25m"
-              memory: "350Mi"
+              memory: "300Mi"
             limits:
               cpu: "200m"
               memory: "800Mi"
@@ -65,43 +52,41 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: qotd-author
-  namespace: qotd
+  name: qotd-pdf
   labels:
     app: qotd
     tier: api
 spec:
   type: ClusterIP
   ports:
-    - port: 3002
-      targetPort: 3002
+    - port: 3005
+      targetPort: 3005
       protocol: TCP
       name: http
   selector:
-    app: qotd-author
+    app: qotd-pdf
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: qotd-author-svc
-  namespace: qotd
+  name: qotd-pdf-svc
   labels:
     app: qotd
     tier: api
 spec:
   type: ClusterIP
   ports:
-    - port: 8082
-      targetPort: 8082
+    - port: 8085
+      targetPort: 8085
       protocol: TCP
       name: svc
   selector:
-    app: qotd-author
+    app: qotd-pdf
 ---
 kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
-  name: qotd-author
+  name: qotd-pdf
   namespace: qotd
   labels:
     app: qotd
@@ -110,7 +95,7 @@ spec:
   subdomain: ''
   to:
     kind: Service
-    name: qotd-author
+    name: qotd-pdf
     weight: 100
   port:
     targetPort: http
@@ -119,7 +104,7 @@ spec:
 kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
-  name: qotd-author-svc
+  name: qotd-pdf-svc
   namespace: qotd
   labels:
     app: qotd
@@ -128,7 +113,7 @@ spec:
   subdomain: ''
   to:
     kind: Service
-    name: qotd-author-svc
+    name: qotd-pdf-svc
     weight: 100
   port:
     targetPort: svc

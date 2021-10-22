@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: main
-          image: registry.gitlab.com/quote-of-the-day/qotd-load-generator:latest
+          image: registry.gitlab.com/quote-of-the-day/qotd-load-generator:2.2.0
           imagePullPolicy: Always
           ports:
             - name: http
@@ -28,7 +28,7 @@ spec:
             - name: LOCAL_LOGGING
               value: "false"
             - name: AUTOSTART
-              value: "false"
+              value: "true"
             - name: QOTD_WEB_HOST
               value: "qotd-web.qotd.svc.cluster.local:3000"
 
