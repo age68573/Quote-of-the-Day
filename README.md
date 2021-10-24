@@ -1,38 +1,58 @@
-# Quote of the Day
+# Quote of the Day - Version 3.0
 
-The Quote of the Day (QotD) application is demonstration micro-service application, specifically for use with IBM Watson AIOps.  It is optionally instrumented for Istana, and provides a wealth of logs and metrics (Prometheus compatible).
+The Quote of the Day (QotD) application is demonstration micro-service application, specifically for use with IBM Watson AIOps.  It is optionally instrumented for Instana, and provides a wealth of logs and metrics (Prometheus compatible).
 
 ## What it does
 
-The application itself is very simple.  Navigate to the home page and you will be greeted with a quote from a famous (our nearly famous) person that has been selected for the current day of the year.  The quotes come from a database of over 500 quotes, and have been categorized by genre. Each quote is rated (with a banner of stars). The user can then optionaly request a new random quote, or request the quote in PDF form.  Finally the user can click on the authors link to get a short biography and picture (graciously obtained from wikipedia).
+The application itself is very simple.  Navigate to the home page and you will be greeted with a quote from a famous (or nearly famous) person that has been selected for the current day of the year.  The quotes come from a database of over 500 quotes, and have been categorized by genre. Each quote is rated (with a banner of stars). The user can then optionaly request a new random quote, or request the quote in PDF form.  The user can click on the authors link to get a short biography and picture (graciously obtained from wikipedia).
+
+In this latest release (3.x) an additional service has been added that allows the user to request an engraving.  If configured, this engraving service makes a call to an IBM App Connect Enterprise (ACE), which in turn adds a message on IBM MQ.  The entire flow is traced with Instana, showing off the full end to end traceability that Instana offers.
 
 ![home page](images/home_page.png)
 
 Some of the authors bio's and pictures don't exist and these will result in errors added to the log.  This is expected, and part of the overall function of the app.
 
-In addition to the application itself there is a load generator and anomaly generator (both metadata driven), that is expected to be deployed with the application.  The load and anomaly generator can be deployed to the same namespace as the app (simpler), or can be deployed to another namespace.  If deployed to another namespace, ensure the network policies are such that the `qotd` project pods can accept connections from other namespaces.
+Additionally the latest 3.x versions allow an additional, per service, configuration which makes any of the service end points randomly throw a non 2xx response.  For example the default configuration of the rating service includes a ConfigMap that specifies that 1% of the calls to the rating service will result in a 404 Not Found error.  This error, and the additional log entries that it generates will be part of the normal operation, and hence should be part of any training that Watson AIOps does.
+
+In addition to the application itself there is a load generator and anomaly generator, that is expected to be deployed with the application.  The load and anomaly generator can be deployed to the same namespace as the app (simpler), or can be deployed to another namespace (preferred).  If deployed to another namespace, ensure the network policies are such that the `qotd` project pods can accept connections from other namespaces, or update the URL references in the environment variables for load generator and anomaly generator to use the public routes of the main QotD services. (This is discussed in more detail in the Installation documentation).
 
 ## Installation
 
 This application does not have a helm chart (yet), nor has an operator been written for Kubernetes deployments.  Therefore you will need to manually deploy the components directly from yaml files.
 
-[Deploy to OpenShift 4.x](ocp4_deployment.md)
+[Deploy to OpenShift](ocp4_deployment.md)
+
+[Deploy to Generic Kubernetes](k8s_deployment.md)
 
 ## Service Architecture
 
-The QotD application is spread out over 6 services and one database, as shown in the figure below.  The "ratings db" is conceptual, the actual implementation for the ratings service is just a random number generator - in some ways truer to life.   
+The QotD application is spread out over 7 services and one database, as shown in the figure below.  The engraving service is an optional component and typically not part of the default installation, since it is expected to connect to an already configured ACE restpoint.
 
 ![Service dependencies overview](images/service-dependencies.png)
 
 The arrows in the diagram indicate a dependency, or more specifically they represent a call from the one component to another.  All calls in the outward function of this application are HTTP REST (GET) calls.
 
-Each service generates its own logs and provides metrics which are modified to simulate anomalous behaviors.
-
-Services are instrumented for Instana.  This enables it to construct a topology of the services.
+Each service generates its own logs and provides metrics.  Prometheus compatible metrics can be scraped off of each service at the `/metrics` endpoint.  Each service is also instrumented for Instana, which also collects metrics.
 
 ![Instana view](images/instana_dependencies.png)
 
 ## Components
+
+Each service in this demo application is managed by its own GitLab project.  Presently each service is implemented with Node.js, however this is not a requirement for any future additions.  All of the services that can generate anomaloous behavior share a set of common files (`utils.js`, `logger.js`, `metrics.js` and `serviceController.js`), even though most of the services share several common files.  (This sharing of files is still a manual process at this point).
+
+In general the 7 components that make up the business part of the application expose two endpoints; one on port 300x and another on port 808x where x is different for each service.  For example the web service exposes ports 3000 and 8080.  The 3000 level port is for application (business) logic.  It represents the actual functionality of the service.  The load generator and other services use this port to exercise the quote of the day functionality.
+
+![Instana view](images/generic_service.png)
+
+The second exposed port in the range of 8080 to 8087 (dependeing on component) is dedicated to anomaly genertation.  The anomaly generator application uses this port to send the service commands to change its behavior.  Anomalous behaviors can be any of the following.
+
+- CPU usage
+- Memory Usage
+- Latency
+- HTTP response codes (i.e. 400, 404, 500, ...)
+- Log message frequencies or new log messages
+
+When it comes to CPU, memory and latency, the changes are real.  For example to increase the CPU usage, the code continuously computes random numbers.  Memory consumption is produced by creating large arrays and stuffing them with integer values (which not surprisingly causes a temporary increase in CPU usage).  Every business service already has a built in latency of 100ms, but this can extended with the anomaly generator to about 1.5 seconds.
 
 ### Web 
 

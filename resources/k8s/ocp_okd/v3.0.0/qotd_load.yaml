@@ -30,7 +30,7 @@ spec:
             - name: AUTOSTART
               value: "true"
             - name: QOTD_WEB_HOST
-              value: "qotd-web.qotd.svc.cluster.local:3000"
+              value: "http://qotd-web-qotd.apps.<HOST>/"
             - name: HEADLESS
               value: "true"
             - name: RUNS_PER_HOUR

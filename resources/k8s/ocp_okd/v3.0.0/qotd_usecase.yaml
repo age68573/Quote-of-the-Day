@@ -28,17 +28,17 @@ spec:
             - name: LOCAL_LOGGING
               value: "false"
             - name: QOTD_WEB_SVC
-              value: "qotd-web.qotd.svc.cluster.local:3000"
+              value: "http://qotd-web-svc-qotd.apps.<HOST>/"
             - name: QOTD_QUOTE_SVC
-              value: "qotd-web.qotd.svc.cluster.local:3001"
+              value: "http://qotd-quote-svc-qotd.apps.<HOST>/"
             - name: QOTD_AUTHOR_SVC
-              value: "qotd-web.qotd.svc.cluster.local:3002"
+              value: "http://qotd-author-svc-qotd.apps.<HOST>/"
             - name: QOTD_IMAGE_SVC
-              value: "qotd-web.qotd.svc.cluster.local:3003"
+              value: "http://qotd-image-svc-qotd.apps.<HOST>/"
             - name: QOTD_RATING_SVC
-              value: "qotd-web.qotd.svc.cluster.local:3004"
+              value: "http://qotd-rating-svc-qotd.apps.<HOST>/"
             - name: QOTD_PDF_SVC
-              value: "qotd-web.qotd.svc.cluster.local:3005"
+              value: "http://qotd-pdf-svc-qotd.apps.<HOST>/"
 ---
 apiVersion: v1
 kind: Service

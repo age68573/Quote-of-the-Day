@@ -42,7 +42,7 @@ spec:
             - name: DB_USER
               value: "root"
             - name: DB_PASS
-              value: "<YOUR ROOT PASSWORD>"
+              value: "root"
             - name: DB_NAME
               value: "qotd"
           livenessProbe:

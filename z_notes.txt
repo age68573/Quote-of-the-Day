@@ -1,0 +1,19 @@
+
+
+sed -i -- 's/<HOST>/qotd-test.coc-ibm.com/g' ./qotd/*
+
+
+-----------------
+
+# add plugin to helm
+helm plugin install https://github.com/chartmuseum/helm-push.git
+
+qotd-0.1.0.tgz
+
+https://about.gitlab.com/blog/2021/10/18/improve-cd-workflows-helm-chart-registry/
+
+helm repo add --username jconallen --password H-94fU8vz76SyYVc_azP qotd-3.1.0 https://gitlab.com/api/v4/projects/26143345/packages/helm/stable
+
+
+helm push qotd-0.1.0.tgz qotd
+

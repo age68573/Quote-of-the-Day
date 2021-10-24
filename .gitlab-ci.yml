@@ -1,0 +1,19 @@
+stages:
+  - build
+  - upload
+
+upload:
+  stage: upload
+  script:
+    - 'helm plugin install https://github.com/chartmuseum/helm-push.git'
+    - 'helm cm-push ./qotd-*.tgz qotd'
+
+build:
+  # Build helm chart
+  image: mbentley/helm
+  stage: build
+  script:
+    - helm package qotd ./helm/qotd
+
+
+

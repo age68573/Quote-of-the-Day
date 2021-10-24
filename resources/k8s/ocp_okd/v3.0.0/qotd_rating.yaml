@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: qotd-rating-call-distribution-overrides
+  name: qotd-rating-loggers
   namespace: qotd
 data:
   overides.json: |
@@ -75,7 +75,7 @@ data:
 kind: Deployment
 apiVersion: apps/v1
 metadata:
-  name: qotd-ratings
+  name: qotd-rating
   namespace: qotd
   labels:
     app: qotd
