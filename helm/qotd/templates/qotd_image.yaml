@@ -83,6 +83,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: qotd-image
+  namespace: qotd
   labels:
     app: qotd
     tier: api
@@ -100,6 +101,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: qotd-image-svc
+  namespace: qotd
   labels:
     app: qotd
     tier: api
