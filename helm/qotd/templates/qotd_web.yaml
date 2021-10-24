@@ -123,7 +123,7 @@ spec:
             - name: PDF_SVC
               value: "qotd-pdf.qotd.svc.cluster.local:3005"
             - name: ENGRAVING_SVC
-              value: "qotd-pdf.qotd.svc.cluster.local:3006"
+              value: "qotd-engraving.qotd.svc.cluster.local:3006"
           livenessProbe:
             httpGet:
               path: /health
