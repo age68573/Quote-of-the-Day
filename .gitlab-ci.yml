@@ -3,6 +3,7 @@ stages:
   - upload
 
 upload:
+  image: mbentley/helm
   stage: upload
   script:
     - 'helm plugin install https://github.com/chartmuseum/helm-push.git'
