@@ -31,11 +31,8 @@ spec:
               value: "true"
             - name: QOTD_WEB_HOST
               value: "http://qotd-web-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
-            - name: HEADLESS
-              value: "true"
             - name: RUNS_PER_HOUR
               value: "95"
-
 ---
 apiVersion: v1
 kind: Service
