@@ -1,2 +1,4 @@
 host: localhost
 enableInstana: false
+supplyChainUrl: ""
+supplyChainSimulate: true

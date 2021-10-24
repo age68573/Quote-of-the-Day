@@ -65,6 +65,10 @@ spec:
               value: "false"
             - name: ENABLE_INSTANA
               value: "{{ .Values.enableInstana }}"
+            - name: SUPPLY_CHAIN_URL
+              value: "{{ .Values.supplyChainUrl }}"
+            - name: SUPPLY_CHAIN_SIMULATE
+              value: "{{ .Values.supplyChainSimulate }}"
           livenessProbe:
             httpGet:
               path: /health
