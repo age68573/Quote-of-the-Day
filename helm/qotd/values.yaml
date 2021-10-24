@@ -2,3 +2,6 @@ host: localhost
 enableInstana: false
 supplyChainUrl: ""
 supplyChainSimulate: true
+instanaReportingUrl: ""
+instanaEnumMinJsUrl: ""
+instanaKey: ""

@@ -124,6 +124,12 @@ spec:
               value: "qotd-pdf.qotd.svc.cluster.local:3005"
             - name: ENGRAVING_SVC
               value: "qotd-engraving.qotd.svc.cluster.local:3006"
+            - name: INSTANA_REPORTING_URL
+              value: "{{ .Values.instanaReportingUrl }}"
+            - name: INSTANA_ENUM_MIN_JS_URL
+              value: "{{ .Values.instanaEnumJsMinUrl }}"
+            - name: INSTANA_KEY
+              value: "{{ .Values.instanaKey }}"
           livenessProbe:
             httpGet:
               path: /health

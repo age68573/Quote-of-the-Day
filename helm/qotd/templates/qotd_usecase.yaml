@@ -39,6 +39,8 @@ spec:
               value: "http://qotd-rating-svc-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
             - name: QOTD_PDF_SVC
               value: "http://qotd-pdf-svc-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
+            - name: QOTD_ENGRAVING_SVC
+              value: "http://qotd-engraving-svc-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
 ---
 apiVersion: v1
 kind: Service
