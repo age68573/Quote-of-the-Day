@@ -72,7 +72,7 @@ spec:
           livenessProbe:
             httpGet:
               path: /health
-              port: 3004
+              port: 3006
             initialDelaySeconds: 10
             periodSeconds: 5
           resources:
