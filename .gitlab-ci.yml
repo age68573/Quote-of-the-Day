@@ -3,7 +3,7 @@ stages:
   - upload
 
 upload:
-  image: mbentley/helm
+  image: registry.gitlab.com/quote-of-the-day/quote-of-the-day:latest
   stage: upload
   script:
     - 'helm plugin install https://github.com/chartmuseum/helm-push.git'
@@ -11,7 +11,7 @@ upload:
 
 build:
   # Build helm chart
-  image: mbentley/helm
+  image: registry.gitlab.com/quote-of-the-day/quote-of-the-day:latest
   stage: build
   script:
     - helm package ./helm/qotd
