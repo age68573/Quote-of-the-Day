@@ -30,7 +30,7 @@ spec:
             - name: AUTOSTART
               value: "true"
             - name: QOTD_WEB_HOST
-              value: "http://qotd-web-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-web-qotd.{{ required "Name of host is required" .Values.host }}/"
             - name: RUNS_PER_HOUR
               value: "95"
 ---

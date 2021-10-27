@@ -28,19 +28,19 @@ spec:
             - name: LOCAL_LOGGING
               value: "false"
             - name: QOTD_WEB_SVC
-              value: "http://qotd-web-svc-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-web-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
             - name: QOTD_QUOTE_SVC
-              value: "http://qotd-quote-svc-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-quote-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
             - name: QOTD_AUTHOR_SVC
-              value: "http://qotd-author-svc-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-author-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
             - name: QOTD_IMAGE_SVC
-              value: "http://qotd-image-svc-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-image-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
             - name: QOTD_RATING_SVC
-              value: "http://qotd-rating-svc-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-rating-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
             - name: QOTD_PDF_SVC
-              value: "http://qotd-pdf-svc-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-pdf-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
             - name: QOTD_ENGRAVING_SVC
-              value: "http://qotd-engraving-svc-qotd.apps.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-engraving-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
 ---
 apiVersion: v1
 kind: Service
