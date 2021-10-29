@@ -11,11 +11,14 @@ These instructions are by no means the only way QotD can be deployed.  Feel free
     oc new-project qotd-load
     ```
 
-1. **Note:** Unfortunately the current version of the database component (based on [MariaDB base image](https://hub.docker.com/_/mariadb/)) runs as `root` user in the container.  This means you will have to give this container privledges to run in the `qotd` namespace.  
+1. **Note:** Unfortunately the current version of the database component (based on [MariaDB base image](https://hub.docker.com/_/mariadb/)) and the new Selenium based load generator run as `root` user in the container.  This means you will have to give `anyuid` privledges to run in the `qotd` and `qotd-load` namespace.  
 
     ```shell
     oc project qotd
     oc adm policy add-scc-to-user anyuid -z default
+    oc project qotd-load
+    oc adm policy add-scc-to-user anyuid -z default
+    
     ```
 
 1. The Kubernetes yaml files are in the `resources/k8s` directory of this repository. Before you can apply them, you must edit the database password  environment variable in the `qotd_db.yaml`, `qotd_author.yaml` and `qotd_quote.yaml` files.  At this time, the **value of the password must be `root`**. This is because that was the initial password used when the database was configured in the Dockerfile.  If anyone knows how to make this better please let me know!  Also if you are wondering why I just don't edit it for you, I can't. This is because security scanning processes will find it and make me change it - it already happened once :-). 
