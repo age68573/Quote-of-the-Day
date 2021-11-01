@@ -1,4 +1,4 @@
-# Quote of the Day - Version 3.0
+# Quote of the Day - Version 3.1
 
 The Quote of the Day (QotD) application is demonstration micro-service application, specifically for use with IBM Watson AIOps.  It is optionally instrumented for Instana, and provides a wealth of logs and metrics (Prometheus compatible).
 
@@ -6,23 +6,23 @@ The Quote of the Day (QotD) application is demonstration micro-service applicati
 
 The application itself is very simple.  Navigate to the home page and you will be greeted with a quote from a famous (or nearly famous) person that has been selected for the current day of the year.  The quotes come from a database of over 500 quotes, and have been categorized by genre. Each quote is rated (with a banner of stars). The user can then optionaly request a new random quote, or request the quote in PDF form.  The user can click on the authors link to get a short biography and picture (graciously obtained from wikipedia).
 
-In this latest release (3.x) an additional service has been added that allows the user to request an engraving.  If configured, this engraving service makes a call to an IBM App Connect Enterprise (ACE), which in turn adds a message on IBM MQ.  The entire flow is traced with Instana, showing off the full end to end traceability that Instana offers.
+In this latest release (3.1.0) an additional service has been added that allows the user to request an engraving.  If configured, this engraving service makes a call to IBM App Connect Enterprise (ACE), which in turn adds a message on IBM MQ.  The entire flow is traced with Instana, showing off the full end to end traceability that Instana offers.
 
 ![home page](images/home_page.png)
 
-Some of the authors bio's and pictures don't exist and these will result in errors added to the log.  This is expected, and part of the overall function of the app.
+Some of the authors bio's and pictures don't exist and these will result in errors added to the log.  This is expected, and part of the overall function of the app (making it more realistic).  This happens about 1 in every hundred authors.  These authors are also excluded from being a daily quote (otherwise the number of errors being generated in the logs would be significantly large on those days).
 
-Additionally the latest 3.x versions allow an additional, per service, configuration which makes any of the service end points randomly throw a non 2xx response.  For example the default configuration of the rating service includes a ConfigMap that specifies that 1% of the calls to the rating service will result in a 404 Not Found error.  This error, and the additional log entries that it generates will be part of the normal operation, and hence should be part of any training that Watson AIOps does.
+Additionally the latest 3.1.0 version enable an additional configuration which makes any of the service's end points randomly throw a non 2xx response.  For example the default configuration of the rating service might include a ConfigMap that specifies that 1% of the calls to the rating service endpoint (`/rating/:id`) will result in a 404 Not Found error, regardless of what the normal processing would normally return.  In addition to specifying the return status code, log message(s) can be added to logs.  The idea behind this configuration is to set the baseline configuration (logs used for training), to include some but not sigificantly so many examples of this response so that it can be varied (i.e. increased in frequency) when testing specific anomalies.
 
 In addition to the application itself there is a load generator and anomaly generator, that is expected to be deployed with the application.  The load and anomaly generator can be deployed to the same namespace as the app (simpler), or can be deployed to another namespace (preferred).  If deployed to another namespace, ensure the network policies are such that the `qotd` project pods can accept connections from other namespaces, or update the URL references in the environment variables for load generator and anomaly generator to use the public routes of the main QotD services. (This is discussed in more detail in the Installation documentation).
 
 ## Installation
 
-This application does not have a helm chart (yet), nor has an operator been written for Kubernetes deployments.  Therefore you will need to manually deploy the components directly from yaml files.
+This latest version of the app now has a Helm 3 chart that can be used to deploy to openshift clusters.  This application does not have a helm chart (yet), nor has an operator been written for Kubernetes deployments.  Therefore you will need to manually deploy the components directly from yaml files.
 
-[Deploy to OpenShift](ocp4_deployment.md)
+[Helm3 Deployment](helm_deployment.md)
 
-[Deploy to Generic Kubernetes](k8s_deployment.md)
+[Manual Deployment](manual_deployment.md)
 
 ## Service Architecture
 

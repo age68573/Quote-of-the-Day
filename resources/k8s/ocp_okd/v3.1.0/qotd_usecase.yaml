@@ -28,17 +28,19 @@ spec:
             - name: LOCAL_LOGGING
               value: "false"
             - name: QOTD_WEB_SVC
-              value: "http://qotd-web-svc-qotd.apps.<HOST>/"
+              value: "http://qotd-web-svc-qotd.{{ app host }}/"
             - name: QOTD_QUOTE_SVC
-              value: "http://qotd-quote-svc-qotd.apps.<HOST>/"
+              value: "http://qotd-quote-svc-qotd.{{ app host }}/"
             - name: QOTD_AUTHOR_SVC
-              value: "http://qotd-author-svc-qotd.apps.<HOST>/"
+              value: "http://qotd-author-svc-qotd.{{ app host }}/"
             - name: QOTD_IMAGE_SVC
-              value: "http://qotd-image-svc-qotd.apps.<HOST>/"
+              value: "http://qotd-image-svc-qotd.{{ app host }}/"
             - name: QOTD_RATING_SVC
-              value: "http://qotd-rating-svc-qotd.apps.<HOST>/"
+              value: "http://qotd-rating-svc-qotd.{{ app host }}/"
             - name: QOTD_PDF_SVC
-              value: "http://qotd-pdf-svc-qotd.apps.<HOST>/"
+              value: "http://qotd-pdf-svc-qotd.{{ app host }}/"
+            - name: QOTD_ENGRAVING_SVC
+              value: "http://qotd-engraving-svc-qotd.{{ app host }}/"
 ---
 apiVersion: v1
 kind: Service

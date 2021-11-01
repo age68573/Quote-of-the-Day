@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: qotd-rating-call-distribution-overrides
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
 data:
   overides.json: |
     {
@@ -41,7 +41,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: qotd-rating-loggers
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
 data:
   overides.json: |
     {
@@ -115,7 +115,7 @@ kind: Deployment
 apiVersion: apps/v1
 metadata:
   name: qotd-rating
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: api
@@ -175,12 +175,16 @@ spec:
             limits:
               cpu: "200m"
               memory: "800Mi"
+
+
+{{ if eq .Values.useNodePort true }}
+
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: qotd-rating
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: api
@@ -198,7 +202,46 @@ apiVersion: v1
 kind: Service
 metadata:
   name: qotd-rating-svc
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
+  labels:
+    app: qotd
+    tier: api
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8084
+      targetPort: 8084
+      protocol: TCP
+      name: svc
+  selector:
+    app: qotd-rating
+
+{{ else }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qotd-rating
+  namespace: {{ .Values.appNamespace }}
+  labels:
+    app: qotd
+    tier: api
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3004
+      targetPort: 3004
+      protocol: TCP
+      name: http
+  selector:
+    app: qotd-rating
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qotd-rating-svc
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: api
@@ -216,7 +259,7 @@ kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
   name: qotd-rating
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: web
@@ -233,7 +276,7 @@ kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
   name: qotd-rating-svc
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: web
@@ -245,3 +288,6 @@ spec:
   port:
     targetPort: svc
   wildcardPolicy: None
+
+{{ end }}
+

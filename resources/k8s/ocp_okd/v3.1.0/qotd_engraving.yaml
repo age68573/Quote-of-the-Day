@@ -32,27 +32,27 @@ spec:
       labels:
         app: qotd-engraving
     spec:
-      volumes:
-        - name: qotd-engraving-loggers
-          configMap:
-            name: qotd-engraving-loggers
-            defaultMode: 420
-        - name: qotd-engraving-call-distribution-overrides
-          configMap:
-            name: qotd-engraving-call-distribution-overrides
-            defaultMode: 420
+      # volumes:
+      #   - name: qotd-engraving-loggers
+      #     configMap:
+      #       name: qotd-engraving-loggers
+      #       defaultMode: 420
+      #   - name: qotd-engraving-call-distribution-overrides
+      #     configMap:
+      #       name: qotd-engraving-call-distribution-overrides
+      #       defaultMode: 420
       restartPolicy: Always
       containers:
         - name: qotd-engraving
           image: registry.gitlab.com/quote-of-the-day/qotd-engraving-service:3.1.0
           imagePullPolicy: Always
-          volumeMounts:
-            - name: qotd-engraving-loggers
-              readOnly: true
-              mountPath: /app/loggers
-            - name: qotd-engraving-call-distribution-overrides
-              readOnly: true
-              mountPath: /app/config
+          # volumeMounts:
+          #   - name: qotd-engraving-loggers
+          #     readOnly: true
+          #     mountPath: /app/loggers
+          #   - name: qotd-engraving-call-distribution-overrides
+          #     readOnly: true
+          #     mountPath: /app/config
           ports:
             - name: http
               containerPort: 3006
@@ -65,10 +65,14 @@ spec:
               value: "false"
             - name: ENABLE_INSTANA
               value: "false"
+            - name: SUPPLY_CHAIN_URL
+              value: ""
+            - name: SUPPLY_CHAIN_SIMULATE
+              value: "true"
           livenessProbe:
             httpGet:
               path: /health
-              port: 3004
+              port: 3006
             initialDelaySeconds: 10
             periodSeconds: 5
           resources:
@@ -123,7 +127,6 @@ metadata:
   labels:
     app: qotd
 spec:
-  subdomain: ''
   to:
     kind: Service
     name: qotd-engraving
@@ -140,7 +143,6 @@ metadata:
   labels:
     app: qotd
 spec:
-  subdomain: ''
   to:
     kind: Service
     name: qotd-engraving-svc

@@ -1,1 +1,27 @@
-TODO: Describe what to do next.
+{{ if eq .Values.useNodePort true }}
+
+The QotD application code is running in the {{ .Values.appNamespace }} namespace.  The route 
+can be used to access the main application UI is
+
+http://{{ required "Name of host is required" .Values.host }}:30010
+
+The Load Generator and Anomaly Generator are deployed to the {{ .Values.loadNamespace }} namespace, 
+and can be accessed with
+
+http://{{ required "Name of host is required" .Values.host }}:30011
+http://{{ required "Name of host is required" .Values.host }}:30012
+
+{{ else }}
+
+The QotD application code is running in the {{ .Values.appNamespace }} namespace.  The route 
+can be used to access the main application UI is
+
+http://qotd-web-{{ .Values.appNamespace }}.apps.{{ required "Name of host is required" .Values.host }}
+
+The Load Generator and Anomaly Generator are deployed to the {{ .Values.loadNamespace }} namespace, 
+and can be accessed with
+
+http://qotd-load-{{ .Values.loadNamespace }}.apps.{{ required "Name of host is required" .Values.host }}
+http://qotd-usecase-{{ .Values.loadNamespace }}.apps.{{ required "Name of host is required" .Values.host }}
+
+{{ end }}

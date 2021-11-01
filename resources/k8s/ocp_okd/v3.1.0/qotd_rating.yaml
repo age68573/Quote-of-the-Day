@@ -4,7 +4,7 @@ metadata:
   name: qotd-rating-call-distribution-overrides
   namespace: qotd
 data:
-  overides.json: |
+  overrides.json: |
     {
       "ratings_id": [
         {
@@ -16,7 +16,7 @@ data:
             "weight": 1,
             "payload": "404 Not found",
             "log": {
-                "template": "Resource not found: {{resourceType}}",
+                "template": "Resource not found: {{`{{resourceType}}`}}",
                 "fields": {
                     "resourceType": {
                         "type": "pickWeighted",
@@ -47,7 +47,7 @@ data:
     {
         "id": "incident",
         "name": "Simulated incident record",
-        "template": "incident error code: E{{v1}} epid={{v2}} dsteuid={{v3}} dstepid={{v4}} vd={{user}} type={{type}} subtype={{subtype}}",
+        "template": "incident error code: E{{`{{v1}}`}} epid={{`{{v2}}`}} dsteuid={{`{{v3}}`}} dstepid={{`{{v4}}`}} vd={{`{{user}}`}} type={{`{{type}}`}} subtype={{`{{subtype}}`}}",
         "fields": {
             "v1": {
                 "type": "randomInt",
@@ -93,7 +93,7 @@ data:
     {
       "id": "heartbeat",
       "name": "A regular log message indicating the health with a simple status.",
-      "template": "Heartbeat status: {{STATUS}}",
+      "template": "Heartbeat status: {{`{{STATUS}}`}}",
       "fields": {
           "STATUS": {
               "type": "pickWeighted",
@@ -221,7 +221,6 @@ metadata:
     app: qotd
     tier: web
 spec:
-  subdomain: ''
   to:
     kind: Service
     name: qotd-rating
@@ -239,7 +238,6 @@ metadata:
     app: qotd
     tier: web
 spec:
-  subdomain: ''
   to:
     kind: Service
     name: qotd-rating-svc

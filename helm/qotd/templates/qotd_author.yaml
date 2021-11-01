@@ -20,7 +20,7 @@ kind: Deployment
 apiVersion: apps/v1
 metadata:
   name: qotd-author
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: api
@@ -95,12 +95,15 @@ spec:
             limits:
               cpu: "200m"
               memory: "800Mi"
+
+{{ if eq .Values.useNodePort true }}
+
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: qotd-author
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: api
@@ -118,7 +121,46 @@ apiVersion: v1
 kind: Service
 metadata:
   name: qotd-author-svc
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
+  labels:
+    app: qotd
+    tier: api
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8082
+      targetPort: 8082
+      protocol: TCP
+      name: svc
+  selector:
+    app: qotd-author
+
+{{ else }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qotd-author
+  namespace: {{ .Values.appNamespace }}
+  labels:
+    app: qotd
+    tier: api
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3002
+      targetPort: 3002
+      protocol: TCP
+      name: http
+  selector:
+    app: qotd-author
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qotd-author-svc
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: api
@@ -136,7 +178,7 @@ kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
   name: qotd-author
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: web
@@ -153,7 +195,7 @@ kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
   name: qotd-author-svc
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: web
@@ -165,3 +207,6 @@ spec:
   port:
     targetPort: svc
   wildcardPolicy: None
+  
+{{ end }}
+

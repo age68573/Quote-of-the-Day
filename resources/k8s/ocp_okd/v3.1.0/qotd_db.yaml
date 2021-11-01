@@ -26,7 +26,7 @@ spec:
               protocol: TCP
           env:
             - name: MYSQL_ROOT_PASSWORD
-              value: "<YOUR ROOT PASSWORD>"
+              value: "root"
             - name: MYSQL_DATABASE
               value: "qotd"
 ---

@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: qotd-usecase
-  namespace: qotd-load
+  namespace: {{ .Values.loadNamespace }}
   labels:
     app: qotd
     tier: load
@@ -27,26 +27,66 @@ spec:
           env:
             - name: LOCAL_LOGGING
               value: "false"
+{{ if eq .Values.useNodePort true }}
             - name: QOTD_WEB_SVC
-              value: "http://qotd-web-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-web-svc.qotd.svc.cluster.local:8080"
             - name: QOTD_QUOTE_SVC
-              value: "http://qotd-quote-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-quote-svc.qotd.svc.cluster.local:8081"
             - name: QOTD_AUTHOR_SVC
-              value: "http://qotd-author-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-author-svc.qotd.svc.cluster.local:8082"
             - name: QOTD_IMAGE_SVC
-              value: "http://qotd-image-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-image-svc.qotd.svc.cluster.local:8083"
             - name: QOTD_RATING_SVC
-              value: "http://qotd-rating-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-rating-svc.qotd.svc.cluster.local:8084"
             - name: QOTD_PDF_SVC
-              value: "http://qotd-pdf-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-pdf-svc.qotd.svc.cluster.local:8085"
             - name: QOTD_ENGRAVING_SVC
-              value: "http://qotd-engraving-svc-qotd.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-engraving-svc.qotd.svc.cluster.local:8086"
+{{ else }}
+            - name: QOTD_WEB_SVC
+              value: "http://qotd-web-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
+            - name: QOTD_QUOTE_SVC
+              value: "http://qotd-quote-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
+            - name: QOTD_AUTHOR_SVC
+              value: "http://qotd-author-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
+            - name: QOTD_IMAGE_SVC
+              value: "http://qotd-image-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
+            - name: QOTD_RATING_SVC
+              value: "http://qotd-rating-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
+            - name: QOTD_PDF_SVC
+              value: "http://qotd-pdf-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
+            - name: QOTD_ENGRAVING_SVC
+              value: "http://qotd-engraving-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
+{{ end }}
+
+{{ if eq .Values.useNodePort true }}
+
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: qotd-usecase
   namespace: qotd-load
+  labels:
+    app: qotd
+    tier: load
+spec:
+  type: NodePort
+  ports:
+    - port: 3012
+      nodePort: 30012
+      name: http
+  selector:
+    app: qotd-usecase
+
+{{ else }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qotd-usecase
+  namespace: {{ .Values.loadNamespace }}
   labels:
     app: qotd
     tier: load
@@ -64,7 +104,7 @@ apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
   name: qotd-usecase
-  namespace: qotd-load
+  namespace: {{ .Values.loadNamespace }}
   labels:
     app: qotd
     tier: load
@@ -77,3 +117,5 @@ spec:
     targetPort: http
   tls:
     termination: edge
+
+{{ end }}

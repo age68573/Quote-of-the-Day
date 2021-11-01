@@ -18,7 +18,7 @@ kind: Deployment
 apiVersion: apps/v1
 metadata:
   name: qotd-image
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: api
@@ -78,12 +78,15 @@ spec:
             limits:
               cpu: "200m"
               memory: "800Mi"
+
+{{ if eq .Values.useNodePort true }}
+
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: qotd-image
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: api
@@ -101,7 +104,46 @@ apiVersion: v1
 kind: Service
 metadata:
   name: qotd-image-svc
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
+  labels:
+    app: qotd
+    tier: api
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8083
+      targetPort: 8083
+      protocol: TCP
+      name: svc
+  selector:
+    app: qotd-image
+    
+{{ else }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qotd-image
+  namespace: {{ .Values.appNamespace }}
+  labels:
+    app: qotd
+    tier: api
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3003
+      targetPort: 3003
+      protocol: TCP
+      name: http
+  selector:
+    app: qotd-image
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qotd-image-svc
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: api
@@ -119,7 +161,7 @@ kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
   name: qotd-image
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: web
@@ -136,7 +178,7 @@ kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
   name: qotd-image-svc
-  namespace: qotd
+  namespace: {{ .Values.appNamespace }}
   labels:
     app: qotd
     tier: web
@@ -148,3 +190,6 @@ spec:
   port:
     targetPort: svc
   wildcardPolicy: None
+
+{{ end }}
+

@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: qotd-load
-  namespace: qotd-load
+  namespace: {{ .Values.loadNamespace }}
   labels:
     app: qotd
     tier: load
@@ -30,15 +30,42 @@ spec:
             - name: AUTOSTART
               value: "true"
             - name: QOTD_WEB_HOST
-              value: "http://qotd-web-qotd.{{ required "Name of host is required" .Values.host }}/"
+{{ if eq .Values.useNodePort true }}
+              value: "qotd-web.{{ .Values.appNamespace }}.svc.cluster.local:3000"
+{{ else }}
+              value: "http://qotd-web-{{ .Values.appNamespace }}.apps.{{ required "Name of host is required" .Values.host }}/"
+{{ end }}
             - name: RUNS_PER_HOUR
               value: "95"
+
+{{ if eq .Values.useNodePort true }}
+
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: qotd-load
   namespace: qotd-load
+  labels:
+    app: qotd
+    tier: load
+spec:
+  type: NodePort
+  ports:
+    - port: 3011
+      nodePort: 30011
+      name: http
+  selector:
+    app: qotd-load
+
+{{ else }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qotd-load
+  namespace: {{ .Values.loadNamespace }}
   labels:
     app: qotd
     tier: load
@@ -56,7 +83,7 @@ apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
   name: qotd-load
-  namespace: qotd-load
+  namespace: {{ .Values.loadNamespace }}
   labels:
     app: qotd
     tier: load
@@ -69,3 +96,5 @@ spec:
     targetPort: http
   tls:
     termination: edge
+{{ end }}
+

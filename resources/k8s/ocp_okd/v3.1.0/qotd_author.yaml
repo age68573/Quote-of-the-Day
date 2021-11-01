@@ -34,27 +34,27 @@ spec:
       labels:
         app: qotd-author
     spec:
-      volumes:
-        - name: qotd-author-loggers
-          configMap:
-            name: qotd-author-loggers
-            defaultMode: 420
-        - name: qotd-author-call-distribution-overrides
-          configMap:
-            name: qotd-author-call-distribution-overrides
-            defaultMode: 420
+      # volumes:
+      #   - name: qotd-author-loggers
+      #     configMap:
+      #       name: qotd-author-loggers
+      #       defaultMode: 420
+      #   - name: qotd-author-call-distribution-overrides
+      #     configMap:
+      #       name: qotd-author-call-distribution-overrides
+      #       defaultMode: 420
       restartPolicy: Always
       containers:
         - name: qotd-author
           image: registry.gitlab.com/quote-of-the-day/qotd-author-service:3.1.0
           imagePullPolicy: Always
-          volumeMounts:
-            - name: qotd-author-loggers
-              readOnly: true
-              mountPath: /app/loggers
-            - name: qotd-author-call-distribution-overrides
-              readOnly: true
-              mountPath: /app/config
+          # volumeMounts:
+          #   - name: qotd-author-loggers
+          #     readOnly: true
+          #     mountPath: /app/loggers
+          #   - name: qotd-author-call-distribution-overrides
+          #     readOnly: true
+          #     mountPath: /app/config
           ports:
             - name: http
               containerPort: 3002
@@ -68,7 +68,7 @@ spec:
             - name: LOCAL_LOGGING
               value: "false"
             - name: ENABLE_INSTANA
-              value: "true"
+              value: "false"
             - name: IMAGE_SVC
               value: "qotd-image.qotd.svc.cluster.local:3003"
             - name: DB_HOST
@@ -76,7 +76,7 @@ spec:
             - name: DB_USER
               value: "root"
             - name: DB_PASS
-              value: "<YOUR ROOT PASSWORD>"
+              value: "root"
             - name: DB_NAME
               value: "qotd"
           livenessProbe:
@@ -141,7 +141,6 @@ metadata:
     app: qotd
     tier: web
 spec:
-  subdomain: ''
   to:
     kind: Service
     name: qotd-author
@@ -159,7 +158,6 @@ metadata:
     app: qotd
     tier: web
 spec:
-  subdomain: ''
   to:
     kind: Service
     name: qotd-author-svc

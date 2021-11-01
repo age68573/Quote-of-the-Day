@@ -32,27 +32,27 @@ spec:
       labels:
         app: qotd-image
     spec:
-      volumes:
-        - name: qotd-image-loggers
-          configMap:
-            name: qotd-image-loggers
-            defaultMode: 420
-        - name: qotd-image-call-distribution-overrides
-          configMap:
-            name: qotd-image-call-distribution-overrides
-            defaultMode: 420
+      # volumes:
+      #   - name: qotd-image-loggers
+      #     configMap:
+      #       name: qotd-image-loggers
+      #       defaultMode: 420
+      #   - name: qotd-image-call-distribution-overrides
+      #     configMap:
+      #       name: qotd-image-call-distribution-overrides
+      #       defaultMode: 420
       restartPolicy: Always
       containers:
         - name: qotd-image
           image: registry.gitlab.com/quote-of-the-day/qotd-image-service:3.1.0
           imagePullPolicy: Always
-          volumeMounts:
-            - name: qotd-image-loggers
-              readOnly: true
-              mountPath: /app/loggers
-            - name: qotd-image-call-distribution-overrides
-              readOnly: true
-              mountPath: /app/config
+          # volumeMounts:
+          #   - name: qotd-image-loggers
+          #     readOnly: true
+          #     mountPath: /app/loggers
+          #   - name: qotd-image-call-distribution-overrides
+          #     readOnly: true
+          #     mountPath: /app/config
           ports:
             - name: http
               containerPort: 3003
@@ -83,6 +83,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: qotd-image
+  namespace: qotd
   labels:
     app: qotd
     tier: api
@@ -100,6 +101,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: qotd-image-svc
+  namespace: qotd
   labels:
     app: qotd
     tier: api
@@ -122,7 +124,6 @@ metadata:
     app: qotd
     tier: web
 spec:
-  subdomain: ''
   to:
     kind: Service
     name: qotd-image
@@ -140,7 +141,6 @@ metadata:
     app: qotd
     tier: web
 spec:
-  subdomain: ''
   to:
     kind: Service
     name: qotd-image-svc
