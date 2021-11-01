@@ -80,39 +80,20 @@ The [pdf]() service generates a new PDF resource with the quote and author name 
 
 ## Load Scenarios
 
-The [load generator](https://gitlab.com/quote-of-the-day/qotd-load-generator) for this application has 6 configurable use cases (scenarios).  Each use case is metadata defined, so that it is possible to easily create additional scenarios, both for load and anomaly generation (however the features to do this at runtime are not yet built, and any permanent changes to the scenarios require a rebuild of the app). (note: the value in the square brackets indicates the total number of log entries produced by the use case)
+The [load generator](https://gitlab.com/quote-of-the-day/qotd-load-generator) is now Selenium based.  That means the invocations of the actual web application are done with an internal (headless) browser (currently Firefox on Linux). The invocations have realistic delays in them, making a typical use case.  For example the view quote and print pdf, scenario takes about 6 seconds to execute.
 
-- [Daily Quote](uc_daily.md) [11]
-- [Random Quote](uc_random.md) [23]
-- [Author Daily](uc_author_daily.md) [21]
-- [Author Random](uc_author_random.md) [35]
-- [PDF Daily](uc_pdf_daily.md) [21]
-- [PDF Random](uc_pdf_random.md) [34]
+There are 7 separate use cases that make up the entire suite that cover all the functionality of the application.  A maximm rate of about 90 runs of the suite per hour is expected. This can be lowered by changing an environment variable in the deployment configuration. 
 
-In all of the scenarios there is an optional delay after executing each step.  This delay is either exactly specified or nominally specified, in which case the delay time is generated from a normal distribution with a given mean and standard deviation (and optional upper and lower limits). 
+Each of the runs include realistic time delays of about two seconds before the next click is made.  This makes each suite take from 38 to 85 seconds to complete, depending on local conditions and expected variations in application behavior.  
 
-The load varys according to the time of day. Each round of use case executions (one run of each of the above use cases) results in the generation of 145 log entries.  This means the variation of the number of log messages is anywhere from 145 to about 725 a minute.  Other messages may be sent to the log aggregator (i.e. Instana), so the total number of log messages at any given time will be slightly higher.
-
-![Use case execution schedule](images/schedule.png)
+Each run of the suite generates approximately 190 log entries across all the components.
 
 
 ## Anomaly Scenarios
 
 More involved scenarios can be defined and run against the application, with the ability to manipulate the metrics, response time and introduce new log entries.  The following scenarios have been pre-defined.  Future releases of this application (assuming anyone uses it), will make it much easier to define your own scenarios and add it to the Use Case generator application.
 
-This application makes heavy use of a normal distribution [number generator](https://en.wikipedia.org/wiki/Box%E2%80%93Muller_transform).  It is used to vary the delays between execution of use case steps, as well as in the api response time of all the app's components as well as the load generator.
-
-- [Ratings service failure](uc_rating_failure.md)
-- [Author and Image Service Slowage](./uc_author_image_slow.md)
-- [Rating, author, image service cascade failure](uc_rating_author_image_failure.md)
-
-![anomaly home](images/anomaly_home.png)
-
-Note: if you stop the anomaly before it completes itself, then it will remain in the state it was stopped.  You will probably want to go back to the home page and press the **Reset All Services to Factory Settings** button to ensure the application's components are in a known state.
-
-As the anomaly plays out, the UI will indicate completed and current tasks.
-
-![anomaly run](images/anomaly_run.png)
+**TODO**
 
 
 ## Managing Anomalies (Use Cases)
