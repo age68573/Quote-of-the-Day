@@ -86,8 +86,7 @@ There are 7 separate use cases that make up the entire suite that cover all the 
 
 Each of the runs include realistic time delays of about two seconds before the next click is made.  This makes each suite take from 38 to 85 seconds to complete, depending on local conditions and expected variations in application behavior.  
 
-Each run of the suite generates approximately 190 log entries across all the components.
-
+Each run of the suite generates approximately 190 log entries across all the components.  Running at full capacity one instance of the load generator will generate about 17k logs per hour.  You can increase this amount by running multiple instances of the generator. Do this by editing the `qotd-load` Deployment yaml and increase the number of replicas.  Make sure that the `AUTOSTART` environment is set to true, otherwise the new instances won't automatically start generating a load.
 
 ## Anomaly Scenarios
 

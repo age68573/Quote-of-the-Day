@@ -808,6 +808,105 @@ Example: a SQL like log message.
 }
 ```
 
+## Call Distribution Overrides
+
+A call service override definition allows us override the normal call status (HTTP status) return for any endpoint used in the application.  A special identifier is associated with each service's endpoints that can be overridden.  
+
+Example `addCallDistribution` Step definition:
+
+```json
+{
+    "name": "5 out of 10 calls to the /ratings/:id service results in a 500 Server Error response.",
+    "type": "addCallDistribution",
+    "service": "rating",
+    "pathId": "ratings_id",
+    "options": 
+        [
+            { "code": 0, "weight": 6 }, 
+            { 
+                "code": 500, "weight": 4, 
+                "payload": "Uh oh",
+                "log": {
+                    "template": "Unexpected internal error: {{type}}",
+                    "fields": {
+                        "type": {
+                            "type": "pickWeighted",
+                            "options": [
+                                { "value": "disk", "weight": 6 },
+                                { "value": "memory", "weight": 4 }
+                            ]            
+                        }
+                    }
+                }
+            }
+        ]
+}
+```
+
+In this definition there are two overrides defined, the first is a special one with a code value of `0`.  The weight of this call response is 6 out of every 10 times (the total is obtained by adding all the weights of all the overrides for this endpoint, 6+4=10).  The status of 0 means that the call should not be overriden, and instead processed as normal.  The second value in this array defines a code of `500`, with a weight of 4 out of 10.
+
+The `payload` property defines the value that the message body should return.  
+
+The `log` property defines the log entry that will be added to the logs each time this call response is activated.  The `template` and `fields` property of `log` are of the same form as the default and induced loggers (above).
+
+The full listing of internal and external endpoints that can be overriden are listed in the table below.
+
+**Table: Call Service Overrides Endpoint IDs**
+
+| Service      | Method | Endpoint ID     |  Endpoint URL     |
+|--------------|--------|-----------------|-------------------|
+| Rating       | GET    | `rating_id`     | `/ratings/:id`    |
+| Web          | GET    | `daily`         | `/`               |
+| Web          | GET    | `random`        | `/random`         |
+| Web          | GET    | `author_id`     | `/author/:id`     |
+| Web          | GET    | `images_id`     | `/images/:id`     |
+| Web          | GET    | `pdf_id`        | `/pdf/:id`        |
+| Web          | GET    | `order_id`      | `/order/:id`      |
+| Web          | POST   | `post_order_id` | `/order/:id`      |
+| Quote        | GET    | `daily`         | `/daily`          |
+| Quote        | GET    | `random`        | `/random`         |
+| Quote        | GET    | `quotes_id`     | `/quotes/:id`     |
+| Author       | GET    | `authors_id`    | `/authors/:id`    |
+| Author       | GET    | `images_id`     | `/images/:id`     |
+| Engraving    | POST   | `order`         | `/order`          |
+| PDF          | GET    | `pdf_id`        | `/pdf/:id`        |
+| Image        | GET    | `images_id`     | `/images/:id`     |
+
+There are four call distribution step types defined
+
+**addCallDistribution**
+
+Adds a new call distribution override.  If one already exists for this endpoint it will be replaced.  The above example shows a step of this type.
+
+**updateCallDistribution**
+
+Changes the properties of a currently active call distribution.  The format is the same as for `addCallDistribution`.
+
+**removeCallDistribution**
+
+Removes a currently active call distribution override. There are no options required or this step, however the `pathId` is required.
+
+```json
+{
+    "name": "Removes override for ratings service main endpoint",
+    "type": "removeCallDistribution",
+    "service": "rating",
+    "pathId": "ratings_id"
+}
+```
+
+**resetCallDistributions**
+
+Resets all call service overrides for the service.  This means any overrides created by the anomaly generator will be removed.  If the service was defined with any overrides, using ConfigMaps, then these are reinstated. The `pathId` and `options` properties are not required.
+
+```json
+{
+    "name": "Resets call override to factory default settings",
+    "type": "resetCallDistributions",
+    "service": "rating"
+}
+```
+
 # Adding and Removing Use Cases
 
 Use cases must be defined as JSON objects, as described above.  The **Manager** page allows you to upload new use case definitions, and remove existing ones.

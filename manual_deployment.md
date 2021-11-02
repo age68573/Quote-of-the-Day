@@ -301,7 +301,7 @@ Default loggers can be created for any of the main application components (web, 
 
 A call service override definition allows us override the normal call status (HTTP status) return for any endpoint used in the application.  A special identifier is associated with each service's endpoints that can be overridden.  
 
-Only the Rating service comes with a call distribution override in teh default packaging. You can add as many as you like by defining new ConfigMaps and mounting them to the pod's `/app/config` directory.
+Only the Rating service comes with a call distribution override in the default packaging. You can add as many as you like by defining new ConfigMaps and mounting them to the pod's `/app/config` directory.
 
 The defautl rating service call override is:
 
