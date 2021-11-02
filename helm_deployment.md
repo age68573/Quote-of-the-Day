@@ -11,6 +11,8 @@ Add the QotD chart to the local repository.
 ```bash
 helm repo add qotd https://gitlab.com/api/v4/projects/26143345/packages/helm/stable
 
+helm repo update
+
 ```
 
 With the helm chart added locally, you can install into an OpenShift cluster or Generic Kubernetes cluster.

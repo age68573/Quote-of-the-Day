@@ -33,7 +33,7 @@ spec:
 {{ if eq .Values.useNodePort true }}
               value: "qotd-web.{{ .Values.appNamespace }}.svc.cluster.local:3000"
 {{ else }}
-              value: "http://qotd-web-{{ .Values.appNamespace }}.apps.{{ required "Name of host is required" .Values.host }}/"
+              value: "http://qotd-web-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
 {{ end }}
             - name: RUNS_PER_HOUR
               value: "95"
