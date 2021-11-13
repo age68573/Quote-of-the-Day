@@ -25,10 +25,10 @@ With the helm chart added locally, you can install into an OpenShift cluster or 
 Before installing with Helm, you must create the namespaces and set the security contexts to allow root access (a current requirement for the database and Selenium based load generator).  The default namespaces for the chart are `qotd` and `qotd-load`.
 
 ```bash
-oc project qotd
+oc new-project qotd
 oc adm policy add-scc-to-user anyuid -z default
 
-oc project qotd-load
+oc new-project qotd-load
 oc adm policy add-scc-to-user anyuid -z default
 
 ```
