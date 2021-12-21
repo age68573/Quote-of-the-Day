@@ -83,9 +83,9 @@ spec:
             httpGet:
               path: /health
               port: 3002
-            initialDelaySeconds: 10
-            timeoutSeconds: 10
-            periodSeconds: 20
+            initialDelaySeconds: 60
+            timeoutSeconds: 20
+            periodSeconds: 60
             successThreshold: 1
             failureThreshold: 10
           resources:
