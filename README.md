@@ -24,6 +24,8 @@ This latest version of the app now has a Helm 3 chart that can be used to deploy
 
 [Manual Deployment](manual_deployment.md)
 
+[Prometheus Configuration](prometheus_config.md)
+
 ## Service Architecture
 
 The QotD application is spread out over 7 services and one database, as shown in the figure below.  The engraving service is an optional component and typically not part of the default installation, since it is expected to connect to an already configured ACE restpoint.
