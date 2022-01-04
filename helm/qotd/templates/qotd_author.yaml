@@ -1,21 +1,3 @@
-# apiVersion: v1
-# kind: ConfigMap
-# metadata:
-#   name: qotd-author-call-distribution-overrides
-#   namespace: qotd
-# data:
-#   overides.json: | 
-#     { }  
-# ---
-# apiVersion: v1
-# kind: ConfigMap
-# metadata:
-#   name: qotd-rating-loggers
-#   namespace: qotd
-# data:
-#   incident.json: | 
-#     { }
----
 kind: Deployment
 apiVersion: apps/v1
 metadata:
@@ -34,41 +16,26 @@ spec:
       labels:
         app: qotd-author
     spec:
-      # volumes:
-      #   - name: qotd-author-loggers
-      #     configMap:
-      #       name: qotd-author-loggers
-      #       defaultMode: 420
-      #   - name: qotd-author-call-distribution-overrides
-      #     configMap:
-      #       name: qotd-author-call-distribution-overrides
-      #       defaultMode: 420
       restartPolicy: Always
       containers:
         - name: qotd-author
-          image: registry.gitlab.com/quote-of-the-day/qotd-author-service:3.1.0
+          image: registry.gitlab.com/quote-of-the-day/qotd-author-service/v4.0.0:latest
           imagePullPolicy: Always
-          # volumeMounts:
-          #   - name: qotd-author-loggers
-          #     readOnly: true
-          #     mountPath: /app/loggers
-          #   - name: qotd-author-call-distribution-overrides
-          #     readOnly: true
-          #     mountPath: /app/config
           ports:
             - name: http
               containerPort: 3002
               protocol: TCP
-            - name: svc
-              containerPort: 8082
-              protocol: TCP
           env:
-            - name: PORT
-              value: "3002"
-            - name: LOCAL_LOGGING
-              value: "false"
+            - name: LOG_LEVEL
+              value: "INFO"
             - name: ENABLE_INSTANA
               value: "{{ .Values.enableInstana }}"
+            - name: ANOMALY_GENERATOR_URL
+{{ if eq .Values.useNodePort true }}
+              value: "qotd-usecase.{{ .Values.loadNamespace }}.svc.cluster.local:3012"
+{{ else }}
+              value: "http://qotd-usecase-{{ .Values.loadNamespace }}.{{ required "Name of anomaly host is required" .Values.host }}/"
+{{ end }}
             - name: IMAGE_SVC
               value: "qotd-image.qotd.svc.cluster.local:3003"
             - name: DB_HOST
@@ -88,6 +55,15 @@ spec:
             periodSeconds: 60
             successThreshold: 1
             failureThreshold: 10
+          readinessProbe:
+            httpGet:
+              path: /version
+              port: 3005
+            initialDelaySeconds: 60
+            timeoutSeconds: 100
+            periodSeconds: 10
+            successThreshold: 1
+            failureThreshold: 5
           resources:
             requests:
               cpu: "25m"
@@ -116,24 +92,6 @@ spec:
       name: http
   selector:
     app: qotd-author
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: qotd-author-svc
-  namespace: {{ .Values.appNamespace }}
-  labels:
-    app: qotd
-    tier: api
-spec:
-  type: ClusterIP
-  ports:
-    - port: 8082
-      targetPort: 8082
-      protocol: TCP
-      name: svc
-  selector:
-    app: qotd-author
 
 {{ else }}
 
@@ -156,24 +114,6 @@ spec:
   selector:
     app: qotd-author
 ---
-apiVersion: v1
-kind: Service
-metadata:
-  name: qotd-author-svc
-  namespace: {{ .Values.appNamespace }}
-  labels:
-    app: qotd
-    tier: api
-spec:
-  type: ClusterIP
-  ports:
-    - port: 8082
-      targetPort: 8082
-      protocol: TCP
-      name: svc
-  selector:
-    app: qotd-author
----
 kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
@@ -189,23 +129,6 @@ spec:
     weight: 100
   port:
     targetPort: http
-  wildcardPolicy: None
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-author-svc
-  namespace: {{ .Values.appNamespace }}
-  labels:
-    app: qotd
-    tier: web
-spec:
-  to:
-    kind: Service
-    name: qotd-author-svc
-    weight: 100
-  port:
-    targetPort: svc
   wildcardPolicy: None
   
 {{ end }}

@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: main
-          image: registry.gitlab.com/quote-of-the-day/qotd-usecase-generator:3.1.0
+          image: registry.gitlab.com/quote-of-the-day/qotd-usecase-generator/v4.0.0:latest
           imagePullPolicy: Always
           ports:
             - name: http
@@ -27,37 +27,6 @@ spec:
           env:
             - name: LOCAL_LOGGING
               value: "false"
-{{ if eq .Values.useNodePort true }}
-            - name: QOTD_WEB_SVC
-              value: "http://qotd-web-svc.qotd.svc.cluster.local:8080"
-            - name: QOTD_QUOTE_SVC
-              value: "http://qotd-quote-svc.qotd.svc.cluster.local:8081"
-            - name: QOTD_AUTHOR_SVC
-              value: "http://qotd-author-svc.qotd.svc.cluster.local:8082"
-            - name: QOTD_IMAGE_SVC
-              value: "http://qotd-image-svc.qotd.svc.cluster.local:8083"
-            - name: QOTD_RATING_SVC
-              value: "http://qotd-rating-svc.qotd.svc.cluster.local:8084"
-            - name: QOTD_PDF_SVC
-              value: "http://qotd-pdf-svc.qotd.svc.cluster.local:8085"
-            - name: QOTD_ENGRAVING_SVC
-              value: "http://qotd-engraving-svc.qotd.svc.cluster.local:8086"
-{{ else }}
-            - name: QOTD_WEB_SVC
-              value: "http://qotd-web-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
-            - name: QOTD_QUOTE_SVC
-              value: "http://qotd-quote-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
-            - name: QOTD_AUTHOR_SVC
-              value: "http://qotd-author-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
-            - name: QOTD_IMAGE_SVC
-              value: "http://qotd-image-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
-            - name: QOTD_RATING_SVC
-              value: "http://qotd-rating-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
-            - name: QOTD_PDF_SVC
-              value: "http://qotd-pdf-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
-            - name: QOTD_ENGRAVING_SVC
-              value: "http://qotd-engraving-svc-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
-{{ end }}
 
 {{ if eq .Values.useNodePort true }}
 

@@ -1,4 +1,4 @@
-# Quote of the Day - Version 3.1
+# Quote of the Day - Version 4.0
 
 The Quote of the Day (QotD) application is demonstration micro-service application, specifically for use with IBM Watson AIOps.  It is optionally instrumented for Instana, and provides a wealth of logs and metrics (Prometheus compatible).
 
@@ -6,15 +6,15 @@ The Quote of the Day (QotD) application is demonstration micro-service applicati
 
 The application itself is very simple.  Navigate to the home page and you will be greeted with a quote from a famous (or nearly famous) person that has been selected for the current day of the year.  The quotes come from a database of over 500 quotes, and have been categorized by genre. Each quote is rated (with a banner of stars). The user can then optionaly request a new random quote, or request the quote in PDF form.  The user can click on the authors link to get a short biography and picture (graciously obtained from wikipedia).
 
-In this latest release (3.1.0) an additional service has been added that allows the user to request an engraving.  If configured, this engraving service makes a call to IBM App Connect Enterprise (ACE), which in turn adds a message on IBM MQ.  The entire flow is traced with Instana, showing off the full end to end traceability that Instana offers.
+In this latest release (4.0) the entire application has been refactored and re-architected to support multiple replicas of individual services.  This enables the application to support increasing loads and overall volume.  The Anomaly Generator, now named, more accurately; the Anomaly Inducer has an improved user interface that allows the direct control over all the possible anomalies; CPU, Memory, Latency, Call Response Status and Loggers.
+
+The most significant change in the app is not in the user interface or user functionality, which has remained the same from the previous version, but rather the user of a shared `npm` package that manages all the anomaly features.  This new package makes it easier to develop additional services while centralizing the "anomaly" features of the app.
 
 ![home page](images/home_page.png)
 
-Some of the authors bio's and pictures don't exist and these will result in errors added to the log.  This is expected, and part of the overall function of the app (making it more realistic).  This happens about 1 in every hundred authors.  These authors are also excluded from being a daily quote (otherwise the number of errors being generated in the logs would be significantly large on those days).
+In a small change from the previous version, all author bios and images are now included.  The previous version intentionally left a few out so as to generate the ocassional, and realistic errors.  Now that the ability to directly control the frequency of non 2xx responses, the missing information is no longer needed.
 
-Additionally the latest 3.1.0 version enable an additional configuration which makes any of the service's end points randomly throw a non 2xx response.  For example the default configuration of the rating service might include a ConfigMap that specifies that 1% of the calls to the rating service endpoint (`/rating/:id`) will result in a 404 Not Found error, regardless of what the normal processing would normally return.  In addition to specifying the return status code, log message(s) can be added to logs.  The idea behind this configuration is to set the baseline configuration (logs used for training), to include some but not sigificantly so many examples of this response so that it can be varied (i.e. increased in frequency) when testing specific anomalies.
-
-In addition to the application itself there is a load generator and anomaly generator, that is expected to be deployed with the application.  The load and anomaly generator can be deployed to the same namespace as the app (simpler), or can be deployed to another namespace (preferred).  If deployed to another namespace, ensure the network policies are such that the `qotd` project pods can accept connections from other namespaces, or update the URL references in the environment variables for load generator and anomaly generator to use the public routes of the main QotD services. (This is discussed in more detail in the Installation documentation).
+In addition to the application itself there is a load generator and anomaly inducer (formerly anomaly generator, or use case generator), that is expected to be deployed with the application.  The load generator continously generates user activity via a headless instance of Firefox as controlled by Selenium.  Generating a load like this enables the application to embed the Javascript necessary for Instana Website monitoring (which is supported).
 
 ## Installation
 
@@ -40,13 +40,11 @@ Each service generates its own logs and provides metrics.  Prometheus compatible
 
 ## Components
 
-Each service in this demo application is managed by its own GitLab project.  Presently each service is implemented with Node.js, however this is not a requirement for any future additions.  All of the services that can generate anomaloous behavior share a set of common files (`utils.js`, `logger.js`, `metrics.js` and `serviceController.js`), even though most of the services share several common files.  (This sharing of files is still a manual process at this point).
-
-In general the 7 components that make up the business part of the application expose two endpoints; one on port 300x and another on port 808x where x is different for each service.  For example the web service exposes ports 3000 and 8080.  The 3000 level port is for application (business) logic.  It represents the actual functionality of the service.  The load generator and other services use this port to exercise the quote of the day functionality.
+Each service in this demo application is managed by its own GitLab project.  A common node package contains a framework for developing a QotD service such that it is capable of generating anomalies, as specified by the Anomaly Inducer (formerly Anomaly Generator).  This package is managed by the built in package management capabilities of GitLab.
 
 ![Instana view](images/generic_service.png)
 
-The second exposed port in the range of 8080 to 8087 (dependeing on component) is dedicated to anomaly genertation.  The anomaly generator application uses this port to send the service commands to change its behavior.  Anomalous behaviors can be any of the following.
+Anomalous behaviors can be any of the following.
 
 - CPU usage
 - Memory Usage
@@ -54,7 +52,7 @@ The second exposed port in the range of 8080 to 8087 (dependeing on component) i
 - HTTP response codes (i.e. 400, 404, 500, ...)
 - Log message frequencies or new log messages
 
-When it comes to CPU, memory and latency, the changes are real.  For example to increase the CPU usage, the code continuously computes random numbers.  Memory consumption is produced by creating large arrays and stuffing them with integer values (which not surprisingly causes a temporary increase in CPU usage).  Every business service already has a built in latency of 100ms, but this can extended with the anomaly generator to about 1.5 seconds.
+When it comes to CPU, memory and latency, the changes are real.  For example to increase the CPU usage, the code continuously computes random numbers.  Memory consumption is produced by creating large arrays and stuffing them with integer values (which not surprisingly causes a temporary increase in CPU usage).  Every business service already has a built in latency of 100ms, but this can extended with the anomaly inducer to about 1.5 seconds.
 
 ### Web 
 
@@ -99,4 +97,4 @@ More involved scenarios can be defined and run against the application, with the
 
 ## Managing Anomalies (Use Cases)
 
-You can add your own anomalies to the default list included with this app.  These anomalies (use cases) must be constructed as JSON objects and uploaded to this application.  See the documentation of the [Anomaly Generator](anomaly_generator.md) for details.
+You can add your own anomalies to the default list included with this app.  These anomalies (use cases) must be constructed as JSON objects and uploaded to this application.  See the documentation of the [Anomaly Generator](anomaly_inducer.md) for details.
