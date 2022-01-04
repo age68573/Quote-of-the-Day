@@ -7,7 +7,7 @@ metadata:
     app: qotd
     tier: api
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: qotd-rating
@@ -48,9 +48,9 @@ spec:
           readinessProbe:
             httpGet:
               path: /version
-              port: 3005
-            initialDelaySeconds: 60
-            timeoutSeconds: 100
+              port: 3004
+            initialDelaySeconds: 5
+            timeoutSeconds: 10
             periodSeconds: 10
             successThreshold: 1
             failureThreshold: 5
