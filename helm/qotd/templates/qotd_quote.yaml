@@ -34,7 +34,7 @@ spec:
 {{ if eq .Values.useNodePort true }}
               value: "qotd-usecase.{{ .Values.loadNamespace }}.svc.cluster.local:3012"
 {{ else }}
-              value: "http://qotd-usecase-{{ .Values.loadNamespace }}.{{ required "Name of anomaly host is required" .Values.host }}/"
+              value: "http://qotd-usecase-{{ .Values.loadNamespace }}.{{ required "Name of anomaly host is required" .Values.host }}/services/quote"
 {{ end }}
             - name: DB_HOST
               value: "qotd-db.qotd.svc.cluster.local"
@@ -55,7 +55,7 @@ spec:
             failureThreshold: 10
           readinessProbe:
             httpGet:
-              path: /version
+              path: /health
               port: 3001
             initialDelaySeconds: 5
             timeoutSeconds: 10

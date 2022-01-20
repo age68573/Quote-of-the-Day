@@ -94,7 +94,5 @@ spec:
     name: qotd-load
   port:
     targetPort: http
-  tls:
-    termination: edge
 {{ end }}
 

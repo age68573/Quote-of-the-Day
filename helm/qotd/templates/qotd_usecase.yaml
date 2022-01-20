@@ -84,7 +84,5 @@ spec:
     name: qotd-usecase
   port:
     targetPort: http
-  tls:
-    termination: edge
 
 {{ end }}
