@@ -7,7 +7,7 @@ metadata:
     app: qotd
     tier: load
 spec:
-  replicas: 1
+  replicas: 4
   selector:
     matchLabels:
       app: qotd-load
@@ -36,7 +36,7 @@ spec:
               value: "http://qotd-web-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
 {{ end }}
             - name: RUNS_PER_HOUR
-              value: "95"
+              value: "60"
 
 {{ if eq .Values.useNodePort true }}
 
@@ -94,7 +94,5 @@ spec:
     name: qotd-load
   port:
     targetPort: http
-  tls:
-    termination: edge
 {{ end }}
 
