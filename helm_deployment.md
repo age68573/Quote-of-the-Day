@@ -6,7 +6,7 @@ It is assumed that [Helm 3](https://v3.helm.sh/) is already installed on the wor
 
 ## Install Helm Chart
 
-Add the QotD chart to the local repository.
+Add the QotD chart to the local repository.  Note there are currently two versions of 
 
 ```bash
 helm repo add qotd https://gitlab.com/api/v4/projects/26143345/packages/helm/stable
@@ -15,7 +15,10 @@ helm repo update
 
 ```
 
-With the helm chart added locally, you can install into an OpenShift cluster or Generic Kubernetes cluster.
+The helm chart supports an OpenShift cluster or Generic Kubernetes target cluster.  When the `useNodePort` flag is set,
+all the services will be NodePorts.  This is most appropriate for generic Kubernetes clusters that do not support Routes.
+The default however is to assume Routes are available as is the case with OpenShift (3.x or 4.x), and it is expected to
+override the `hosts` variable with the base URL for routes on the target cluster.
 
 
 ## OpenShift 3.x/4.x Installation
@@ -44,7 +47,7 @@ helm install qotd qotd/qotd --set host=apps.mycluster.com
 
 In this example the first `qotd` is the name of the release on the target cluster, and the `qotd/qotd` is the name and namespace of the chart in the local repository.
 
-If QotD has been instrumented for Instana.  If you expect Instana will be collecting information, then you should enable the integration with the following flag:
+If QotD has been instrumented for Instana.  If you expect Instana will be collecting information, then you should enable the integration with the following `anableInstana` flag:
 
 ```bash
 helm install qotd qotd/qotd \
@@ -65,7 +68,7 @@ helm install qotd qotd/qotd \
 
 ```
 
-The default projects for the application and load/anomaly generators are `qotd` and `qotd-load` respectively.  These can be changes with the `appNamespace` and `loadNamespace` helm variables.  For example:
+The default projects for the application and load/anomaly generators are `qotd` and `qotd-load` respectively.  It is recommneded to keep these (since nearly all testing is done with these values).  If absolutely required they can be changed with the `appNamespace` and `loadNamespace`  variables.  For example:
 
 ```bash
 helm install qotd qotd/qotd \
