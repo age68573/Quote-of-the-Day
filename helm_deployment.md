@@ -1,12 +1,12 @@
 # QotD Deployment with Helm 3
 
-Starting with QotD 3.1.0 a helm chart has been prepared that can be used to more easily deploy the app to a single kubernetes cluster. If the target cluster is not OpenShift (the default) then the UI services (main app, load generator and anomaly generator) can use NodePorts to provide access to external clients.
+A helm 3 chart has been prepared to deploy the app to a single kubernetes cluster. If the target cluster is not OpenShift (the default) then the UI services (main app, load generator and anomaly generator) can use NodePorts to provide access to external clients.
 
 It is assumed that [Helm 3](https://v3.helm.sh/) is already installed on the workstation.
 
 ## Install Helm Chart
 
-Add the QotD chart to the local repository.
+Add the QotD chart to the local repository. By default the latest version of the chart is used.  Check here the [GitLab package registry](https://gitlab.com/quote-of-the-day/quote-of-the-day/-/packages) for a list of available versions of the chart. 
 
 ```bash
 helm repo add qotd https://gitlab.com/api/v4/projects/26143345/packages/helm/stable
@@ -15,8 +15,7 @@ helm repo update
 
 ```
 
-With the helm chart added locally, you can install into an OpenShift cluster or Generic Kubernetes cluster.
-
+With the helm chart added locally, you are ready install into an OpenShift cluster or Generic Kubernetes cluster.
 
 ## OpenShift 3.x/4.x Installation
 

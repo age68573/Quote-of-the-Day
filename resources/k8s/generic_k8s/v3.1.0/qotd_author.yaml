@@ -34,27 +34,11 @@ spec:
       labels:
         app: qotd-author
     spec:
-      # volumes:
-      #   - name: qotd-author-loggers
-      #     configMap:
-      #       name: qotd-author-loggers
-      #       defaultMode: 420
-      #   - name: qotd-author-call-distribution-overrides
-      #     configMap:
-      #       name: qotd-author-call-distribution-overrides
-      #       defaultMode: 420
       restartPolicy: Always
       containers:
         - name: qotd-author
           image: registry.gitlab.com/quote-of-the-day/qotd-author-service:3.1.0
           imagePullPolicy: Always
-          # volumeMounts:
-          #   - name: qotd-author-loggers
-          #     readOnly: true
-          #     mountPath: /app/loggers
-          #   - name: qotd-author-call-distribution-overrides
-          #     readOnly: true
-          #     mountPath: /app/config
           ports:
             - name: http
               containerPort: 3002
