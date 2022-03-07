@@ -43,7 +43,6 @@ spec:
   type: NodePort
   ports:
     - port: 3012
-      nodePort: 30012
       name: http
   selector:
     app: qotd-usecase
