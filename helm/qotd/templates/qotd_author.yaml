@@ -37,9 +37,9 @@ spec:
               value: "http://qotd-usecase-{{ .Values.loadNamespace }}.{{ required "Name of anomaly host is required" .Values.host }}/services/author"
 {{ end }}
             - name: IMAGE_SVC
-              value: "qotd-image.qotd.svc.cluster.local:3003"
+              value: "qotd-image.{{ .Values.appNamespace }}.svc.cluster.local:3003"
             - name: DB_HOST
-              value: "qotd-db.qotd.svc.cluster.local"
+              value: "qotd-db.{{ .Values.appNamespace }}.svc.cluster.local"
             - name: DB_USER
               value: "root"
             - name: DB_PASS
