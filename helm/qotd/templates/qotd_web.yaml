@@ -54,6 +54,8 @@ spec:
               value: "qotd-pdf.qotd.svc.cluster.local:3005"
             - name: ENGRAVING_SVC
               value: "qotd-engraving.qotd.svc.cluster.local:3006"
+            - name: BRANDING
+              value: "{{ .Values.branding }}"
 
           livenessProbe:
             httpGet:
