@@ -3,13 +3,12 @@
 The QotD application code is running in the {{ .Values.appNamespace }} namespace.  The route 
 can be used to access the main application UI is
 
-http://{{ required "Name of host is required" .Values.host }}:30010
+http://{{ required "Name of host is required" .Values.host }}:$(kubectl get --namespace {{ .Values.appNamespace }} -o jsonpath="{.spec.ports[0].nodePort}" services qotd-web)
 
-The Load Generator and Anomaly Generator are deployed to the {{ .Values.loadNamespace }} namespace, 
+The Anomaly Generator is deployed to the {{ .Values.loadNamespace }} namespace, 
 and can be accessed with
 
-http://{{ required "Name of host is required" .Values.host }}:30011
-http://{{ required "Name of host is required" .Values.host }}:30012
+http://{{ required "Name of host is required" .Values.host }}:$(kubectl get --namespace {{ .Values.loadNamespace }} -o jsonpath="{.spec.ports[0].nodePort}" services qotd-usecase)
 
 {{ else }}
 
