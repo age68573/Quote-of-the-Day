@@ -1,5 +1,5 @@
 apiVersion: v2
-name: qotd-{{ .Values.appNamespace }}
+name: qotd
 description: A Helm chart Quote of the Day Demo Application
 
 # A chart can be either an 'application' or a 'library' chart.
