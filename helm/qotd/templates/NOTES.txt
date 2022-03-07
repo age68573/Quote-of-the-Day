@@ -9,6 +9,8 @@ The Anomaly Generator is deployed to the {{ .Values.loadNamespace }} namespace, 
 
 echo http://{{ required "Name of host is required" .Values.host }}:$(kubectl get --namespace {{ .Values.loadNamespace }} -o jsonpath="{.spec.ports[0].nodePort}" services qotd-usecase) ; echo
 
+
+
 {{ else }}
 
 The QotD application code is running in the {{ .Values.appNamespace }} namespace.  The route 
@@ -20,5 +22,7 @@ The Load Generator and Anomaly Generator are deployed to the {{ .Values.loadName
 and can be accessed with
 
 http://qotd-usecase-{{ .Values.loadNamespace }}.apps.{{ required "Name of host is required" .Values.host }}
+
+
 
 {{ end }}
