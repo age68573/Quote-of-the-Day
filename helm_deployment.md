@@ -64,10 +64,10 @@ helm install qotd qotd/qotd \
 
 ```
 
-The default projects for the application and load/anomaly generators are `qotd` and `qotd-load` respectively.  These can be changes with the `appNamespace` and `loadNamespace` helm variables.  For example:
+The default projects for the application and load/anomaly generators are `qotd` and `qotd-load` respectively.  These can be changes with the `appNamespace` and `loadNamespace` helm variables (notice the relase name is `qotd2` this is just in case you still have a release called `qotd` created with the above examples).  For example:
 
 ```bash
-helm install qotd qotd/qotd \
+helm install qotd2 qotd/qotd \
     --set host=apps.mycluster.com \
     --set appNamespace=qotd2 \
     --set loadNamespace=load2 
