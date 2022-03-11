@@ -206,7 +206,7 @@ data:
             "loggers": {
                 "heartbeat": {
                     "name": "A regular log message indicating the health with a simple status.",
-                    "template": "Heartbeat status: {{STATUS}}",
+                    "template": "Heartbeat status: {{"{{"}}STATUS}}",
                     "fields": {
                         "STATUS": {
                             "type": "pickWeighted",
@@ -248,7 +248,7 @@ data:
             "loggers": {
                 "incident": {
                     "name": "Simulated incident record",
-                    "template": "incident error code: E{{v1}} epid={{v2}} dsteuid={{v3}} dstepid={{v4}} vd={{user}} type={{type}} subtype={{subtype}}",
+                    "template": "incident error code: E{{"{{"}}v1}} epid={{"{{"}}v2}} dsteuid={{"{{"}}v3}} dstepid={{"{{"}}v4}} vd={{"{{"}}user}} type={{"{{"}}type}} subtype={{"{{"}}subtype}}",
                     "fields": {
                         "v1": {
                             "type": "randomInt",
