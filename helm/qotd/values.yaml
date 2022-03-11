@@ -10,3 +10,5 @@ appNamespace: qotd
 loadNamespace: qotd-load
 
 useNodePort: false
+
+setDefaultLoggers: false
