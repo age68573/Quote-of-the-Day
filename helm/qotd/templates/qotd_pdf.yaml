@@ -37,7 +37,7 @@ spec:
               value: "http://qotd-usecase-{{ .Values.loadNamespace }}.{{ required "Name of anomaly host is required" .Values.host }}/services/pdf"
 {{ end }}
             - name: QUOTE_SVC
-              value: "qotd-quote.qotd.svc.cluster.local:3001"
+              value: "qotd-quote.{{ .Values.appNamespace }}.svc.cluster.local:3001"
           livenessProbe:
             httpGet:
               path: /health

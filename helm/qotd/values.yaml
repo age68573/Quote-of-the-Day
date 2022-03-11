@@ -5,6 +5,7 @@ supplyChainSimulate: true
 instanaReportingUrl: ""
 instanaEnumMinJsUrl: ""
 instanaKey: ""
+branding: ""
 
 appNamespace: qotd
 loadNamespace: qotd-load
