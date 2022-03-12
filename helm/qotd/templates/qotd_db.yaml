@@ -36,7 +36,7 @@ metadata:
   name: qotd-db
   namespace: {{ .Values.appNamespace }}
   labels:
-    app: qotd-db
+    app: qotd
     tier: data
 spec:
   type: ClusterIP
