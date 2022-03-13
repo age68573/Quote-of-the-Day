@@ -1,41 +1,17 @@
-# Anomaly (Use Case) Generator
+# Anomaly Types
 
-The Quote of the Day Anomaly Generator is a separate Node.js web application that allows you to initiate anomalous behavior in any of the QotD services. Out of the box, the generator app comes with some built in anomalies, but you can add your own.
+This is a reference document for all defined anomaly types. 
 
-## JSON Use Case Definition
+Required properties for all anomalies are the `name`, `type` and `service` properties.  Depending on the `type` additional properties may be required or optional.
 
-Each use case is defined by JSON object.  The object has an identifier, name, description and an array of steps.  The identifier is any string (that can be used as a linux filename), and must be unique across all stored use cases.
+The Anomaly Inducer comes with several pre-defined use cases which you can use as an example to work from.  They are located in the [usecases](https://gitlab.com/quote-of-the-day/qotd-usecase-generator/-/tree/master/usecases) directory of the [GitLab project](https://gitlab.com/quote-of-the-day/qotd-usecase-generator).
 
-```JSON
-{
-    "id": "a_ratings_failure",
-    "name": "Rating service failure",
-    "description": "This use case simulates a failure in the ratings service.",
-    "steps": [
-        ...
-    ]
-}
-```
+## Delay
 
-Each step describes an action that adjusts a varaibility point in the operation of the service.  These are not simulated actions.  If the varability point is to increase CPU usage, then the service is instructed to spend a lot of additional CPU cycles (computing random numbers) to the point that the increase is noticeable by the metrics collection system (i.e. Prometheus).
+A delay step pauses the execution of the anomaly.  The required property is `duration` which is measured in milliseconds.
 
-Variabilty Points
-- CPU usage
-- Memory usage
-- Latency in app APIs
-- New log messages
+Example:
 
-## Step types
-
-Each step object specified a `name` (which is used in the user interface as a type of description), and a `service` target.  The current set of service targets include `web`, `quote`, `rating`, `author`, `image`, and `pdf`.  The actual service endpoints are spcified in environment variabes for this application at runtime, so these scripts are portable across application instances.
-
-Depending upon the type of step there may be additional parameters supplied.  The format and name of the parameters varies according to the step type.
-
-### Delay
-
-A delay step pauses the execution of the use case by a generated number of milliseconds.
-
-Example Delay:
 ```JSON
 {
     "name": "Pause for about 2.5 seconds",
@@ -45,26 +21,21 @@ Example Delay:
 }
 ```
 
-### Metrics
+## Memory
 
-A metric step adjusts one of CPU, Memory or API latency, specified by the `metric` property.  The metric property must be one of `mem`, `cpu` or `api`.  The `value` property varies acording to the type of metric.
+A memory anomaly is when the service allocates a significant amount of memory.  This is done by having the application allocate large blocks of memory (~2M) as an array, and then writing an integer into each location.  The number of blocks to allocate is given by the required `value` option. The max value is 10 (self imposed, to prevent the application from crashing).  Any value over 6 is easily noticed by a metric, with 8 being a comfortable value to use to noticed and not be a threat to the integrity of the running instance.
 
-For CPU and Memory, the measurement is in a arbitary unit called hogs (i.e. "cpu hog", "memory hog"), which do nothing more than consume resources. In the case of CPU, each hog goes off and computes millions of random numbers.  For memory each hog allocates an array and fills it will numbers (hence there will be a small CPU spike when adding new memory hogs).  In practice the actual values used are scaled such that a value of 5 hogs will induce a significantly noticeble change.  A value of 8 is probably the maximum amount you can specify without risking the crashing of the application (pod, container, or when run natively).  The valid values are 0 to 10.
-
-For latency each main service REST call is already delayed by 100ms (by default).  This can be increased up to about 10 seconds (self imposed limit).  The actual delay in each instance is generated so there is some variablilty.  The generated value is from a normal distribution with a mean, standard deviation, min and max values.  The units are in milliseconds.
-
-Example Memory:
+Example:
 ```JSON
 {
     "name": "Increase memory usage",
-    "type": "metric",
-    "service": "rating",
-    "metric": "mem",
-    "value": {
-        "hogs": 8
-    }
+    "type": "memory",
+    "service": "quote",
+    "value": 8
 }
 ```
+
+## CPU
 
 Example CPU:
 ```JSON
@@ -906,10 +877,3 @@ Resets all call service overrides for the service.  This means any overrides cre
     "service": "rating"
 }
 ```
-
-# Adding and Removing Use Cases
-
-Use cases must be defined as JSON objects, as described above.  The **Manager** page allows you to upload new use case definitions, and remove existing ones.
-
-Pleas note that at the moment any uploaded use case are stored in the local pod.  Should the pod get destroyed and replaced, any added use cases will be lost (so keep a copy locally).
-

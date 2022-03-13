@@ -1,12 +1,12 @@
 # QotD Deployment with Helm 3
 
-Starting with QotD 3.1.0 a helm chart has been prepared that can be used to more easily deploy the app to a single kubernetes cluster. If the target cluster is not OpenShift (the default) then the UI services (main app, load generator and anomaly generator) can use NodePorts to provide access to external clients.
+A helm 3 chart has been prepared to deploy the app to a single kubernetes cluster. If the target cluster is not OpenShift (the default) then the UI services (main app, load generator and anomaly generator) can use NodePorts to provide access to external clients.
 
 It is assumed that [Helm 3](https://v3.helm.sh/) is already installed on the workstation.
 
 ## Install Helm Chart
 
-Add the QotD chart to the local repository.  Note there are currently two versions of 
+Add the QotD chart to the local repository. By default the latest version of the chart is used.  Check here the [GitLab package registry](https://gitlab.com/quote-of-the-day/quote-of-the-day/-/packages) for a list of available versions of the chart. 
 
 ```bash
 helm repo add qotd https://gitlab.com/api/v4/projects/26143345/packages/helm/stable
@@ -15,11 +15,7 @@ helm repo update
 
 ```
 
-The helm chart supports an OpenShift cluster or Generic Kubernetes target cluster.  When the `useNodePort` flag is set,
-all the services will be NodePorts.  This is most appropriate for generic Kubernetes clusters that do not support Routes.
-The default however is to assume Routes are available as is the case with OpenShift (3.x or 4.x), and it is expected to
-override the `hosts` variable with the base URL for routes on the target cluster.
-
+With the helm chart added locally, you are ready install into an OpenShift cluster or Generic Kubernetes cluster.
 
 ## OpenShift 3.x/4.x Installation
 
@@ -45,9 +41,9 @@ helm install qotd qotd/qotd --set host=apps.mycluster.com
 
 ```
 
-In this example the first `qotd` is the name of the release on the target cluster, and the `qotd/qotd` is the name and namespace of the chart in the local repository.
+In this example the first `qotd` is the name of the release on the target cluster, and the `qotd/qotd` is the name and namespace of the chart in the local repository.  The namespace on the target cluster is specified with the `-n` argument.
 
-If QotD has been instrumented for Instana.  If you expect Instana will be collecting information, then you should enable the integration with the following `anableInstana` flag:
+QotD has been instrumented for Instana.  If you expect Instana will be collecting information, then you should enable the integration with the following flag:
 
 ```bash
 helm install qotd qotd/qotd \
@@ -68,10 +64,10 @@ helm install qotd qotd/qotd \
 
 ```
 
-The default projects for the application and load/anomaly generators are `qotd` and `qotd-load` respectively.  It is recommneded to keep these (since nearly all testing is done with these values).  If absolutely required they can be changed with the `appNamespace` and `loadNamespace`  variables.  For example:
+The default projects for the application and load/anomaly generators are `qotd` and `qotd-load` respectively.  These can be changes with the `appNamespace` and `loadNamespace` helm variables (notice the relase name is `qotd2` this is just in case you still have a release called `qotd` created with the above examples).  For example:
 
 ```bash
-helm install qotd qotd/qotd \
+helm install qotd2 qotd/qotd \
     --set host=apps.mycluster.com \
     --set appNamespace=qotd2 \
     --set loadNamespace=load2 
@@ -97,10 +93,10 @@ kubectl config set-context --current --namespace=qotd
 
 For Generic Kubernetes deployments the three UI services; main app, load and anomaly generators must use a NodePort service.  The chart makes some assumptions on the allocated port numbers, that should be verified after deployment.
 
-To install first use `kubectl` to log into the kubernetes cluster.
+To install first use `kubectl` to log into the kubernetes cluster.  The `-n` argument is the namespace on the target cluster to begin the install with.
 
 ```bash
-helm install qotd qotd/qotd  --set useNodePort=true 
+helm install qotd qotd/qotd  --set useNodePort=true -n qotd 
  
 ```
 
@@ -108,6 +104,7 @@ QotD has been instrumented for Instana.  If you expect Instana will be collectin
 
 ```bash
 helm install qotd qotd/qotd \
+    -n qotd \
     --set useNodePort=true \
     --set enableInstana=true
 
@@ -117,6 +114,7 @@ If the Instana server is configured for QotD as a Web Application, you must pass
 
 ```bash
 helm install qotd qotd/qotd \
+    -n qotd \
     --set useNodePort=true \
     --set instanaReportingUrl=http://instana-server.example.com:2999/ \
     --set instanaEnumMinJsUrl=http://instana-server.example.com:2999/eum.min.js \
@@ -129,6 +127,7 @@ The default projects for the application and load/anomaly generators are `qotd` 
 
 ```bash
 helm install qotd qotd/qotd \
+    -n qotd2 \
     --set useNodePort=true \
     --set appNamespace=qotd2 \
     --set loadNamespace=load2 

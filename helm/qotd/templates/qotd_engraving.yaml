@@ -1,19 +1,3 @@
-# apiVersion: v1
-# kind: ConfigMap
-# metadata:
-#   name: qotd-engraving-call-distribution-overrides
-#   namespace: qotd
-# data:
-#   overides.json: { }  # this is just a placeholder
-# ---
-# apiVersion: v1
-# kind: ConfigMap
-# metadata:
-#   name: qotd-engraving-loggers
-#   namespace: qotd
-# data:
-#   overides.json: {  } # placeholder
----
 kind: Deployment
 apiVersion: apps/v1
 metadata:
@@ -23,7 +7,7 @@ metadata:
     app: qotd
     tier: api
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: qotd-engraving
@@ -32,39 +16,26 @@ spec:
       labels:
         app: qotd-engraving
     spec:
-      # volumes:
-      #   - name: qotd-engraving-loggers
-      #     configMap:
-      #       name: qotd-engraving-loggers
-      #       defaultMode: 420
-      #   - name: qotd-engraving-call-distribution-overrides
-      #     configMap:
-      #       name: qotd-engraving-call-distribution-overrides
-      #       defaultMode: 420
       restartPolicy: Always
       containers:
         - name: qotd-engraving
-          image: registry.gitlab.com/quote-of-the-day/qotd-engraving-service:3.1.0
+          image: registry.gitlab.com/quote-of-the-day/qotd-engraving-service/v4.0.0:latest
           imagePullPolicy: Always
-          # volumeMounts:
-          #   - name: qotd-engraving-loggers
-          #     readOnly: true
-          #     mountPath: /app/loggers
-          #   - name: qotd-engraving-call-distribution-overrides
-          #     readOnly: true
-          #     mountPath: /app/config
           ports:
             - name: http
               containerPort: 3006
               protocol: TCP
-            - name: svc
-              containerPort: 8086
-              protocol: TCP
           env:
-            - name: LOCAL_LOGGING
-              value: "false"
+            - name: LOG_LEVEL
+              value: "INFO"
             - name: ENABLE_INSTANA
               value: "{{ .Values.enableInstana }}"
+            - name: ANOMALY_GENERATOR_URL
+{{ if eq .Values.useNodePort true }}
+              value: "qotd-usecase.{{ .Values.loadNamespace }}.svc.cluster.local:3012"
+{{ else }}
+              value: "http://qotd-usecase-{{ .Values.loadNamespace }}.{{ required "Name of anomaly host is required" .Values.host }}/services/engraving"
+{{ end }}
             - name: SUPPLY_CHAIN_URL
               value: "{{ .Values.supplyChainUrl }}"
             - name: SUPPLY_CHAIN_SIMULATE
@@ -78,6 +49,15 @@ spec:
             periodSeconds: 60
             successThreshold: 1
             failureThreshold: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3006
+            initialDelaySeconds: 5
+            timeoutSeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            failureThreshold: 5
           resources:
             requests:
               cpu: "25m"
@@ -106,24 +86,6 @@ spec:
       name: http
   selector:
     app: qotd-engraving
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: qotd-engraving-svc
-  namespace: {{ .Values.appNamespace }}
-  labels:
-    app: qotd
-    tier: api
-spec:
-  type: ClusterIP
-  ports:
-    - port: 8086
-      targetPort: 8086
-      protocol: TCP
-      name: svc
-  selector:
-    app: qotd-engraving
 
 {{ else }}
 
@@ -146,24 +108,6 @@ spec:
   selector:
     app: qotd-engraving
 ---
-apiVersion: v1
-kind: Service
-metadata:
-  name: qotd-engraving-svc
-  namespace: {{ .Values.appNamespace }}
-  labels:
-    app: qotd
-    tier: api
-spec:
-  type: ClusterIP
-  ports:
-    - port: 8086
-      targetPort: 8086
-      protocol: TCP
-      name: svc
-  selector:
-    app: qotd-engraving
----
 kind: Route
 apiVersion: route.openshift.io/v1
 metadata:
@@ -178,22 +122,6 @@ spec:
     weight: 100
   port:
     targetPort: http
-  wildcardPolicy: None
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-engraving-svc
-  namespace: {{ .Values.appNamespace }}
-  labels:
-    app: qotd
-spec:
-  to:
-    kind: Service
-    name: qotd-engraving-svc
-    weight: 100
-  port:
-    targetPort: svc
   wildcardPolicy: None
 
 {{ end }}

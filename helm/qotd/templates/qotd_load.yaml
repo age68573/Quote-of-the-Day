@@ -7,7 +7,7 @@ metadata:
     app: qotd
     tier: load
 spec:
-  replicas: 4
+  replicas: 2
   selector:
     matchLabels:
       app: qotd-load
@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: main
-          image: registry.gitlab.com/quote-of-the-day/qotd-load-generator:3.1.0
+          image: registry.gitlab.com/quote-of-the-day/qotd-load-generator/v4.0.0:latest
           imagePullPolicy: Always
           ports:
             - name: http
@@ -36,63 +36,5 @@ spec:
               value: "http://qotd-web-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
 {{ end }}
             - name: RUNS_PER_HOUR
-              value: "60"
-
-{{ if eq .Values.useNodePort true }}
-
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: qotd-load
-  namespace: qotd-load
-  labels:
-    app: qotd
-    tier: load
-spec:
-  type: NodePort
-  ports:
-    - port: 3011
-      nodePort: 30011
-      name: http
-  selector:
-    app: qotd-load
-
-{{ else }}
-
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: qotd-load
-  namespace: {{ .Values.loadNamespace }}
-  labels:
-    app: qotd
-    tier: load
-spec:
-  type: ClusterIP
-  ports:
-    - port: 3011
-      targetPort: 3011
-      protocol: TCP
-      name: http
-  selector:
-    app: qotd-load
----
-apiVersion: route.openshift.io/v1
-kind: Route
-metadata:
-  name: qotd-load
-  namespace: {{ .Values.loadNamespace }}
-  labels:
-    app: qotd
-    tier: load
-spec:
-  path: /
-  to:
-    kind: Service
-    name: qotd-load
-  port:
-    targetPort: http
-{{ end }}
+              value: "65"
 

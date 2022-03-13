@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: qotd-db
-          image: registry.gitlab.com/quote-of-the-day/qotd-db:3.1.0
+          image: registry.gitlab.com/quote-of-the-day/qotd-db/v4.0.0:latest
           imagePullPolicy: Always
           ports:
             - name: mysql
@@ -36,7 +36,7 @@ metadata:
   name: qotd-db
   namespace: {{ .Values.appNamespace }}
   labels:
-    app: qotd-db
+    app: qotd
     tier: data
 spec:
   type: ClusterIP
