@@ -2,9 +2,24 @@
 
 This is a reference document for all defined anomaly types. 
 
-Required properties for all anomalies are the `name`, `type` and `service` properties.  Depending on the `type` additional properties may be required or optional.
+Required properties for all anomalies are the `name`, `type`, and for all but one type `service`.  Depending on the `type` additional properties may be required or optional.
 
-The Anomaly Inducer comes with several pre-defined use cases which you can use as an example to work from.  They are located in the [usecases](https://gitlab.com/quote-of-the-day/qotd-usecase-generator/-/tree/master/usecases) directory of the [GitLab project](https://gitlab.com/quote-of-the-day/qotd-usecase-generator).
+The Anomaly generator comes with several pre-defined use cases which you can use as an example to work from.  They are located in the [usecases](https://gitlab.com/quote-of-the-day/qotd-usecase-generator/-/tree/master/usecases) directory of the [GitLab project](https://gitlab.com/quote-of-the-day/qotd-usecase-generator).
+
+## Reset all services
+
+If you want to stop all anomalies, and reset all services to their factory default settings (presumably the ones that log training was done with), you can use the `reset_all_services` step type.  This type of step has no parameters and will just inform all services to stop anomalous behavior.  
+
+This is the only anomaly type that does not require the `service` property.
+
+Example:
+
+```JSON
+{
+    "name": "Stop all anomalies in all services",
+    "type": "reset_all_services"
+}
+```
 
 ## Delay
 
@@ -25,6 +40,8 @@ Example:
 
 A memory anomaly is when the service allocates a significant amount of memory.  This is done by having the application allocate large blocks of memory (~2M) as an array, and then writing an integer into each location.  The number of blocks to allocate is given by the required `value` option. The max value is 10 (self imposed, to prevent the application from crashing).  Any value over 6 is easily noticed by a metric, with 8 being a comfortable value to use to noticed and not be a threat to the integrity of the running instance.
 
+In addition to user heap space being allocated, you will also see a spike in the number of garbage collection events (noticed by Instana).  This is a natural reaction by the Node.js runtime as it tries to manage memory.
+
 Example:
 ```JSON
 {
@@ -37,6 +54,13 @@ Example:
 
 ## CPU
 
+A CPU anomaly is where the number of CPU calculations increases substantially.  This is done by continually computing random numbers and multiplying them together.  
+```node.js
+Math.random() * Math.random()
+```
+
+The required property `value` is an internal arbitrary measurement. It roughly corresponds to computing the above expression 100K times every 500ms.  A value of 5 to 8 is sufficient to produce a change in CPU usage that is noticeable in both Instana and Prometheus.
+
 Example CPU:
 ```JSON
 {
@@ -44,77 +68,39 @@ Example CPU:
     "type": "metric",
     "service": "author",
     "metric": "cpu",
-    "value": {
-        "hogs": 5
-    }
+    "value": 5
 }
 ```
 
-Example Latency:
+## Endpoint latency
+
+The latency (additional delay) in the repsonse time of any of the published endpoints is controlled with the `latency` step type.  It expects a `value` object property this property must define a `mean` property which is the average number of milliseconds the service should be delayed.  Providing the optional `stdev` (standard deviation), `min` and `max` values you can allow this value to vary a little (within the defined values).
+
+The other required parameter is the `endpoint` identifier.  This is a compound value with the HTTP verb/method (allowed values: `GET` | `POST` | `PUT` | `DELETE`) beginning the ID, followed by segments of the URL.  Segments starting with a colon (`:`) represent a variable segment.
+
+You can find a listing of all the valid endpoints by viewing the `Services` page of the Anomaly generator.
+
+![endpoint listing](images/endpoints.png)
+
+Example: Latency:
 ```JSON
 {
-    "name": "Increase quote latency",
-    "type": "metric",
-    "service": "quote",
-    "metric": "api",
+    "service": "ratings",
+    "type": "latency",
+    "name": "Increase latency in primary GET /ratings/:id to 0.9 seconds",
+    "endpoint": "GET /ratings/:id",
     "value": {
-        "mean": 2000,
+        "mean": 900,
         "stdev": 200,
         "min": 200,
-        "max": 1100
+        "max": 11000
     }
 }
 ```
 
-### Reset Metrics
+## Health
 
-You can reset any given metric to its factory default settings (the values used when generating normal training data). Since the factory settings are already known to the service no values are needed with this step.
-
-Example Reset CPU:
-```JSON
-{
-    "name": "Reset cpu usage",
-    "type": "metric",
-    "service": "author",
-    "metric": "cpu"
-}
-```
-
-### Service Actions
-
-A service action step sends service wide commands like; `stop`, `start`, `crash` and for kubernetes deployments control the Liveness probe.
-
-Example Crash Service:
-```JSON
-{
-    "name": "Crash author service",
-    "type": "service",
-    "service": "author",
-    "action": "crash"
-}
-```
-
-Example Stop a Running Service:
-```JSON
-{
-    "name": "Stop author service",
-    "type": "service",
-    "service": "author",
-    "action": "stop"
-}
-```
-
-Example Start a Stopped Service:
-```JSON
-{
-    "name": "Start author service",
-    "type": "service",
-    "service": "author",
-    "action": "start"
-}
-```
-
-Example Make Liveness probe fail (i.e. return 500 status):
+Example: Make Liveness probe fail (i.e. return 500 status):
 ```JSON
 {
     "name": "Make Liveness probe fail",
@@ -124,7 +110,7 @@ Example Make Liveness probe fail (i.e. return 500 status):
 }
 ```
 
-Example Make Liveness probe return OK:
+Example: Make Liveness probe return OK:
 ```JSON
 {
     "name": "Make Liveness probe return OK",
@@ -134,597 +120,18 @@ Example Make Liveness probe return OK:
 }
 ```
 
-### Add Logger
+### Set logger
 
-New loggers can be added to a service.  These logs are not tied to any specific input call, but rather are repeated.  The frequency is specified by a delay between calls.  The delay is computed with a normally distributed random value (mean, std dev, min, max). Fields in each log entry can be varied in several different ways with faked data.
+New loggers can be added to a service.  These logs are not tied to any specific input call, and are therefore considered "idependent loggers".  The frequency is specified by a delay between calls.  The delay is computed with a normally distributed random value (mean, std dev, min, max). Fields in each log entry can be varied in several different ways with faked data.
 
-The parameters for the log include an `id` which is used later to remove the logger when desired.  The `name` is optional and used when querying active loggers in a service.  The `template` is a string that contains the text of the log entry.  This string may contain self-defined variables and are surrounded by a pair of double curley braces.  Each defeined variable is expected to be mentioned in the `fields` property.
+The parameters for the log include an `id` which is used later to remove the logger when desired.  This vaue must be unique for all defined independent loggers.  The `name` is optional and used when querying active loggers in a service.  
+
+The `template` is a string that contains the text of the log entry.  This string may contain self-defined variables and are surrounded by a pair of double curley braces.  Each defeined variable is expected to be mentioned in the `fields` property.
 
 Each property of `fields` defines a variable type, and any additional parameters, that will produce a string which is substituted in the template.  Many of these types come from the [Faker](https://www.npmjs.com/package/faker) module, which produces realistic fake data for testing.
 
-**Pick** `pick`
+A full listing of the supported field types is described in [logger fields](logger_fields.md)
 
-The field will be replaced with a value from one of the randomly chosen (flat distribution) options.  
-
-Example:
-```JSON
-"log": {
-    "id": "log1",
-    "name": "memory checksum",
-    "template": "WARNING - computation option {{OPTION}} not valid.",
-    "fields": {
-        "OPTION": {
-            "type": "pick",
-            "options": [ "op1", "op2", "op3" ]
-        }
-    },
-    "repeat": {
-        "mean": 4000,
-        "stdev": 1000,
-        "min": 2000,
-        "max": 8000
-    }
-}
-```
-
-The resulting log entry might look like:
-
-```
-WARNING - computation option op1 not valid.
-```
-
-**Pick Weighted** `pickWeighted`
-
-Similar to the **pick** field type, a weighted pick allows the selection to be weighted.  Each option is assigned a weight.  The algorithm used to select the value for any given instance of the generated log is to create a slots for each option, with weight being the number of slots.  Then only one of the slots is selected at random.  The more slots associated with an option, the more likley it will be selected.
-
-For example suppose the weighted options are:
-
-```JSON
-"options": [
-    { "value": "GET", "weight": 8 },
-    { "value": "PUT", "weight": 1 },
-    { "value": "POST", "weight": 1 },
-    { "value": "DELETE", "weight": 2 }
-]
-```
-
-The total weight is 12.  This means that 8 times out of 12 the value `GET` will be selected.  One time out of 12 the `PUT` or `POST` value will be selected.
-
-Example New Logger:
-
-```JSON
-{
-    "name": "Start new repeating log warning about memory checksum every 2 seconds",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "memory checksum",
-        "template": "CALL to external service returned an HTTP status {{ERROR}}. ",
-        "fields": {
-            "ERROR": {
-                "type": "pickWeighted",
-                "options": [
-                    { "value": "400", "weight": 5 },
-                    { "value": "401", "weight": 2 },
-                    { "value": "404", "weight": 2 },
-                    { "value": "500", "weight": 1 }
-                ]
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**Normal Int** `normalInt`
-
-Generates a integer value based off a normal curve.  The mean, std deviation, min and max are specified.
-
-Example:
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "outside temp",
-        "template": "The outside temperature is a nice {{temp}}F. ",
-        "fields": {
-            "temp": {
-                "type": "normalInt",
-                "mean": 70,
-                "stdev": 10,
-                "min": 60,
-                "max": 90
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**Normal Float** `normalFloat`
-
-Generates a numeric value from a normal distribution with the given mean and standard deviation.  The optional parameter `toFixed` is applied to the resulting value to fix the number of decimal places in the output.
-
-Example:
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "outside temp",
-        "template": "The outside temperature is a nice {{temp}}F. ",
-        "fields": {
-            "temp": {
-                "type": "normalFloat",
-                "mean": 70,
-                "stdev": 10,
-                "min": 60,
-                "max": 90,
-                "toFixed": 2
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**Random Int** `randomInt`
-
-Generates a random integer from a flat distribution.  Parameters `min` and `max` set the range (inclusive).
-
-Example:
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "customer id number",
-        "template": "Failed accessing customer ID: {{custId}} ",
-        "fields": {
-            "custId": {
-                "type": "randomInt",
-                "min": 1000000,
-                "max": 9999999
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-
-**Random Float** `randomFloat`
-
-Generates a random number with decimal places.  The params `min` and `max` set the range (inclusive).  The optional parameter `toFixed` will set the number of decimal places.
-
-
-Example:
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "customer id number",
-        "template": "Failed accessing customer ID: {{custId}} ",
-        "fields": {
-            "custId": {
-                "type": "randomFloat",
-                "min": 1000000,
-                "max": 9999999
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**IP** `ip`
-
-Generates a random IP address (i.e. 169.14.199.4).
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "threat warning",
-        "template": "Unexpected service access from {{IP}} ",
-        "fields": {
-            "IP": {
-                "type": "ip"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**Email Address** `email`
-
-Generates a generic email address.
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "new user",
-        "template": "Created new user account for {{newEmail}}",
-        "fields": {
-            "newEmail": {
-                "type": "email"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**User Name** `userName`
-
-Generates an example user name (i.e. name following typical name guidelines like no spaces, or control characters, etc.)
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "new user",
-        "template": "User {{user}} requested access to a forbidden directory.",
-        "fields": {
-            "user": {
-                "type": "userName"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**URL** `url`
-
-Generates a generic URL.
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "access url warning",
-        "template": "Unable to access arbitrary URL: {{aurl}}.",
-        "fields": {
-            "aurl": {
-                "type": "url"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**MAC Address** `mac`
-
-Generates a sample MAC address.
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "access MAC warning",
-        "template": "Duplicate MAC value warning {{dupMac}}.",
-        "fields": {
-            "dupMac": {
-                "type": "mac"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**Domain Name** `domainName`
-
-Generates a sample domain name.
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "Unavailable domain name",
-        "template": "Who would have thought the domain name {{dn}} would be taken already.",
-        "fields": {
-            "dn": {
-                "type": "domainName"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**Word** `word`
-
-Generates a nonsensical word (pig latin).  
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "Baby name",
-        "template": "Only a billionare would name thier child {{name}}.",
-        "fields": {
-            "name": {
-                "type": "word"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**Sentence** `sentence`
-
-Generates a sentence worth of nonsensical words.
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "strange comment",
-        "template": "User submitted comment {{comment}}.",
-        "fields": {
-            "comment": {
-                "type": "sentence"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**Recent Date** `dateRecent`
-
-Generates a recent date (something within days).  The format of the date time can be specified with a string that corresponds to the [Moment.js formats](https://momentjs.com/docs/#/displaying/format/).
-
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "order fulfilled",
-        "template": "Order fulfilled on {{dt}}.",
-        "fields": {
-            "dt": {
-                "type": "dateRecent",
-                "format": "dddd, MMMM Do YYYY, h:mm:ss a"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**Formatted Current Timestamp** `formattedTimestamp`
-
-Generates the current timestamp, and allows for formatting with [Moment.js formats](https://momentjs.com/docs/#/displaying/format/).
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "xaction completed",
-        "template": "Transaction completed on {{now}}.",
-        "fields": {
-            "now": {
-                "type": "dateRecent",
-                "format": "dddd, MMMM Do YYYY, h:mm:ss a"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**UTC Timestamp** `utcTimestamp`
-
-Generated the current time in UTC format.
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "esperanto now",
-        "template": "Transaction completed on {{now}}.",
-        "fields": {
-            "now": {
-                "type": "utcTimestamp"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**Filename** `fileName`
-
-Generates a sample filename.
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "file missong",
-        "template": "Unable to access file: {{fn}} in current directory.",
-        "fields": {
-            "now": {
-                "type": "fileName"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-**Filetype** `fileType`
-
-Generates a known file type extension (i.e. png, pdf, gif, pptx)
-
-```JSON
-{
-    "name": "Sample log entry",
-    "type": "add_logger",
-    "service": "rating",
-    "log": {
-        "id": "log1",
-        "name": "file ext not accepted",
-        "template": "File types with {{ext}} are not accepted here.",
-        "fields": {
-            "now": {
-                "type": "fileType"
-            }
-        },
-        "repeat": {
-            "mean": 3000,
-            "stdev": 1000,
-            "min": 1000,
-            "max": 5000
-        }
-    }
-}
-```
-
-### Examples
 
 Example: a SQL like log message.
 
