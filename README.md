@@ -8,15 +8,15 @@ The log patterns in this latest release are a little (not completely) different 
 
 ### What's new
 
-The internals are a complete rearchitecture designed for the most part to support multiple pod replicas for each of the services.  In the previous version if you increased the pod count of a service, only one of the pods would get anomaly instructions.  This meant if you had 10 pods implenenting the ratings service, for example, when an anomaly was induced that only one of those 10 pods would produce the anomaly.
+- [X] The internals are a complete re-architecture designed for the most part to support multiple pod replicas for each of the services.  In the previous version if you increased the pod count of a service, only one of the pods would get anomaly instructions.  This means if you have 10 pods implementing the ratings service, for example, when an anomaly is induced, only one of those 10 pods would produce the anomaly.
 
-The Anomaly generator's manual configuration UI has changed signficantly to support the control of individual pods.
+- [X] The Anomaly generator's manual configuration UI has changed signficantly to support the control of individual pods.
 
-Dependent loggers can now be attached to specific endpoints.  This means you can add a new log message with the response of an individual endpoint.  For example you can attach a dependent logger to the `/ratings/:id` endpoint.  Everytime this endpoint is called the new log message will be written out.
+- [X] Dependent loggers can now be attached to specific endpoints.  This means you can add a new log message with the response of an individual endpoint.  For example you can attach a dependent logger to the `/ratings/:id` endpoint.  Everytime this endpoint is called the new log message will be written out.
 
-Load generator no longer supports a UI.  Since the log generator can have multiple pods running simultaneously, any simple UI would only show the statistics of a single pod.
+- [X] Load generator no longer supports a UI.  Since the log generator can have multiple pods running simultaneously, any simple UI would only show the statistics of a single pod.
 
-There is a new optional environment varaible on the web and anomaly generator components that allows the UI to be "branded" with a simple string (or html).  This was done to support multiple deployment to the same kubernetes cluster (separate namespaces).  For each deployemnt the branding string will appear at the bottom left of each screen.
+- [X] There is a new optional environment varaible on the web and anomaly generator components that allows the UI to be "branded" with a simple string (or html).  This was done to support multiple deployment to the same kubernetes cluster (separate namespaces).  For each deployemnt the branding string will appear at the bottom left of each screen.
 
 ![branding](images/branding.png)
 
