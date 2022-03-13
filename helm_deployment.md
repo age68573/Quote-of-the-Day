@@ -6,7 +6,7 @@ It is assumed that [Helm 3](https://v3.helm.sh/) is already installed on the wor
 
 ## Install Helm Chart
 
-Add the QotD chart to the local repository. By default the latest version of the chart is used.  Check here the [GitLab package registry](https://gitlab.com/quote-of-the-day/quote-of-the-day/-/packages) for a list of available versions of the chart. 
+Add the QotD chart to the local repository. By default the latest version of the chart is used.  
 
 ```bash
 helm repo add qotd https://gitlab.com/api/v4/projects/26143345/packages/helm/stable
@@ -14,6 +14,13 @@ helm repo add qotd https://gitlab.com/api/v4/projects/26143345/packages/helm/sta
 helm repo update
 
 ```
+
+The currently published versions of this chart are found here: [QotD Package Registry](https://gitlab.com/quote-of-the-day/quote-of-the-day/-/packages).
+
+| Chart version  |  QotD app version |
+|----------------|-------------------|
+| 1.0.0          |  3.1.0            |
+| 2.0.0          |  4.0.0            |
 
 With the helm chart added locally, you are ready install into an OpenShift cluster or Generic Kubernetes cluster.
 

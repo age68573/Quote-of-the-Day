@@ -14,7 +14,11 @@ The Anomaly generator's manual configuration UI has changed signficantly to supp
 
 Dependent loggers can now be attached to specific endpoints.  This means you can add a new log message with the response of an individual endpoint.  For example you can attach a dependent logger to the `/ratings/:id` endpoint.  Everytime this endpoint is called the new log message will be written out.
 
-Load generator no longer supports a UI.  Since the log generator can have multiple pods running simultaneously, any simple UI would only show the statistics of a single pod. 
+Load generator no longer supports a UI.  Since the log generator can have multiple pods running simultaneously, any simple UI would only show the statistics of a single pod.
+
+There is a new optional environment varaible on the web and anomaly generator components that allows the UI to be "branded" with a simple string (or html).  This was done to support multiple deployment to the same kubernetes cluster (separate namespaces).  For each deployemnt the branding string will appear at the bottom left of each screen.
+
+![branding](images/branding.png)
 
 ### Known issues
 
