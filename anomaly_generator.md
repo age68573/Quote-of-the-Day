@@ -1,10 +1,10 @@
-# Anomaly Inducer
+# Anomaly generator
 
 The Quote of the Day Anomaly Inducer is a separate Node.js web application that allows you to initiate anomalous behavior in any of the QotD services. Out of the box, the generator app comes with a few built in use case anomalies, but you can add your own.
 
 As a point of notation a **use case** represents the set of steps that when executed, induce (or retract) specific anomalous behaviours in specific components.  An **anomaly** is a measurable variance in an applications performance along one particular dimension (i.e. cpu, memory, latency ...)
 
-## JSON Use Case Definition
+## JSON Use Case definition
 
 Each use case is defined by JSON object.  The object has an identifier, name, description and an array of steps.  The identifier is any string (that can be used as a linux filename), and must be unique across all stored use cases.
 
