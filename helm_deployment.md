@@ -81,7 +81,17 @@ helm install qotd2 qotd/qotd \
 
 ```
 
-You can add a "branding string to the 
+You can add a "branding string" to the user interfaces with the `branding` helm variable.
+
+```bash
+helm install qotd2 qotd/qotd \
+    --set host=apps.mycluster.com \
+    --set appNamespace=qotd2 \
+    --set loadNamespace=load2 \
+    --set branding="QotD - 2 Instance"
+
+```
+
 
 ## Kubernetes NodePort Installation
 
@@ -140,5 +150,17 @@ helm install qotd qotd/qotd \
     --set useNodePort=true \
     --set appNamespace=qotd2 \
     --set loadNamespace=load2 
+
+```
+
+You can add a "branding string" to the user interfaces with the `branding` helm variable.
+
+```bash
+helm install qotd qotd/qotd \
+    -n qotd2 \
+    --set useNodePort=true \
+    --set appNamespace=qotd2 \
+    --set loadNamespace=load2 
+    --set branding="QotD - 2 Instance"
 
 ```
