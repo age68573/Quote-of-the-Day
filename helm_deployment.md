@@ -41,9 +41,9 @@ helm install qotd qotd/qotd --set host=apps.mycluster.com
 
 ```
 
-In this example the first `qotd` is the name of the release on the target cluster, and the `qotd/qotd` is the name and namespace of the chart in the local repository.
+In this example the first `qotd` is the name of the release on the target cluster, and the `qotd/qotd` is the name and namespace of the chart in the local repository.  The namespace on the target cluster is specified with the `-n` argument.
 
-If QotD has been instrumented for Instana.  If you expect Instana will be collecting information, then you should enable the integration with the following flag:
+QotD has been instrumented for Instana.  If you expect Instana will be collecting information, then you should enable the integration with the following flag:
 
 ```bash
 helm install qotd qotd/qotd \
@@ -93,10 +93,10 @@ kubectl config set-context --current --namespace=qotd
 
 For Generic Kubernetes deployments the three UI services; main app, load and anomaly generators must use a NodePort service.  The chart makes some assumptions on the allocated port numbers, that should be verified after deployment.
 
-To install first use `kubectl` to log into the kubernetes cluster.
+To install first use `kubectl` to log into the kubernetes cluster.  The `-n` argument is the namespace on the target cluster to begin the install with.
 
 ```bash
-helm install qotd qotd/qotd  --set useNodePort=true 
+helm install qotd qotd/qotd  --set useNodePort=true -n qotd 
  
 ```
 
@@ -104,6 +104,7 @@ QotD has been instrumented for Instana.  If you expect Instana will be collectin
 
 ```bash
 helm install qotd qotd/qotd \
+    -n qotd \
     --set useNodePort=true \
     --set enableInstana=true
 
@@ -113,6 +114,7 @@ If the Instana server is configured for QotD as a Web Application, you must pass
 
 ```bash
 helm install qotd qotd/qotd \
+    -n qotd \
     --set useNodePort=true \
     --set instanaReportingUrl=http://instana-server.example.com:2999/ \
     --set instanaEnumMinJsUrl=http://instana-server.example.com:2999/eum.min.js \
@@ -125,6 +127,7 @@ The default projects for the application and load/anomaly generators are `qotd` 
 
 ```bash
 helm install qotd qotd/qotd \
+    -n qotd2 \
     --set useNodePort=true \
     --set appNamespace=qotd2 \
     --set loadNamespace=load2 
