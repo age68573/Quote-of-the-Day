@@ -40,9 +40,10 @@ spec:
           env:
             - name: LOCAL_LOGGING
               value: "false"
+            - name: BRANDING
+              value: "{{ .Values.branding }}"
 
 {{ if eq .Values.useNodePort true }}
-
 ---
 apiVersion: v1
 kind: Service

@@ -81,6 +81,8 @@ helm install qotd2 qotd/qotd \
 
 ```
 
+You can add a "branding string to the 
+
 ## Kubernetes NodePort Installation
 
 ### Project Creation
