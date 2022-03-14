@@ -1,6 +1,7 @@
 # Quote of the Day - Version 4.0
 
 The Quote of the Day (QotD) application is demonstration micro-service application, designed specifically for use with IBM Watson AIOps and Instana.  It is optionally instrumented for Instana, and provides Prometheus compatible metrics.
+![home page](images/home_page.png)
 
 ## Release notes
 
@@ -12,12 +13,15 @@ The log patterns in this latest release are a little (not completely) different 
 
 - [X] The Anomaly generator's manual configuration UI has changed signficantly to support the control of individual pods.
 
+- [X] There is a "darkmode" option on each page (the blackwhit circle in the lower right corner).
+![Light and Dark Mode](images/light_dark_mode.png)
+
+
 - [X] Dependent loggers can now be attached to specific endpoints.  This means you can add a new log message with the response of an individual endpoint.  For example you can attach a dependent logger to the `/ratings/:id` endpoint.  Everytime this endpoint is called the new log message will be written out.
 
 - [X] Load generator no longer supports a UI.  Since the log generator can have multiple pods running simultaneously, any simple UI would only show the statistics of a single pod.
 
 - [X] There is a new optional environment varaible on the web and anomaly generator components that allows the UI to be "branded" with a simple string (or html).  This was done to support multiple deployment to the same kubernetes cluster (separate namespaces).  For each deployemnt the branding string will appear at the bottom left of each screen.
-
 ![branding](images/branding.png)
 
 ### Known issues
@@ -34,7 +38,6 @@ In this latest release (4.0) the entire application has been refactored and re-a
 
 The most significant change in the app is not in the user interface or user functionality, which has remained the same from the previous version, but rather in the internal architecture.  The common "anomaly" features in each service are now managed as a separate `npm` package.  This new package makes it easier to develop additional services while centralizing the "anomaly" features of the app.
 
-![home page](images/home_page.png)
 
 In a small change from the previous version, all author bios and images are now included.  The previous version intentionally left a few out so as to generate the ocassional, and realistic errors.  Now that the ability to directly control the frequency of non 2xx responses, the missing information is no longer needed.  This means that the default installation should produce no internal errors, unless an anomaly has been induced.
 
@@ -54,7 +57,7 @@ The simplest way to install QotD on Kubernetes is with the Helm 3 chart. You can
 
 The QotD application is spread out over 7 services and one database, as shown in the figure below.  
 
-![Service dependencies overview](images/qotd_arch.png)
+![Service dependencies overview](images/qotd_service_arch.png)
 
 The arrows in the diagram indicate a dependency, or more specifically they represent a call from the one component to another.  All calls of this application are HTTP REST calls.
 
