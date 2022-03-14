@@ -13,7 +13,7 @@ The log patterns in this latest release are a little (not completely) different 
 
 - [X] The Anomaly generator's manual configuration UI has changed signficantly to support the control of individual pods.
 
-- [X] There is a "darkmode" option on each page (the blackwhit circle in the lower right corner).
+- [X] There is a "darkmode" option on each page (the black/white circle in the lower right corner).
 ![Light and Dark Mode](images/light_dark_mode.png)
 
 
@@ -21,23 +21,24 @@ The log patterns in this latest release are a little (not completely) different 
 
 - [X] Load generator no longer supports a UI.  Since the log generator can have multiple pods running simultaneously, any simple UI would only show the statistics of a single pod.
 
-- [X] There is a new optional environment varaible on the web and anomaly generator components that allows the UI to be "branded" with a simple string (or html).  This was done to support multiple deployment to the same kubernetes cluster (separate namespaces).  For each deployemnt the branding string will appear at the bottom left of each screen.
+- [X] There is a new optional environment varaible on the web and anomaly generator components that allows the UI to be "branded" with a simple string (or html).  This was done to support multiple deployments to the same kubernetes cluster (albeit in separate namespaces).  For each deployment the branding string will appear at the bottom left of each screen under a horizontal rule.
 ![branding](images/branding.png)
 
 ### Known issues
 
 The Anomaly Generator user interface for manually editing anomaly configuration is incomplete.  Only the CPU, memory and endpoint latency can be manually adjusted through the UI.
 
-The dark mode option of the app makes some of the text grey and hard to read.
+The dark mode option of the app makes some of the text grey (not fully white) and is hard to read.
 
 ## What it does
 
-The application itself is very simple.  Navigate to the home page and you will be greeted with a quote from a famous (or nearly famous) person that has been selected for the current day of the year.  The quotes come from a database of over 500 quotes, and have been categorized by genre. Each quote is rated (with a banner of stars). The user can then optionaly request a new random quote, or request the quote in PDF form.  The user can click on the authors link to get a short biography and picture (graciously obtained from wikipedia).  The final option is to order an engraving of the quote.  
+The application itself is very simple.  Navigate to the home page and you will be greeted with a quote from a famous (or nearly famous) person that has been selected for the current day of the year.  The quotes come from a database of over 500 quotes, and have been categorized by genre. Each quote is rated (with a banner of stars). The user can then optionaly request a new random quote, or request the quote in PDF form.  The user can click on the authors link to get a short biography and picture (graciously obtained from wikipedia).  
+
+The final option is to order an engraving of the quote.  This was created to facilitate the tracing through the application to MQ and other middleware.  The engraving service has an environment variable; `SUPPLY_CHAIN_URL` to which a small JSON object is `POST`ed emulating a request to an external service.  This extension has been used to connect to an App Connect Enterprise (ACE) workflow and then to an IBM Message Queue (MQ) server.  Instana is able to capture the flow through all of these components.  In the default install, however the environment variable `SUPPLY_CHAIN_SIMULATE` defaults to `true`, and this external call is not actually made, but the UI does behave the same as if it waws connected.
 
 In this latest release (4.0) the entire application has been refactored and re-architected to support multiple replicas of the individual services.  This enables the application to support increasing loads and overall volume.  The Anomaly Generator has an improved user interface that allows the direct control over some of the possible anomalies; CPU, Memory, Latency.  *At this time, the UI is still being developed to enable direct control over Call Response Status and dependent and independent loggers.*
 
 The most significant change in the app is not in the user interface or user functionality, which has remained the same from the previous version, but rather in the internal architecture.  The common "anomaly" features in each service are now managed as a separate `npm` package.  This new package makes it easier to develop additional services while centralizing the "anomaly" features of the app.
-
 
 In a small change from the previous version, all author bios and images are now included.  The previous version intentionally left a few out so as to generate the ocassional, and realistic errors.  Now that the ability to directly control the frequency of non 2xx responses, the missing information is no longer needed.  This means that the default installation should produce no internal errors, unless an anomaly has been induced.
 

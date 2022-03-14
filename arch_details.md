@@ -61,3 +61,10 @@ env:
     value: "http://qotd-usecase-qotd-load.apps.mycluster.com
 
 ```
+
+By default each application pod polls the anomaly generator every 5 seconds.  This value can be set with the Anomaly generator environment variable `POLLING_FREQUENCY` in each service deployment configuration. The default value is 5000 (ms).
+
+### Default service configurations
+
+When the Anomaly generator first starts it reads a JSON object object from the internal file `/app/config/services_defaults.json` that containts the "factory default settings" configuration for all services in the application.  A Kubernetes ConfigMap can be used to define this file outside of the container (mapping the configmap to the `/app/config` directory).  This allows the initial definition of indepenent loggers like the heatbrat logger, that writes to the log independent of load volume.
+
