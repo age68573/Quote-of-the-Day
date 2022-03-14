@@ -119,7 +119,7 @@ I full example of an OpenShift deployment is:
 helm install qotd-1 qotd/qotd \
     -n qotd-1 \
     --set appNamespace=qotd-1 \
-    --set loadNamespace=qotd-load-2 \
+    --set loadNamespace=qotd-load-1 \
     --set host=apps.mycluster.com \
     --set instanaReportingUrl=http://instana-server.example.com:2999/ \
     --set instanaEnumMinJsUrl=http://instana-server.example.com:2999/eum.min.js \
