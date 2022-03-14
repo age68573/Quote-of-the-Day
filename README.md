@@ -66,7 +66,7 @@ A detailed review of the application architecture is described [here](arch_detai
 
 ## Load generator
 
-The [load generator](https://gitlab.com/quote-of-the-day/qotd-load-generator) is Selenium based.  That means the invocations of the actual web application are done with an internal (headless) browser (currently Firefox on Linux). The invocations have realistic delays in them, making a typical use case.  For example the view quote and print pdf, scenario takes about 6 seconds to execute.
+The load generator is Selenium based.  That means the invocations of the actual web application are done with an internal (headless) browser (currently Firefox on Linux). The invocations have realistic delays in them, making a typical use case.  For example the view quote and print pdf, scenario takes about 6 seconds to execute.
 
 There are 7 separate use cases that make up the entire suite that cover all the functionality of the application.  Each of the runs include realistic time delays of about two seconds before the next click is made.  This makes each suite take from 38 to 85 seconds to complete, depending on local conditions and expected variations in application behavior.  
 
@@ -74,7 +74,7 @@ Each run of the suite generates approximately 190 log entries across all the com
 
 ## Anomaly generator
 
-Each component (service) of the application polls the [Anomaly generator](https://gitlab.com/quote-of-the-day/qotd-usecase-generator) component to see if it should be exhibiting any anomalous behaviour.
+Each component (service) of the application polls the [Anomaly generator](anomaly_generator.md) component to see if it should be exhibiting any anomalous behaviour.
 
 The following are the currently supported anomalous behaviours that can be generated in any of the 6 main application components.
 
