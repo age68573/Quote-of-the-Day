@@ -106,7 +106,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: qotd-service-defaults
-  namespace: {{ .Values.appNamespace }}
+  namespace: {{ .Values.loadNamespace }}
 data:
   services_defaults.json: |
     {
