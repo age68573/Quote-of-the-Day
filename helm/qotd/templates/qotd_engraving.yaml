@@ -19,7 +19,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: qotd-engraving
-          image: registry.gitlab.com/quote-of-the-day/qotd-engraving-service/v4.0.0:latest
+          image: registry.gitlab.com/quote-of-the-day/qotd-engraving-service:{{ .Chart.loadNamespace }}
           imagePullPolicy: Always
           ports:
             - name: http
