@@ -7,7 +7,7 @@ metadata:
     app: qotd
     tier: load
 spec:
-  replicas: 2
+  replicas: 4
   selector:
     matchLabels:
       app: qotd-load
@@ -27,14 +27,10 @@ spec:
           env:
             - name: LOCAL_LOGGING
               value: "false"
-            - name: AUTOSTART
-              value: "true"
             - name: QOTD_WEB_HOST
 {{ if eq .Values.useNodePort true }}
               value: "qotd-web.{{ .Values.appNamespace }}.svc.cluster.local:3000"
 {{ else }}
               value: "http://qotd-web-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
 {{ end }}
-            - name: RUNS_PER_HOUR
-              value: "65"
 
