@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: qotd-db
-          image: registry.gitlab.com/quote-of-the-day/qotd-db:{{ .Chart.loadNamespace }}
+          image: registry.gitlab.com/quote-of-the-day/qotd-db:{{ .Chart.appVersion }}
           imagePullPolicy: Always
           ports:
             - name: mysql

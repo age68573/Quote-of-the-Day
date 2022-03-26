@@ -19,7 +19,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: qotd-author
-          image: registry.gitlab.com/quote-of-the-day/qotd-author-service:{{ .Chart.loadNamespace }}
+          image: registry.gitlab.com/quote-of-the-day/qotd-author-service:{{ .Chart.appVersion }}
           imagePullPolicy: Always
           ports:
             - name: http
