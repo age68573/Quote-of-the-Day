@@ -25,7 +25,7 @@ spec:
 {{ end }}
       containers:
         - name: main
-          image: registry.gitlab.com/quote-of-the-day/qotd-usecase-generator:{{ .Chart.appVersion }}
+          image: registry.gitlab.com/quote-of-the-day/qotd-usecase-generator:{{ .Values.imageTag }}
           imagePullPolicy: Always
 {{ if eq .Values.setDefaultLoggers true }}
           volumeMounts:

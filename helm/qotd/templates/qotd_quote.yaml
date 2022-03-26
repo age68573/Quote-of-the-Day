@@ -19,7 +19,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: qotd-quote
-          image: registry.gitlab.com/quote-of-the-day/quote-service:{{ .Chart.appVersion }}
+          image: registry.gitlab.com/quote-of-the-day/quote-service:{{ .Values.imageTag }}
           imagePullPolicy: Always
           ports:
             - name: http

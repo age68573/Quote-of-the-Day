@@ -14,3 +14,4 @@ useNodePort: false
 
 setDefaultLoggers: false
 
+imageTag: "4.0.0"

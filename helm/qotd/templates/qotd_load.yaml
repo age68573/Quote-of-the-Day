@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: main
-          image: registry.gitlab.com/quote-of-the-day/qotd-load-generator:{{ .Chart.appVersion }}
+          image: registry.gitlab.com/quote-of-the-day/qotd-load-generator:{{ .Values.imageTag }}
           imagePullPolicy: Always
           ports:
             - name: http
