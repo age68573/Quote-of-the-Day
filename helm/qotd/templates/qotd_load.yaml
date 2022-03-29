@@ -25,8 +25,8 @@ spec:
               containerPort: 3011
               protocol: TCP
           env:
-            - name: LOCAL_LOGGING
-              value: "false"
+            - name: LOG_LEVEL
+              value: "INFO"
             - name: QOTD_WEB_HOST
 {{ if eq .Values.useNodePort true }}
               value: "qotd-web.{{ .Values.appNamespace }}.svc.cluster.local:3000"
