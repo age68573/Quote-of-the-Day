@@ -40,6 +40,12 @@ spec:
               value: "{{ .Values.supplyChainUrl }}"
             - name: SUPPLY_CHAIN_SIMULATE
               value: "{{ .Values.supplyChainSimulate }}"
+{{ if eq .Values.roksCluster true }}
+            - name: INSTANA_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+{{ end }}
           livenessProbe:
             httpGet:
               path: /health

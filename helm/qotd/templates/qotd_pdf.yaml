@@ -38,6 +38,12 @@ spec:
 {{ end }}
             - name: QUOTE_SVC
               value: "qotd-quote.{{ .Values.appNamespace }}.svc.cluster.local:3001"
+{{ if eq .Values.roksCluster true }}
+            - name: INSTANA_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+{{ end }}
           livenessProbe:
             httpGet:
               path: /health
