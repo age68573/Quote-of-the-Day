@@ -54,7 +54,12 @@ spec:
               value: "qotd-engraving.{{ .Values.appNamespace }}.svc.cluster.local:3006"
             - name: BRANDING
               value: "{{ .Values.branding }}"
-
+{{ if eq .Values.roksCluster true }}
+            - name: INSTANA_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+{{ end }}
           livenessProbe:
             httpGet:
               path: /health

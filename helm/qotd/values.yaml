@@ -7,6 +7,8 @@ instanaEnumMinJsUrl: ""
 instanaKey: ""
 branding: ""
 
+roksCluster: false
+
 appNamespace: qotd
 loadNamespace: qotd-load
 

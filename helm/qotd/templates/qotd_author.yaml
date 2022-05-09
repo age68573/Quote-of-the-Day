@@ -46,6 +46,12 @@ spec:
               value: "root"
             - name: DB_NAME
               value: "qotd"
+{{ if eq .Values.roksCluster true }}
+            - name: INSTANA_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+{{ end }}
           livenessProbe:
             httpGet:
               path: /health
