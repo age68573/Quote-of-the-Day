@@ -17,9 +17,9 @@ spec:
         app: qotd-usecase
     spec:
       volumes:
-        - name: qotd-library
+        - name: qotd-usecase-library
           configMap:
-            name: qotd-library
+            name: qotd-usecase-library
             defaultMode: 420
 {{ if eq .Values.setDefaultLoggers true }}
         - name: qotd-service-defaults
@@ -32,7 +32,7 @@ spec:
           image: registry.gitlab.com/quote-of-the-day/qotd-usecase-generator:{{ .Values.imageTag }}
           imagePullPolicy: Always
           volumeMounts:
-            - name: qotd-library
+            - name: qotd-usecase-library
               readOnly: true
               mountPath: /app/library
 {{ if eq .Values.setDefaultLoggers true }}
