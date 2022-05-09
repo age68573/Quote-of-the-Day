@@ -16,8 +16,12 @@ spec:
       labels:
         app: qotd-usecase
     spec:
-{{ if eq .Values.setDefaultLoggers true }}
       volumes:
+        - name: qotd-library
+          configMap:
+            name: qotd-library
+            defaultMode: 420
+{{ if eq .Values.setDefaultLoggers true }}
         - name: qotd-service-defaults
           configMap:
             name: qotd-service-defaults
@@ -27,8 +31,11 @@ spec:
         - name: main
           image: registry.gitlab.com/quote-of-the-day/qotd-usecase-generator:{{ .Values.imageTag }}
           imagePullPolicy: Always
-{{ if eq .Values.setDefaultLoggers true }}
           volumeMounts:
+            - name: qotd-library
+              readOnly: true
+              mountPath: /app/library
+{{ if eq .Values.setDefaultLoggers true }}
             - name: qotd-service-defaults
               readOnly: true
               mountPath: /app/config
@@ -99,6 +106,16 @@ spec:
     targetPort: http
 
 {{ end }}
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: qotd-usecase-library
+  namespace: {{ .Values.loadNamespace }}
+data:
+  readme.txt: |
+    This directory contains locally defined scenarios (not part of distribution).
 
 {{ if eq .Values.setDefaultLoggers true }}
 ---
@@ -357,6 +374,5 @@ data:
             "loggers": {}
         }
     }
-
 
 {{ end }}
