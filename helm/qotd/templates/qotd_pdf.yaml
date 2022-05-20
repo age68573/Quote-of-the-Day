@@ -112,23 +112,7 @@ spec:
       name: http
   selector:
     app: qotd-pdf
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-pdf
-  namespace: {{ .Values.appNamespace }}
-  labels:
-    app: qotd
-    tier: web
-spec:
-  to:
-    kind: Service
-    name: qotd-pdf
-    weight: 100
-  port:
-    targetPort: http
-  wildcardPolicy: None
+
 
 {{ end }}
 

@@ -113,21 +113,5 @@ spec:
       name: http
   selector:
     app: qotd-engraving
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-engraving
-  namespace: {{ .Values.appNamespace }}
-  labels:
-    app: qotd
-spec:
-  to:
-    kind: Service
-    name: qotd-engraving
-    weight: 100
-  port:
-    targetPort: http
-  wildcardPolicy: None
 
 {{ end }}

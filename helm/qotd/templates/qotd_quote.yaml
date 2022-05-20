@@ -118,22 +118,6 @@ spec:
       name: http
   selector:
     app: qotd-quote
----
-kind: Route
-apiVersion: route.openshift.io/v1
-metadata:
-  name: qotd-quote
-  namespace: {{ .Values.appNamespace }}
-  labels:
-    app: qotd
-    tier: web
-spec:
-  to:
-    kind: Service
-    name: qotd-quote
-    weight: 100
-  port:
-    targetPort: http
-  wildcardPolicy: None
+
 
 {{ end }}
