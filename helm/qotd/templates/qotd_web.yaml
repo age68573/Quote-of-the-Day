@@ -7,7 +7,7 @@ metadata:
     app: qotd
     tier: web
 spec:
-  replicas: 3
+  replicas: 2
   selector:
     matchLabels:
       app: qotd-web
@@ -52,6 +52,8 @@ spec:
               value: "qotd-pdf.{{ .Values.appNamespace }}.svc.cluster.local:3005"
             - name: ENGRAVING_SVC
               value: "qotd-engraving.{{ .Values.appNamespace }}.svc.cluster.local:3006"
+            - name: QRCODE_SVC
+              value: "http://qotd-qrcode.{{ .Values.appNamespace }}.svc.cluster.local:9080/qotd-qrcode/qr"
             - name: BRANDING
               value: "{{ .Values.branding }}"
 {{ if eq .Values.roksCluster true }}

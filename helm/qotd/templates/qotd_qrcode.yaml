@@ -7,7 +7,7 @@ metadata:
     app: qotd
     tier: api
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: qotd-qrcode
@@ -19,7 +19,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: qotd-qrcode
-          image: registry.gitlab.com/quote-of-the-day/qotd-qrcode-service:{{ .Values.imageTag }}
+          image: registry.gitlab.com/quote-of-the-day/qotd-qrcode:{{ .Values.imageTag }}
           imagePullPolicy: Always
           ports:
             - name: http
@@ -36,24 +36,6 @@ spec:
 {{ else }}
               value: "http://qotd-usecase-{{ .Values.loadNamespace }}.{{ required "Name of anomaly host is required" .Values.host }}/services/qrcode"
 {{ end }}
-          livenessProbe:
-            httpGet:
-              path: /qotd-qrcode/health
-              port: 9080
-            initialDelaySeconds: 60
-            timeoutSeconds: 20
-            periodSeconds: 60
-            successThreshold: 1
-            failureThreshold: 10
-          readinessProbe:
-            httpGet:
-              path: /qotd-qrcode/health
-              port: 9080
-            initialDelaySeconds: 5
-            timeoutSeconds: 10
-            periodSeconds: 10
-            successThreshold: 1
-            failureThreshold: 5
           resources:
             requests:
               cpu: "150m"
