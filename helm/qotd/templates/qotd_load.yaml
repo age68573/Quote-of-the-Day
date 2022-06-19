@@ -27,6 +27,8 @@ spec:
           env:
             - name: LOG_LEVEL
               value: "INFO"
+            - name: QRCODE
+              value: true
             - name: QOTD_WEB_HOST
 {{ if eq .Values.useNodePort true }}
               value: "qotd-web.{{ .Values.appNamespace }}.svc.cluster.local:3000"
