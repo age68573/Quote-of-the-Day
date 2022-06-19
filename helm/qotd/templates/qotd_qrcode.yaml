@@ -1,0 +1,110 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: qotd-qrcode
+  namespace: {{ .Values.appNamespace }}
+  labels:
+    app: qotd
+    tier: api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: qotd-qrcode
+  template:
+    metadata:
+      labels:
+        app: qotd-qrcode
+    spec:
+      restartPolicy: Always
+      containers:
+        - name: qotd-qrcode
+          image: registry.gitlab.com/quote-of-the-day/qotd-qrcode-service:{{ .Values.imageTag }}
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 3005
+              protocol: TCP
+          env:
+            - name: LOG_LEVEL
+              value: "INFO"
+            - name: ENABLE_INSTANA
+              value: "{{ .Values.enableInstana }}"
+            - name: ANOMALY_GENERATOR_URL
+{{ if eq .Values.useNodePort true }}
+              value: "qotd-usecase.{{ .Values.loadNamespace }}.svc.cluster.local:3012/services/qrcode"
+{{ else }}
+              value: "http://qotd-usecase-{{ .Values.loadNamespace }}.{{ required "Name of anomaly host is required" .Values.host }}/services/qrcode"
+{{ end }}
+          livenessProbe:
+            httpGet:
+              path: /qotd-qrcode/health
+              port: 9080
+            initialDelaySeconds: 60
+            timeoutSeconds: 20
+            periodSeconds: 60
+            successThreshold: 1
+            failureThreshold: 10
+          readinessProbe:
+            httpGet:
+              path: /qotd-qrcode/health
+              port: 9080
+            initialDelaySeconds: 5
+            timeoutSeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            failureThreshold: 5
+          resources:
+            requests:
+              cpu: "150m"
+              memory: "200Mi"
+            limits:
+              cpu: "250m"
+              memory: "400Mi"
+
+
+{{ if eq .Values.useNodePort true }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qotd-qrcode
+  namespace: {{ .Values.appNamespace }}
+  labels:
+    app: qotd
+    tier: api
+spec:
+  type: ClusterIP
+  ports:
+    - port: 9080
+      targetPort: 9080
+      protocol: TCP
+      name: http
+  selector:
+    app: qotd-qrcode
+    
+{{ else }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qotd-qrcode
+  namespace: {{ .Values.appNamespace }}
+  labels:
+    app: qotd
+    tier: api
+spec:
+  type: ClusterIP
+  ports:
+    - port: 9080
+      targetPort: 9080
+      protocol: TCP
+      name: http
+  selector:
+    app: qotd-qrcode
+
+
+{{ end }}
+
