@@ -26,6 +26,8 @@ spec:
               containerPort: 9080
               protocol: TCP
           env:
+            - name: WLP_LOGGING_CONSOLE_LOGLEVEL
+              value: INFO
             - name: ANOMALY_GENERATOR_URL
 {{ if eq .Values.useNodePort true }}
               value: "qotd-usecase.{{ .Values.loadNamespace }}.svc.cluster.local:3012/services/qrcode"
