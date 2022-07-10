@@ -5,6 +5,32 @@ metadata:
   name: qotd-usecase-library
   namespace: qotd-load
 data:
+  liberty_coded_log.json: >
+    {
+        "id": "liberty_coded_log",
+        "name": "Throw well known WAS/Liberty error",
+        "description": "Throws a WAS/Liberty error with a specific error code.",
+        "steps": [
+            {
+                "service": "qrcode",
+                "name": "WAS error",
+                "type": "setLogger",
+                "id": "sslerror",
+                "options": {
+                    "name": "WAS Error log",
+                    "template": "SSLC0008E",
+                    "fields": { },
+                    "repeat": {
+                        "mean": 4000,
+                        "stdev": 500,
+                        "min": 500,
+                        "max": 6000
+                    }
+                }
+            }
+        ]
+    }
+
   rating_cpu.json: >
     {
         "id": "rating_cpu",
@@ -52,6 +78,7 @@ data:
             }
         ]
     }
+    
   rating_erroneous_calls: >
     {
         "id": "rating_erroneous_calls",
@@ -265,6 +292,7 @@ data:
             }
         ]
     }
+
 
 {{ if eq .Values.setDefaultLoggers true }}
 ---
