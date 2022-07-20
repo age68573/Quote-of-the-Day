@@ -21,15 +21,15 @@ Each use case is defined by JSON object.  The object has an identifier, name, de
 
 Each step describes an action that adjusts a varaibility point in the operation of the service.  These are not simulated actions.  If the varability point is to increase memory usage, then the service is instructed to allocate a lof of heap space (and initialize each space with a value) to a point that the increase is noticeable by the metrics collection system (i.e. Prometheus, Instana).  Also in cases like memory, there might also be a corresponding increase of CPU, even if you don't explicitly tell it to, because it is actually allocating memory and filling it with sequential integers.
 
-Variabilty Points (anomaly types)
+[Variabilty Points](anomaly_types.md#memory) (anomaly types)
 
-- CPU usage
-- Memory usage
-- Endpoints
+- [CPU usage](anomaly_types.md#cpu)
+- [Memory usage](anomaly_types.md#)
+- [Endpoints](anomaly_types.md#endpoint-latency)
   - Latency
   - Call return status
   - Dependent Logger
-- Independent log messages
+- [Independent log messages](logger_fields.md)
 
 ## Steps
 
