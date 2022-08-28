@@ -94,3 +94,5 @@ A anomaly scenario (use case) is defined by a JSON object which contains a set o
 - Ratings service failures
 
 You can add your own anomalies to the default list included with this app. These anomaly scenarios must be constructed as JSON objects and uploaded to the  application.  See the [Anomaly generator](anomaly_generator.md) documentation for more details.
+
+By default an anomaly will shut itself off (that means, stopping all induced anomalies) after 1 hr.  This was added to prevent the anomaly running for long periods of time, when users forget to clear it.  If you absolutely need the anomaly to persist 1 hr., then you can set the enviromment `AUTO_SHUTOFF` on the `qotd-usecase` deployment to `false`.
