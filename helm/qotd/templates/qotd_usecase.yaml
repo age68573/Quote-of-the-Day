@@ -414,7 +414,8 @@ spec:
               value: "false"
             - name: BRANDING
               value: "{{ .Values.branding }}"
-
+            - name: AUTO_SHUTOFF
+              value: "{{ .Values.autoShutoff }}"
 {{ if eq .Values.useNodePort true }}
 ---
 apiVersion: v1

@@ -17,3 +17,5 @@ useNodePort: false
 setDefaultLoggers: false
 
 imageTag: "v4.1.0"
+
+autoShutoff: "true"
