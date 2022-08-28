@@ -81,6 +81,15 @@ helm install qotd qotd/qotd \
 
 ```
 
+## Auto shutoff
+
+By default an anomaly will shut itself off (that means, stopping all induced anomalies) after 1 hr.  This was added to prevent the anomaly running for long periods of time, when users forget to clear it.  If you absolutely need the anomaly to persist 1 hr., then you can helm property `autoShutoff` to `false`.
+
+```bash
+helm install qotd qotd/qotd \
+    --set autoShutoff=false
+
+```
 
 ## Independent loggers
 
