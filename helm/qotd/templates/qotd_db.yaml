@@ -30,7 +30,7 @@ spec:
             - name: MYSQL_DATABASE
               value: "qotd"
         - name: anomaly
-          image: registry.gitlab.com/quote-of-the-day/qotd-null:{{ .Values.imageTag }}
+          image: registry.gitlab.com/quote-of-the-day/qotd-null/{{ .Values.imageTag }}:latest
           imagePullPolicy: Always
           env:
             - name: LOG_LEVEL
