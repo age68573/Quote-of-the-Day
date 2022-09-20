@@ -4,7 +4,7 @@ A helm 3 chart has been prepared to deploy the app to a single kubernetes cluste
 
 It is assumed that [Helm 3](https://v3.helm.sh/) is already installed on the workstation.
 
-## Install Helm Chart
+## Adding QOTD chart to the local repository
 
 Add the QotD chart to the local repository. By default the latest version of the chart is used.  
 
@@ -22,21 +22,33 @@ The currently published versions of this chart are found here: [QotD Package Reg
 | 1.0.0          |  3.1.0            |
 | 2.0.0          |  4.0.0            |
 | 2.0.1          |  4.0.1            |
-| 2.0.2          |  4.0.1            |
-| 2.1.1          |  4.1.0 (default)  |
+| 2.0.2          |  4.0.1 (default)  |
+
+
+## Helm chart installation for Openshift, ROKS, and Kubernetes Nodeport
+
+The installation guides for the specific environments can be found in the two links below. After adding the QotD chart to the local repository, you can directly proceed to one of the two installation guides. However, it is recommended to learn more about the helm chart installation command syntax from the next section before proceeding with the installation.
+
+[OpenShift 3.x/4.x installation](#openshift-3x4x-installation)
+
+[Kubernetes NodePort installation](#kubernetes-nodeport-installation)
+
+## Installation command syntax
 
 The basic command to install a helm chart is:
 
 `helm install [RELEASE NAME] [REPO NAME/CHART NAME] [flags]`
 
-Where in our case the `[REPO NAME/CHART NAME]` value is `qotd/qotd`.  If you choose a release name like `qotd` to be the instance name then the install command will look a little redundant, but is nonetheless correct:
+Where in our case the `[REPO NAME/CHART NAME]` value is `qotd/qotd`.  If you choose a release name like `qotd` to be the instance name then the install command will look a little redundant, but is nonetheless correct. Here is an example on how such a command would look:
 
 ```shell
 helm install qotd qotd/qotd \
 ...
 ```
 
-## Instana 
+Given below are the details for the most frequenetly used flags that are used while installing a helm chart. 
+
+### Instana 
 
 QotD has been instrumented for Instana.  If you expect Instana will be collecting information, then you should enable the integration with the following flag:
 
@@ -59,7 +71,7 @@ helm install qotd qotd/qotd \
 
 ```
 
-## Namespaces/projects
+### Namespaces/projects
 
 The default projects for the application and load/anomaly generators are `qotd` and `qotd-load` respectively.  These can be changed with the `appNamespace` and `loadNamespace` helm variables (notice the release name is `qotd2` this is just in case you still have a release called `qotd` created with the above examples).  For example:
 
@@ -71,7 +83,7 @@ helm install qotd2 qotd/qotd \
 
 ```
 
-## Branding
+### Branding
 
 You can add a "branding string" to the user interfaces with the `branding` helm variable.
 
@@ -82,7 +94,7 @@ helm install qotd qotd/qotd \
 
 ```
 
-## Auto shutoff
+### Auto shutoff
 
 By default an anomaly will shut itself off (that means, stopping all induced anomalies) after 1 hr.  This was added to prevent the anomaly running for long periods of time, when users forget to clear it.  If you absolutely need the anomaly to persist 1 hr., then you can helm property `autoShutoff` to `false`.
 
@@ -92,7 +104,7 @@ helm install qotd qotd/qotd \
 
 ```
 
-## Independent loggers
+### Independent loggers
 
 The flag `setDefaultLoggers` when set to true will define two indepenent loggers, one with the ratings service and the other with the PDF service.
 
@@ -113,9 +125,11 @@ Where the fields `v1` through `v4` are randomly generated 4 digit integers, the 
 
 If you want to have other default loggers, or change the default "factory settings" in any way, then all you have to do is modify this configmap after the chart is installed with the (`setDefaultLoggers` option set to true) and restart all the pods.  They will pick up this new default configuration and start generating logs defined within them.
 
-## Additional requirements for OpenShift 3.x/4.x 
+## Helm chart installation for Openshift, ROKS, and Kubernetes Nodeport
 
-When installing Before installing with Helm, you must create the namespaces and set the security contexts to allow root access (a current requirement for the database and Selenium based load generator).  The default namespaces for the chart are `qotd` and `qotd-load`.
+### OpenShift 3.x/4.x installation 
+
+Before installing with Helm, you must create the namespaces and set the security contexts to allow root access (a current requirement for the database and Selenium based load generator).  The default namespaces for the chart are `qotd` and `qotd-load`.
 
 ```bash
 oc new-project qotd
@@ -126,7 +140,7 @@ oc adm policy add-scc-to-user anyuid -z default
 
 ```
 
-For OpenShift deployments the web and anomaly genertor services have exposed routes. Therefore you need to set the base *apps* host URL while installing the chart.  For example if the OCP cluster `apps` base URL is `apps.mycluster.com` then you can install the chart with:
+For OpenShift deployments, the web and anomaly generator services have exposed routes. Because of this, you should obtain the FQDN for your OpenShift cluster before installing the helm chart. The FQDN value is the base URL for your Red Hat OpenShift cluster, for example, `itzroks-310000ux7w-wi66b0-6ccd7f378ae819553d37d5f2ee142bd6-0000.us-south.containers.appdomain.cloud` or `apps.mycluster.com`. Please note that the FQDN value for your cluster may vary depending on the actual OpenShift platform you are using (e.g. ROKS, Fyre, etc.).
 
 ```bash
 helm install qotd-chart qotd/qotd \
@@ -135,23 +149,16 @@ helm install qotd-chart qotd/qotd \
 
 ```
 
-### ROKS installation
-
-On IBM RedHat Openshift Kubernetes Service (ROKS) installations the base url for apps do not begin with `apps.`
-
-**TODO: get instructions for determining base url**
-
-In order to get the Instana collector to connect to the agent properly you need to include an additional parameter to the helm install command to set `roksCluster` to `true`.
+**However on ROKS**, in order to get the Instana collector to connect to the agent properly you need to include an additional parameter to the helm install command to set `roksCluster` to `true`.
 
 ```bash
 helm install qotd-chart qotd/qotd \
-    --set host=myhost-0d255d996fcd6ab-0000.us-south.containers.appdomain.cloud \
+    --set host=itzroks-310000ux7w-wi66b0-6ccd7f378ae819553d37d5f2ee142bd6-0000.us-south.containers.appdomain.cloud \
     --set roksCluster=true
 
 ```
 
-
-## Kubernetes NodePort Installation
+### Kubernetes NodePort installation
 
 Before installing with Helm, you must create the namespaces and set the security contexts to allow root access (a current requirement for the database and Selenium based load generator).  The default namespaces for the chart are `qotd` and `qotd-load`.
 
@@ -207,6 +214,5 @@ helm install qotd qotd/qotd \
 
 ```
 
-## Examples
 
 
