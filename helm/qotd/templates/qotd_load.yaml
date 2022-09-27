@@ -31,7 +31,7 @@ spec:
               value: "true"
             - name: QOTD_WEB_HOST
 {{ if eq .Values.useNodePort true }}
-              value: "qotd-web.{{ .Values.appNamespace }}.svc.cluster.local:3000"
+              value: "http://qotd-web.{{ .Values.appNamespace }}.svc.cluster.local:3000"
 {{ else }}
               value: "http://qotd-web-{{ .Values.appNamespace }}.{{ required "Name of host is required" .Values.host }}/"
 {{ end }}
