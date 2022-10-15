@@ -5,11 +5,11 @@ metadata:
   name: qotd-usecase-library
   namespace: qotd-load
 data:
-  liberty_coded_log.json: >
+  a_cascade_failure.json: >
     {
-        "id": "liberty_coded_log",
-        "name": "Throw well known WAS/Liberty error",
-        "description": "Throws a WAS/Liberty error with a specific error code.",
+        "id": "a_cascade_failure",
+        "name": "Quote, PDF, Web, Rating service cascade failure",
+        "description": "This use case simulates a failure beginning in the quote service.  Later the failures cascade to pdf, ratings and web services.  ",
         "steps": [
             {
                 "service": "qrcode",
@@ -25,10 +25,343 @@ data:
                         "max": 6000
                     }
                 }
+            },
+            {
+                "service": "quote",
+                "name": "Start new repeating log ERROR - unknown code every 4 seconds in quote service",
+                "type": "setLogger",
+                "id": "log1",
+                "options": {
+                    "name": "ERROR - unknown code",
+                    "template": "ERROR - unknown code {{WORD}} found in bucket.",
+                    "fields": {
+                        "WORD": {
+                            "type": "word"
+                        }
+                    },
+                    "repeat": {
+                        "mean": 4000,
+                        "stdev": 1000,
+                        "min": 2000,
+                        "max": 8000
+                    }
+                }
+            },
+            {
+                "name": "Increase memory usage",
+                "type": "memory",
+                "service": "quote",
+                "value": 6
+            },
+            {
+                "name": "Pause 5 seconds",
+                "type": "delay",
+                "duration": "5000"
+            },
+            {
+                "service": "pdf",
+                "name": "Start new repeating log WARNING about memory checksum every 2 seconds in PDF service",
+                "type": "setLogger",
+                "id": "log1",
+                "options": {
+                    "name": "memory checksum",
+                    "template": "WARNING - memory checksum doesn't match {{WORD}} ",
+                    "fields": {
+                        "WORD": {
+                            "type": "word"
+                        }
+                    },
+                    "repeat": {
+                        "mean": 4000,
+                        "stdev": 1000,
+                        "min": 2000,
+                        "max": 8000
+                    }
+                }
+            },
+            {
+                "service": "pdf",
+                "name": "Increase memory usage",
+                "type": "memory",
+                "value": 6
+            },
+            {
+                "service": "pdf",
+                "name": "Increase cpu usage",
+                "type": "cpu",
+                "value": 6
+            },
+            {
+                "service": "pdf",
+                "name": "Increase service delay (1.1s)",
+                "type": "latency",
+                "endpoint": "GET /pdf/:id",
+                "value": {
+                    "mean": 1100,
+                    "stdev": 200,
+                    "min": 200,
+                    "max": 1200
+                }
+            },
+            {
+                "name": "Pause 20 seconds",
+                "type": "delay",
+                "duration": "20000"
+            },
+            {
+                "service": "ratings",
+                "name": "Rating service failing with 500/404 errors half of the time.",
+                "type": "setCallDistributionOverride",
+                "endpoint": "GET /ratings/:id",
+                "options": [
+                    {
+                        "code": 0,
+                        "weight": 2
+                    },
+                    {
+                        "code": 500,
+                        "weight": 1,
+                        "payload": "Uh oh",
+                        "template": "Unexpected internal error: Bobo is having a moment."
+                    },
+                    {
+                        "code": 404,
+                        "weight": 1,
+                        "payload": "huh?",
+                        "template": "Unexpected internal error: Bobo has no idea what you are talking about."
+                    }
+                ]
+            },
+            {
+                "service": "web",
+                "name": "Start log warning about requests for resource fro IP address (web service).  Repeats every 1.5 seconds.",
+                "type": "setLogger",
+                "id": "log2",
+                "options": {
+                    "name": "unexpected",
+                    "template": "ERROR unexpected request for {{URL}} from source: {{IP}} ",
+                    "fields": {
+                        "URL": {
+                            "type": "url"
+                        },
+                        "IP": {
+                            "type": "ip"
+                        }
+                    },
+                    "repeat": {
+                        "mean": 3500,
+                        "stdev": 100,
+                        "min": 2000,
+                        "max": 7000
+                    }
+                }
+            },
+            {
+                "service": "ratings",
+                "name": "Increase service delay in Rating service (1s)",
+                "type": "latency",
+                "endpoint": "GET /ratings/:id",
+                "value": {
+                    "mean": 1000,
+                    "stdev": 200,
+                    "min": 200,
+                    "max": 1100
+                }
+            },
+            {
+                "service": "ratings",
+                "name": "Increase memory usage in Rating service",
+                "type": "memory",
+                "value": 8
             }
         ]
     }
 
+  b_ratings.json: >
+    {
+        "id": "b_ratings",
+        "name": "Ratings service failures",
+        "description": "The rating service experiences major problems across the board (log anomalies, latency, cpu, memory and increase of error status codes).",
+        "steps": [
+            {
+                "service": "ratings",
+                "name": "Rating service failing with 500/404 errors half of the time.",
+                "type": "setCallDistributionOverride",
+                "endpoint": "GET /ratings/:id",
+                "options": [
+                    {
+                        "code": 0,
+                        "weight": 2
+                    },
+                    {
+                        "code": 500,
+                        "weight": 1,
+                        "payload": "Uh oh",
+                        "template": "Unexpected internal error: Bobo is having a moment."
+                    },
+                    {
+                        "code": 404,
+                        "weight": 1,
+                        "payload": "huh?",
+                        "template": "Unexpected internal error: Bobo has no idea what you are talking about."
+                    }
+                ]
+            },
+            {
+                "service": "ratings",
+                "name": "Increase memory usage",
+                "type": "memory",
+                "value": 8
+            },
+            {
+                "service": "ratings",
+                "name": "Increase cpu usage",
+                "type": "cpu",
+                "value": 8
+            },
+            {
+                "service": "ratings",
+                "type": "latency",
+                "name": "Increase latency in primary GET /ratings/:id to 0.9 seconds",
+                "endpoint": "GET /ratings/:id",
+                "value": {
+                    "mean": 900,
+                    "stdev": 200,
+                    "min": 200,
+                    "max": 11000
+                }
+            },
+            {
+                "service": "ratings",
+                "name": "Start new independent log - unknown code every 4 seconds in quote service",
+                "type": "setLogger",
+                "id": "log1",
+                "options": {
+                    "name": "ERROR - unknown code",
+                    "template": "ERROR - unknown code {{WORD}} found in bucket.",
+                    "fields": {
+                        "WORD": {
+                            "type": "word"
+                        }
+                    },
+                    "repeat": {
+                        "mean": 4000,
+                        "stdev": 1000,
+                        "min": 2000,
+                        "max": 8000
+                    }
+                }
+            },
+            {
+                "service": "ratings",
+                "name": "Start new dependent logger on /ratings/:id endpoint.",
+                "type": "setDependentLogger",
+                "endpoint": "GET /ratings/:id",
+                "id": "deplog1",
+                "options": {
+                    "name": "DEPENDENT LOGGER - unknown ip",
+                    "template": "ERROR - unknown ip {{IP}} request.",
+                    "fields": {
+                        "IP": {
+                            "type": "ip"
+                        }
+                    },
+                    "delay": {
+                        "mean": 100
+                    }
+                }
+            }
+        ]
+    }
+  c_quote_pdf_issues.json: >
+    {
+        "id": "c_quote_pdf_issues",
+        "name": "Quote and PDF Service Issues",
+        "description": "New log entries are added to quote and pdf services. Both also experience sharp increase in CPU and memory.",
+        "steps": [
+            {
+                "service": "quote",
+                "name": "Start log warning about requests for resource from IP address (author service). Repeats every 3 seconds.",
+                "type": "setLogger",
+                "id": "log1",
+                "options": {
+                    "name": "dangerwill",
+                    "template": "DANGER Will Robinson. Unexpected request for {{URL}} from source: {{IP}} ",
+                    "fields": {
+                        "URL": {
+                            "type": "url"
+                        },
+                        "IP": {
+                            "type": "ip"
+                        }
+                    },
+                    "repeat": {
+                        "mean": 3000,
+                        "stdev": 100,
+                        "min": 2000,
+                        "max": 4000
+                    }
+                }
+            },
+            {
+                "service": "quote",
+                "name": "Increase memory usage",
+                "type": "memory",
+                "value": 8
+            },
+            {
+                "service": "quote",
+                "name": "Increase service delay (1s)",
+                "type": "latency",
+                "endpoint": "GET /quotes/:id",
+                "value": {
+                    "mean": 1000
+                }
+            },
+            {
+                "service": "pdf",
+                "name": "Start log warning about requests for resource from IP address (image service). Repeats every 3 seconds.",
+                "type": "setLogger",
+                "id": "log1",
+                "options": {
+                    "name": "possible hack",
+                    "template": "Unknown client access resource {{URL}} from source: {{IP}} ",
+                    "fields": {
+                        "URL": {
+                            "type": "url"
+                        },
+                        "IP": {
+                            "type": "ip"
+                        }
+                    },
+                    "repeat": {
+                        "mean": 3000,
+                        "stdev": 100,
+                        "min": 2000,
+                        "max": 4000
+                    }
+                }
+            },
+            {
+                "service": "quote",
+                "name": "Increase cpu usage",
+                "type": "cpu",
+                "value": 8
+            },
+            {
+                "service": "pdf",
+                "name": "Increase memory usage",
+                "type": "memory",
+                "value": 8
+            },
+            {
+                "service": "pdf",
+                "name": "Increase cpu usage",
+                "type": "cpu",
+                "value": 8
+            }
+        ]
+    }
   1_cert_warning.json: >
     {
         "id": "1_cert_warning",
