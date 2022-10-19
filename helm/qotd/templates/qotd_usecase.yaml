@@ -33,7 +33,7 @@ data:
                 "id": "log1",
                 "options": {
                     "name": "ERROR - unknown code",
-                    "template": "ERROR - unknown code {{WORD}} found in bucket.",
+                    "template": "ERROR - unknown code {{"{{"WORD}} found in bucket.",
                     "fields": {
                         "WORD": {
                             "type": "word"
@@ -65,7 +65,7 @@ data:
                 "id": "log1",
                 "options": {
                     "name": "memory checksum",
-                    "template": "WARNING - memory checksum doesn't match {{WORD}} ",
+                    "template": "WARNING - memory checksum doesn't match {{"{{"WORD}} ",
                     "fields": {
                         "WORD": {
                             "type": "word"
@@ -139,7 +139,7 @@ data:
                 "id": "log2",
                 "options": {
                     "name": "unexpected",
-                    "template": "ERROR unexpected request for {{URL}} from source: {{IP}} ",
+                    "template": "ERROR unexpected request for {{"{{"URL}} from source: {{"{{"IP}} ",
                     "fields": {
                         "URL": {
                             "type": "url"
@@ -238,7 +238,7 @@ data:
                 "id": "log1",
                 "options": {
                     "name": "ERROR - unknown code",
-                    "template": "ERROR - unknown code {{WORD}} found in bucket.",
+                    "template": "ERROR - unknown code {{"{{"WORD}} found in bucket.",
                     "fields": {
                         "WORD": {
                             "type": "word"
@@ -260,7 +260,7 @@ data:
                 "id": "deplog1",
                 "options": {
                     "name": "DEPENDENT LOGGER - unknown ip",
-                    "template": "ERROR - unknown ip {{IP}} request.",
+                    "template": "ERROR - unknown ip {{"{{"IP}} request.",
                     "fields": {
                         "IP": {
                             "type": "ip"
@@ -286,7 +286,7 @@ data:
                 "id": "log1",
                 "options": {
                     "name": "dangerwill",
-                    "template": "DANGER Will Robinson. Unexpected request for {{URL}} from source: {{IP}} ",
+                    "template": "DANGER Will Robinson. Unexpected request for {{"{{"URL}} from source: {{"{{"IP}} ",
                     "fields": {
                         "URL": {
                             "type": "url"
@@ -325,7 +325,7 @@ data:
                 "id": "log1",
                 "options": {
                     "name": "possible hack",
-                    "template": "Unknown client access resource {{URL}} from source: {{IP}} ",
+                    "template": "Unknown client access resource {{"{{"URL}} from source: {{"{{"IP}} ",
                     "fields": {
                         "URL": {
                             "type": "url"
