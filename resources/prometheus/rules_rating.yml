@@ -8,7 +8,7 @@ spec:
   - name: rating
     rules:
     - alert: RatingVeryHighRequestLatency
-      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 1.0
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 0.3
       for: 1m
       labels:
         severity: Critical
@@ -18,7 +18,7 @@ spec:
         alertGroup: qotd-latency
         expiryTime: "300"
     - alert: RatingVeryHighCPUUsage
-      expr: rate(process_cpu_seconds_total{container="qotd-rating"}[1m]) > 0.020
+      expr: rate(process_cpu_seconds_total{container="qotd-rating"}[1m]) > 0.05
       for: 1m
       labels:
         severity: Critical
@@ -38,7 +38,7 @@ spec:
         alertGroup: qotd-memory
         expiryTime: "300"
     - alert: RatingServiceDown
-      expr: (up{container="qotd-rating"} OR on() vector(0)) != 1
+      expr: up{container="qotd-rating"} < 1
       for: 20s
       labels:
         severity: Critical
@@ -46,4 +46,24 @@ spec:
         summary: Rating service down.
         nodeName: qotd-rating
         alertGroup: qotd-service
+        expiryTime: "300"
+    - alert: RatingResponse5xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="5XX"}[1m])) / sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Rating service reponds with 5xx status far more than expected.
+        nodeName: "qotd-rating GET /ratings/#val"
+        alertGroup: http-status
+        expiryTime: "300"
+    - alert: RatingResponse4xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="4XX"}[1m])) / sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Rating service reponds with 4xx status far more than expected.
+        nodeName: qotd-rating
+        alertGroup: http-status
         expiryTime: "300"

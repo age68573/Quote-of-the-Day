@@ -8,7 +8,7 @@ spec:
   - name: image
     rules:
     - alert: ImageVeryHighRequestLatency
-      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[3m]))  > 1.0
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[3m]))  > 0.5
       for: 1m
       labels:
         severity: Critical
@@ -18,7 +18,7 @@ spec:
         alertGroup: qotd-latency
         expiryTime: "300"
     - alert: ImageVeryHighCPUUsage
-      expr: rate(process_cpu_seconds_total{container="qotd-image"}[1m]) > 0.020
+      expr: rate(process_cpu_seconds_total{container="qotd-image"}[1m]) > 0.05
       for: 1m
       labels:
         severity: Critical
@@ -38,7 +38,7 @@ spec:
         alertGroup: qotd-memory
         expiryTime: "300"
     - alert: ImageServiceDown
-      expr: (up{container="qotd-image"} OR on() vector(0)) != 1
+      expr: up{container="qotd-image"} < 1
       for: 20s
       labels:
         severity: Critical
@@ -46,4 +46,24 @@ spec:
         summary: Image service down.
         nodeName: qotd-image
         alertGroup: qotd-service
+        expiryTime: "300"
+    - alert: ImageResponse5xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-image",method="GET",route="/images/#val",status="5XX"}[1m])) / sum(rate(http_requests_total{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Image service reponds with 5xx status far more than expected.
+        nodeName: qotd-image
+        alertGroup: qotd-status
+        expiryTime: "300"
+    - alert: ImageResponse4xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-image",method="GET",route="/images/#val",status="4XX"}[1m])) / sum(rate(http_requests_total{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Image service reponds with 4xx status far more than expected.
+        nodeName: qotd-image
+        alertGroup: qotd-status
         expiryTime: "300"
