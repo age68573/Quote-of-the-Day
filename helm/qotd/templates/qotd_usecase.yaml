@@ -33,9 +33,9 @@ data:
                 "id": "log1",
                 "options": {
                     "name": "ERROR - unknown code",
-                    "template": "ERROR - unknown code `{{WORD2}}` found in bucket.",
+                    "template": "ERROR - unknown code {{`{{WORD3}}`}} found in bucket.",
                     "fields": {
-                        "WORD2": {
+                        "WORD3": {
                             "type": "word"
                         }
                     },
