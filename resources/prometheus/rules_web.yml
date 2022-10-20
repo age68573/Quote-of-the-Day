@@ -8,7 +8,7 @@ spec:
   - name: web
     rules:
     - alert: WebVeryHighRequestLatencyDailyQuote
-      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) > 0.8
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) > 2.0
       for: 1m
       labels:
         severity: Critical
@@ -28,7 +28,7 @@ spec:
         alertGroup: qotd-cpu
         expiryTime: "300"
     - alert: WebVeryHighMemoryUsage
-      expr: nodejs_heap_size_used_bytes{container="qotd-web"} > 80000000
+      expr: nodejs_heap_size_used_bytes{container="qotd-web"} > 50000000
       for: 1m
       labels:
         severity: Critical
