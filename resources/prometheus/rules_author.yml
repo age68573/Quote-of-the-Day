@@ -88,7 +88,7 @@ spec:
         alertGroup: qotd-latency
         expiryTime: "300"
     - alert: AuthorImageResponse5xxTooHigh
-      expr: sum(rate(http_requests_total{container="qotd-author",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_requests_total{container="qotd-author",method="GET",route="/images/#val",status="5XX"}[1m])) > 0.3
+      expr: sum(rate(http_requests_total{container="qotd-author",method="GET",route="/images/#val",status="5XX"}[1m])) / sum(rate(http_requests_total{container="qotd-author",method="GET",route="/images/#val",status="2XX"}[1m])) > 0.3
       for: 1m
       labels:
         severity: Critical
@@ -98,7 +98,7 @@ spec:
         alertGroup: qotd-status
         endpoint: "GET /images/#val"
     - alert: AuthorImageResponse4xxTooHigh
-      expr: sum(rate(http_requests_total{container="qotd-author",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_requests_total{container="qotd-author",method="GET",route="/images/#val",status="4XX"}[1m])) > 0.3
+      expr: sum(rate(http_requests_total{container="qotd-author",method="GET",route="/images/#val",status="4XX"}[1m])) / sum(rate(http_requests_total{container="qotd-author",method="GET",route="/images/#val",status="2XX"}[1m])) > 0.3
       for: 1m
       labels:
         severity: Critical
