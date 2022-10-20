@@ -34,7 +34,7 @@ As a convenience to those using or wanting to use Prometheus on OpenShift to col
 1. Deploy the the alerting rules.
 
     ```shell
-    oc apply -f rules_author.yml -f rules_image.yml -f rules_rating.yml -f rules_web.yml
+    oc apply -f rules_author.yml -f rules_image.yml -f rules_rating.yml -f rules_web.yml -f rules_quote.yml
     ```
 
 1. Once all steps above are completed, wait about a minute or so and then validate that Prometheus metrics from QotD are scraped as expected by going to your OpenShift console and navigating to the `Observe` -> `Metrics` view. On the `Metrics` panel, execute the `nodejs_heap_size_used_bytes{container="qotd-image"}` query to gather the `nodejs_heap_size_used_bytes` metric from the container named `qotd-image`:
@@ -45,13 +45,13 @@ As a convenience to those using or wanting to use Prometheus on OpenShift to col
 
 After executing the above steps and validating that the Prometheus alerts from QotD are visible on your Openshift console, the next step is to define a receiver for these alerts. In our case, the final receiver is the AI Manager console which will be accessible through it's configured webhook.
 
+In the administrator perspective of your Openshift console, navigate to `Administration` > `Cluster Settings` > `Configuration` > `Alertmanager` where you will be defining the alert receivers. Now as a pre-requisite step, click on the `Edit` button and change the `Group by` field to `alertname` while retaining the other fields. Once you execute this step, the fields will look like in the picture below.
+
+![alert group by](./images/alerts-group-by.png "alert group by")
+
 Before we connect to the webhook probe configured with AI Manager, we will test the flow of alerts to the [webhook site](https://webhook.site/) which is a free to use website that can be used to test, inspect, and automate incoming HTTP requests using an instantly generated unique URL. Before we proceed, ensure you have access to the cluster as a user with the `cluster-admin` role.
 
 ### Creating a receiver for the webhook-site
-
-1. In the administrator perspective of your Openshift console, navigate to `Administration` > `Cluster Settings` > `Configuration` > `Alertmanager`. Now click on the `Edit` button and change the `Group by` field to `alertname` and clear the `Group wait` and `Group interval` fields. Once you execute this step, the fields will look like in the picture below.
-
-    ![alert group by](./images/alerts-group-by.png "alert group by")
 
 1. Next click on the `Create Receiver` button to create a new receiver for your alerts. In the Create Receiver form, enter the `Receiver Name` as `webhook-site` and choose `Webhook` as the `Receiver Type` from the list. To find the webhook URL, go to the [webhook site](https://webhook.site/) and copy your unique URL. This is the URL you will be using to send the alerts to and hence paste the URL you copied into the `URL` box of the Create Receiver form.
 

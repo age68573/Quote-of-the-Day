@@ -38,7 +38,7 @@ spec:
         alertGroup: qotd-memory
         expiryTime: "300"
     - alert: WebServiceDown
-      expr: up{container="qotd-web"} < 1
+      expr: (up{container="qotd-web"} OR on() vector(0)) != 1
       for: 20s
       labels:
         severity: Critical

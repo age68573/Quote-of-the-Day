@@ -38,7 +38,7 @@ spec:
         alertGroup: qotd-memory
         expiryTime: "300"
     - alert: ImageServiceDown
-      expr: up{container="qotd-image"} < 1
+      expr: (up{container="qotd-image"} OR on() vector(0)) != 1
       for: 20s
       labels:
         severity: Critical
