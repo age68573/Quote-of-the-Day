@@ -8,7 +8,7 @@ spec:
   - name: image
     rules:
     - alert: ImageVeryHighRequestLatency
-      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[3m]))  > 1
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[3m]))  > 1.0
       for: 1m
       labels:
         severity: Critical

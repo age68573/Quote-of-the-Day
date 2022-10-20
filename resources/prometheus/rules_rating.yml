@@ -8,7 +8,7 @@ spec:
   - name: rating
     rules:
     - alert: RatingVeryHighRequestLatency
-      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 1
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 1.0
       for: 1m
       labels:
         severity: Critical
