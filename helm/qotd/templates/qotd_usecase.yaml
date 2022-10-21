@@ -13,11 +13,11 @@ data:
         "steps": [
             {
                 "service": "qrcode",
-                "name": "A WebGroup/Virtual Host to handle xxx has not been defined (SRVE0225E)",
+                "name": "A WebGroup/Virtual Host to handle xxx has not been defined (SRVE0255E)",
                 "type": "setLogger",
                 "options": {
                     "name": "logerr",
-                    "template": "SRVE0225E: A WebGroup/Virtual Host to handle xxx has not been defined ",
+                    "template": "SRVE0255E: A WebGroup/Virtual Host to handle xxx has not been defined,
                     "fields": {},
                     "repeat": {
                         "mean": 5000,
