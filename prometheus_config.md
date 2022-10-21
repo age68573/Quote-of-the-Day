@@ -45,9 +45,21 @@ As a convenience to those using or wanting to use Prometheus on OpenShift to col
 
 After executing the above steps and validating that the Prometheus alerts from QotD are visible on your Openshift console, the next step is to define a receiver for these alerts. In our case, the final receiver is the AI Manager console which will be accessible through it's configured webhook.
 
-In the administrator perspective of your Openshift console, navigate to `Administration` > `Cluster Settings` > `Configuration` > `Alertmanager` where you will be defining the alert receivers. Now as a pre-requisite step, click on the `Edit` button and change the `Group by` field to `alertname` while retaining the other fields. Once you execute this step, the fields will look like in the picture below.
+1. In the administrator perspective of your Openshift console, navigate to `Administration` > `Cluster Settings` > `Configuration` > `Alertmanager` where you will be defining the alert receivers. Now as a pre-requisite step, click on the `Edit` button and change the `Group by` field to `alertname` while retaining the other fields. Once you execute this step, the fields will look like in the picture below.
 
-![alert group by](./images/alerts-group-by.png "alert group by")
+    ![alert group by](./images/alerts-group-by.png "alert group by")
+
+1. Next, go to the `YAML` view of the Alertmanager and add the following lines under `global`.
+
+    ```
+    http_config:
+        tls_config:
+        insecure_skip_verify: true
+    ```
+
+    Your YAML file will now look like in the picture below.
+
+    ![alertmanager yaml](./images/alertmanager-yaml.png "alertmanager yaml")
 
 Before we connect to the webhook probe configured with AI Manager, we will test the flow of alerts to the [webhook site](https://webhook.site/) which is a free to use website that can be used to test, inspect, and automate incoming HTTP requests using an instantly generated unique URL. Before we proceed, ensure you have access to the cluster as a user with the `cluster-admin` role.
 
