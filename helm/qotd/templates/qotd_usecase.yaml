@@ -17,7 +17,7 @@ data:
                 "type": "setLogger",
                 "options": {
                     "name": "logerr",
-                    "template": "SRVE0255E: A WebGroup/Virtual Host to handle xxx has not been defined,
+                    "template": "SRVE0255E: A WebGroup/Virtual Host to handle xxx has not been defined",
                     "fields": {},
                     "repeat": {
                         "mean": 5000,
