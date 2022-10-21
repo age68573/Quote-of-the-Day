@@ -13,16 +13,17 @@ data:
         "steps": [
             {
                 "service": "qrcode",
-                "name": "WAS SSL Error (SSLC0008E)",
-                "type": "wasErrorLogger",
-                "id": "SSLC0008E",
+                "name": "A WebGroup/Virtual Host to handle xxx has not been defined (SRVE0225E)",
+                "type": "setLogger",
                 "options": {
-                    "code": "SSLC0008E",
+                    "name": "logerr",
+                    "template": "SRVE0225E: A WebGroup/Virtual Host to handle xxx has not been defined ",
+                    "fields": {},
                     "repeat": {
-                        "mean": 4000,
-                        "stdev": 500,
-                        "min": 500,
-                        "max": 6000
+                        "mean": 5000,
+                        "stdev": 1000,
+                        "min": 2000,
+                        "max": 8000
                     }
                 }
             },
