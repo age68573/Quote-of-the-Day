@@ -38,6 +38,8 @@ spec:
 {{ end }}
             - name: DB_HOST
               value: "qotd-db.{{ .Values.appNamespace }}.svc.cluster.local"
+            - name: DB_PORT
+              value: {{ .Values.dbPort }}
             - name: DB_USER
               value: "root"
             - name: DB_PASS
