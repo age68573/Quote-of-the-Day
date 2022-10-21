@@ -47,3 +47,53 @@ spec:
         nodeName: qotd-web
         alertGroup: qotd-service
         expiryTime: "300"
+    - alert: WebVeryHighRequestLatencyRandomQuote
+      expr: sum(rate(http_request_duration_seconds_sum{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) / sum(rate(http_request_duration_seconds_count{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) > 0.8
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Web service response time over past minute is significantly high (> 1.0s)
+        nodeName: qotd-web
+        alertGroup: qotd-latency
+        expiryTime: "300"
+    - alert: WebDailyResponse5xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-web",method="GET",route="/",status="5XX"}[1m])) / sum(rate(http_requests_total{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Web Daily service reponds with 5xx status far more than expected.
+        nodeName: qotd-web
+        alertGroup: qotd-status
+        expiryTime: "300"
+    - alert: WebDailyResponse4xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-web",method="GET",route="/",status="4XX"}[1m])) / sum(rate(http_requests_total{container="qotd-web",method="GET",route="/",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Web Daily service reponds with 4xx status far more than expected.
+        nodeName: qotd-web
+        alertGroup: qotd-status
+        expiryTime: "300"
+    - alert: WebRandomResponse5xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-web",method="GET",route="/random",status="5XX"}[1m])) / sum(rate(http_requests_total{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Web Random service reponds with 5xx status far more than expected.
+        nodeName: qotd-web
+        alertGroup: qotd-status
+        expiryTime: "300"
+    - alert: WebRandomResponse4xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-web",method="GET",route="/random",status="4XX"}[1m])) / sum(rate(http_requests_total{container="qotd-web",method="GET",route="/random",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Web Random service reponds with 4xx status far more than expected.
+        nodeName: qotd-web
+        alertGroup: qotd-status
+        expiryTime: "300"

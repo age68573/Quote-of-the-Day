@@ -47,3 +47,23 @@ spec:
         nodeName: qotd-image
         alertGroup: qotd-service
         expiryTime: "300"
+    - alert: ImageResponse5xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-image",method="GET",route="/images/#val",status="5XX"}[1m])) / sum(rate(http_requests_total{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Image service reponds with 5xx status far more than expected.
+        nodeName: qotd-image
+        alertGroup: qotd-status
+        expiryTime: "300"
+    - alert: ImageResponse4xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-image",method="GET",route="/images/#val",status="4XX"}[1m])) / sum(rate(http_requests_total{container="qotd-image",method="GET",route="/images/#val",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Image service reponds with 4xx status far more than expected.
+        nodeName: qotd-image
+        alertGroup: qotd-status
+        expiryTime: "300"

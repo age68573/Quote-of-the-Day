@@ -47,3 +47,23 @@ spec:
         nodeName: qotd-rating
         alertGroup: qotd-service
         expiryTime: "300"
+    - alert: RatingResponse5xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="5XX"}[1m])) / sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Rating service reponds with 5xx status far more than expected.
+        nodeName: "qotd-rating GET /ratings/#val"
+        alertGroup: http-status
+        expiryTime: "300"
+    - alert: RatingResponse4xxTooHigh
+      expr: sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="4XX"}[1m])) / sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 0.3
+      for: 1m
+      labels:
+        severity: Critical
+      annotations:
+        summary: Rating service reponds with 4xx status far more than expected.
+        nodeName: qotd-rating
+        alertGroup: http-status
+        expiryTime: "300"
