@@ -1,4 +1,4 @@
-# Prometheus Configuration
+# Prometheus configuration
 
 As a convenience to those using or wanting to use Prometheus on OpenShift to collect QotD metrics and generate alerts, we have included the OpenShift assets for doing so in the `resources/prometheus` (thanks Ricardo) folder. For deploying such assets to your OpenShift cluster, we assume you will use an OpenShift cluster administrator userID. Otherwise, you'll need to take additional steps for monitoring and collecting QotD metrics (doing so using a **non** administrative userID is beyond the scope of this document). Also, we assume you are using OpenShift version that supports monitoring of user-defined projects (for more details see [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.6/monitoring/enabling-monitoring-for-user-defined-projects.html) -- the commands below were tested on OpenShift v4.10.18).
 
@@ -45,21 +45,27 @@ As a convenience to those using or wanting to use Prometheus on OpenShift to col
 
 After executing the above steps and validating that the Prometheus alerts from QotD are visible on your Openshift console, the next step is to define a receiver for these alerts. In our case, the final receiver is the AI Manager console which will be accessible through it's configured webhook.
 
-In the administrator perspective of your Openshift console, navigate to `Administration` > `Cluster Settings` > `Configuration` > `Alertmanager` where you will be defining the alert receivers. Now as a pre-requisite step, click on the `Edit` button and change the `Group by` field to `alertname` while retaining the other fields. Once you execute this step, the fields will look like in the picture below.
-
-![alert group by](./images/alerts-group-by.png "alert group by")
-
-Before we connect to the webhook probe configured with AI Manager, we will test the flow of alerts to the [webhook site](https://webhook.site/) which is a free to use website that can be used to test, inspect, and automate incoming HTTP requests using an instantly generated unique URL. Before we proceed, ensure you have access to the cluster as a user with the `cluster-admin` role.
-
 ### Creating a receiver for the webhook-site
 
-1. Next click on the `Create Receiver` button to create a new receiver for your alerts. In the Create Receiver form, enter the `Receiver Name` as `webhook-site` and choose `Webhook` as the `Receiver Type` from the list. To find the webhook URL, go to the [webhook site](https://webhook.site/) and copy your unique URL. This is the URL you will be using to send the alerts to and hence paste the URL you copied into the `URL` box of the Create Receiver form.
+Before we connect to the webhook probe configured with AI Manager, we will test the flow of alerts to the [webhook site](https://webhook.site/) which is a free to use website that can be used to test, inspect, and automate incoming HTTP requests using an instantly generated unique URL. Before we proceed, ensure you have access to the cluster as a user with the `cluster-admin` role. You can read [this](https://github.ibm.com/AIOps-Elite-Team/Hints-Tips/blob/master/ocp-monitoring/README.md) document to learn more about configuring Alert Manager and it's webhook integration.
 
-    ![alert_receiver](./images/alert_receiver.png "alert_receiver")
+1. Firstly, to find your webhook URL to which you will be sending alerts to, go to the [webhook site](https://webhook.site/) and copy your unique URL. Define the `WEBHOOK_ROUTE` environment varible with the unique URL you copied from the webhook-site.
 
-1. Finally, under `Routing labels` enter `namespace` as the `name`, and `qotd` as the `value` to define your label. Click on the `Create` button to create your receiver.
+    ```
+    export WEBHOOK_ROUTE = <Your webhook URL>
+    ```
 
-1. Once you create the webhook-site receiver, delete the `Critical` and `Watchdog` receivers since we will not be using them.
+1. Next, execute this command to add your webhook route to the `alertmanager.yaml` file.
+
+    ```
+    sed -i '' "s/<webhook route>/$WEBHOOK_ROUTE/g" alertmanager.yaml
+    ```
+
+1. Run the following command to update the Alertmanager configuration and add the webhook-site as the only receiver URL.
+
+    ```
+    oc -n openshift-monitoring create secret generic alertmanager-main --from-file=alertmanager.yaml --dry-run=client -o=yaml |  oc -n openshift-monitoring replace secret --filename=-
+    ```
 
 1. To generate alerts and test the connection to the webhook site, navigate to your `Quote of the Day App Anomaly Generator`, and click on the second option which is the `Image service cert expires, Author service unable to connect to ratings` option and press the `Start` button as shown in the picture below.
 
@@ -77,6 +83,17 @@ Once you have confirmed that the alerts are visible on the webhook-site, you can
 
 ### Creating a receiver for the webhook probe configured with AI Manager
 
-1. Follow the steps in [Creating a receiver for the webhook-site](#creating-a-receiver-for-the-webhook-site) section, but in the `URL` box of the Create Receiver form, enter the route of your webhook URL instead of the webhook-site URL. To learn more on how to get your webhook route URL, you can read the first step of the [Verify Generic Webhook probe configuration](<https://pages.github.ibm.com/up-and-running/watson-aiops/3.5 PoC Cookbooks/Generic-Webhook-Probe-Setup/#verify-generic-webhook-probe-configuration>) document.
+Firstly, as a pre-requisite for creating a receiver for the webhook-probe, you can follow the steps [here](<https://pages.github.ibm.com/up-and-running/watson-aiops/3.5 PoC Cookbooks/Generic-Webhook-Probe-Setup/>) to setup the generic webhook probe instance that is configured with AI Manager. Make sure you execute the optional steps in the document to configure the webhook probe for accepting Prometheus alerts. After creating the webhook-probe instance, follow the steps in [Creating a receiver for the webhook-site](#creating-a-receiver-for-the-webhook-site) section, but in the first step, initialize the `WEBHOOK_ROUTE` environment variable with your generic webhook probe route URL.
 
 **Congratulations! You have successfully created the webhook probe receiver.**
+
+## References
+
+* [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.10/monitoring/enabling-monitoring-for-user-defined-projects.html)
+* [Creating alerting rules for user-defined projects](https://docs.openshift.com/container-platform/4.10/monitoring/managing-alerts.html#creating-alerting-rules-for-user-defined-projects_managing-alerts)
+* [Configuring and using the monitoring stack in OpenShift Container Platform](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.10/html/monitoring/configuring-the-monitoring-stack)
+* [Specifying how a service is monitored](https://docs.openshift.com/container-platform/4.10/monitoring/managing-metrics.html#specifying-how-a-service-is-monitored_managing-metrics)
+* [ServiceMonitor](https://docs.openshift.com/container-platform/4.10/rest_api/monitoring_apis/servicemonitor-monitoring-coreos-com-v1.html)
+* [How to configure Prometheus-Operator & scrape metrics from Istio 1.6](https://www.tetrate.io/blog/how-to-configure-prometheus-operator-scrape-metrics-from-istio-1-6/)
+* [PromQL / How to return 0 instead of ‘no data’](https://nklya.medium.com/promql-how-to-return-0-instead-of-no-data-9e49f7ccb80d)
+* [Applying a custom alert manager configuration](https://docs.openshift.com/container-platform/4.10/monitoring/managing-alerts.html#applying-custom-alertmanager-configuration_managing-alerts)
