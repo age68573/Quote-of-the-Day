@@ -90,7 +90,7 @@ data:
                 "service": "pdf",
                 "name": "Increase cpu usage",
                 "type": "cpu",
-                "value": 6
+                "value": 10
             },
             {
                 "service": "pdf",
@@ -218,7 +218,7 @@ data:
                 "service": "ratings",
                 "name": "Increase cpu usage",
                 "type": "cpu",
-                "value": 8
+                "value": 10
             },
             {
                 "service": "ratings",
@@ -347,7 +347,7 @@ data:
                 "service": "quote",
                 "name": "Increase cpu usage",
                 "type": "cpu",
-                "value": 8
+                "value": 10
             },
             {
                 "service": "pdf",
@@ -430,7 +430,7 @@ data:
                 "service": "image",
                 "name": "Increase cpu usage",
                 "type": "cpu",
-                "value": 8
+                "value": 10
             }
         ]
     }
