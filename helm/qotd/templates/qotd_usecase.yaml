@@ -3,7 +3,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: qotd-usecase-library
-  namespace: qotd-load
+  namespace: {{ .Values.loadNamespace }}
 data:
   a_cascade_failure.json: >
     {
