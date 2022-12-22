@@ -19,7 +19,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: qotd-quote
-          image: quay.io/jconallen_us/qotd-quote-service/s390x:v4.1.0
+          image: quay.io/jconallen_us/qotd-quote-service/ppc64:v4.1.0
           imagePullPolicy: Always
           ports:
             - name: http
@@ -31,7 +31,7 @@ spec:
             - name: ENABLE_INSTANA
               value: "true"
             - name: ANOMALY_GENERATOR_URL
-              value: "http://qotd-usecase-qotd-load.apps.atsocpd2.dmz/services/quote"
+              value: "http://qotd-usecase-qotd-load.apps.bstern6.cp.fyre.ibm.com/services/quote"
             - name: DB_HOST
               value: "qotd-db.qotd.svc.cluster.local"
             - name: DB_PORT

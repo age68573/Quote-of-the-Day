@@ -462,7 +462,7 @@ spec:
             defaultMode: 420
       containers:
         - name: main
-          image: quay.io/jconallen_us/qotd-usecase-generator/s390x:v4.1.0
+          image: quay.io/jconallen_us/qotd-usecase-generator/ppc64:v4.1.0
           imagePullPolicy: Always
           volumeMounts:
             - name: qotd-usecase-library

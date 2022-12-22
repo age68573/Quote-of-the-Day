@@ -30,6 +30,6 @@ spec:
             - name: QRCODE
               value: "false"
             - name: QOTD_WEB_HOST
-              value: "http://qotd-web-qotd.apps.atsocpd2.dmz/"
+              value: "http://qotd-web-qotd.apps.bstern6.cp.fyre.ibm.com/"
 
 

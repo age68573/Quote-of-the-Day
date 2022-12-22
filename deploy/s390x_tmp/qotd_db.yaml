@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: qotd-db
-          image: quay.io/jconallen_us/qotd-db-service/s390x:v4.1.0
+          image: quay.io/jconallen_us/qotd-db-service/ppc64:v4.1.0
           imagePullPolicy: Always
           ports:
             - name: mysql
