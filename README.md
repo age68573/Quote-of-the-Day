@@ -1,4 +1,4 @@
-# Quote of the Day - Version 4.0
+# Quote of the Day - Version 4.1.0
 
 The Quote of the Day (QotD) application is demonstration micro-service application, designed specifically for use with IBM Watson AIOps and Instana.  It is optionally instrumented for Instana, and provides Prometheus compatible metrics.
 ![home page](images/home_page.png)
