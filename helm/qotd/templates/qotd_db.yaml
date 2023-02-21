@@ -16,9 +16,6 @@ spec:
       labels:
         app: qotd-db
     spec:
-      volumes:
-        - name: mariadb-volume
-          emptyDir: {}
       containers:
         - name: qotd-db
           image: registry.gitlab.com/quote-of-the-day/qotd-db/{{ .Values.imageTag }}:latest
@@ -32,9 +29,6 @@ spec:
               value: "root"
             - name: MYSQL_DATABASE
               value: "qotd"
-          volumeMounts:
-            - name: mariadb-volume
-              mountPath: /var/lib/mysql
         - name: anomaly
           image: registry.gitlab.com/quote-of-the-day/qotd-null/{{ .Values.imageTag }}:latest
           imagePullPolicy: Always
