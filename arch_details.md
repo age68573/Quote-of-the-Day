@@ -23,6 +23,7 @@ When it comes to CPU, memory and latency, the changes are real.  For example to 
 Other anomalies include the overriding of status code responses to services.  For example it can be specified that a specific endpoint on a service will fail with 500 error 2 our of 5 times it is called.  And when it does fail a different log message(s) are written to the log.  
 
 ![QotD Service Architecture](images/qotd-arch.png)
+
 QotD Service Architecture
 
 ### Web 
