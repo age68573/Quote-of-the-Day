@@ -21,7 +21,9 @@ The currently published versions of this chart are found here: [QotD Package Reg
 |----------------|-------------------|
 | 1.0.0          |  3.1.0            |
 | 2.0.0          |  4.0.0            |
-| 2.3.0          |  4.1.0 (default)  |
+| 2.3.0          |  4.1.0            |
+| 5.0.0          |  5.0.0            |
+| 5.1.0          |  5.1.0 (default)  |
 
 
 ## Helm chart installation for Openshift, ROKS, and Kubernetes Nodeport

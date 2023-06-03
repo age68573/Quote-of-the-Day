@@ -1,4 +1,4 @@
-# Quote of the Day - Version 4.1.0
+# Quote of the Day - Version 5.1.0
 
 The Quote of the Day (QotD) application is demonstration micro-service application, designed specifically for use with IBM Watson AIOps and Instana.  It is optionally instrumented for Instana, and provides Prometheus compatible metrics.
 ![home page](images/home_page.png)
@@ -7,21 +7,19 @@ The Quote of the Day (QotD) application is demonstration micro-service applicati
 
 The log patterns in this latest release are a little (not completely) different that those of the previous version.  This means re-training of log anomaly models is required.
 
+Version 5.1.0 has the ability to use TLS/SSL certificates.  While this option is not available in the HELM charts (yet) you can enable the use in each of the Node.js services by adding a volume mount to `/certs/` with two files in it; `cert.key` and `cert.pem`.  This include the Anomaly Generator.  Of course any service using certs will need to have all references to it updated to use `https://` instead of the default `http://`.
+
 ### What's new
 
-- [X] The internals are a complete re-architecture designed for the most part to support multiple pod replicas for each of the services.  In the previous version if you increased the pod count of a service, only one of the pods would get anomaly instructions.  This means if you have 10 pods implementing the ratings service, for example, when an anomaly is induced, only one of those 10 pods would produce the anomaly.
+- [X] The v5.x branches are a complete re-architecture designed for the most part to support multiple pod replicas for each of the services.  In the previous version if you increased the pod count of a service, only one of the pods would get anomaly instructions.  This means if you have 10 pods implementing the ratings service, for example, when an anomaly is induced, only one of those 10 pods would produce the anomaly.
 
-- [X] The Anomaly generator's manual configuration UI has changed signficantly to support the control of individual pods.
-
-- [X] There is a "darkmode" option on each page (the black/white circle in the lower right corner).
-![Light and Dark Mode](images/light_dark_mode.png)
-
+- [X] The Anomaly generator's manual configuration UI has changed significantly to support the control of individual pods.
 
 - [X] Dependent loggers can now be attached to specific endpoints.  This means you can add a new log message with the response of an individual endpoint.  For example you can attach a dependent logger to the `/ratings/:id` endpoint.  Everytime this endpoint is called the new log message will be written out.
 
 - [X] Load generator no longer supports a UI.  Since the log generator can have multiple pods running simultaneously, any simple UI would only show the statistics of a single pod.
 
-- [X] There is a new optional environment varaible on the web and anomaly generator components that allows the UI to be "branded" with a simple string (or html).  This was done to support multiple deployments to the same kubernetes cluster (albeit in separate namespaces).  For each deployment the branding string will appear at the bottom left of each screen under a horizontal rule.
+- [X] There is a new optional environment variable on the web and anomaly generator components that allows the UI to be "branded" with a simple string (or html).  This was done to support multiple deployments to the same kubernetes cluster (albeit in separate namespaces).  For each deployment the branding string will appear at the bottom left of each screen under a horizontal rule.
 ![branding](images/branding.png)
 
 ### Known issues
@@ -32,7 +30,7 @@ The dark mode option of the app makes some of the text grey (not fully white) an
 
 ## What it does
 
-The application itself is very simple.  Navigate to the home page and you will be greeted with a quote from a famous (or nearly famous) person that has been selected for the current day of the year.  The quotes come from a database of over 500 quotes, and have been categorized by genre. Each quote is rated (with a banner of stars). The user can then optionaly request a new random quote, or request the quote in PDF form.  The user can click on the authors link to get a short biography and picture (graciously obtained from wikipedia).  
+The application itself is very simple.  Navigate to the home page and you will be greeted with a quote from a famous (or nearly famous) person that has been selected for the current day of the year.  The quotes come from a database of over 500 quotes, and have been categorized by genre. Each quote is rated (with a banner of stars). The user can then optionally request a new random quote, or request the quote in PDF form.  The user can click on the authors link to get a short biography and picture (graciously obtained from wikipedia).  
 
 The final option is to order an engraving of the quote.  This was created to facilitate the tracing through the application to MQ and other middleware.  The engraving service has an environment variable; `SUPPLY_CHAIN_URL` to which a small JSON object is `POST`ed emulating a request to an external service.  This extension has been used to connect to an App Connect Enterprise (ACE) workflow and then to an IBM Message Queue (MQ) server.  Instana is able to capture the flow through all of these components.  In the default install, however the environment variable `SUPPLY_CHAIN_SIMULATE` defaults to `true`, and this external call is not actually made, but the UI does behave the same as if it waws connected.
 
@@ -40,9 +38,7 @@ In this latest release (4.0) the entire application has been refactored and re-a
 
 The most significant change in the app is not in the user interface or user functionality, which has remained the same from the previous version, but rather in the internal architecture.  The common "anomaly" features in each service are now managed as a separate `npm` package.  This new package makes it easier to develop additional services while centralizing the "anomaly" features of the app.
 
-In a small change from the previous version, all author bios and images are now included.  The previous version intentionally left a few out so as to generate the ocassional, and realistic errors.  Now that the ability to directly control the frequency of non 2xx responses, the missing information is no longer needed.  This means that the default installation should produce no internal errors, unless an anomaly has been induced.
-
-In addition to the application itself there is a load generator and anomaly inducer (formerly anomaly generator, or use case generator), that is expected to be deployed with the application.  The load generator continously generates user activity via a headless instance of Firefox that is controlled by Selenium.  Generating a load like this enables the application to embed the Javascript necessary for [Instana Website monitoring](https://www.ibm.com/docs/en/obi/current?topic=instana-monitoring-websites) which is supported.
+In addition to the application itself there is a load generator and anomaly inducer (formerly anomaly generator, or use case generator), that is expected to be deployed with the application.  The load generator continuously generates user activity via a headless instance of Firefox that is controlled by Selenium.  Generating a load like this enables the application to embed the Javascript necessary for [Instana Website monitoring](https://www.ibm.com/docs/en/obi/current?topic=instana-monitoring-websites) which is supported.
 
 ## Installation
 
@@ -74,9 +70,9 @@ Each run of the suite generates approximately 190 log entries across all the com
 
 ## Anomaly generator
 
-Each component (service) of the application polls the [Anomaly generator](anomaly_generator.md) component to see if it should be exhibiting any anomalous behaviour.
+Each component (service) of the application polls the [Anomaly generator](anomaly_generator.md) component to see if it should be exhibiting any anomalous behavior.
 
-The following are the currently supported anomalous behaviours that can be generated in any of the 6 main application components.
+The following are the currently supported anomalous behaviors that can be generated in any of the 6 main application components.
 
 - CPU usage
 - Memory Usage
@@ -84,7 +80,7 @@ The following are the currently supported anomalous behaviours that can be gener
 - HTTP response codes (i.e. 400, 404, 500, ...)
 - Dependent and independent log messages
 
-In addition to these behaviours there is another type of action that can be incorporated into an anomaly scenario (use case).  You can shell out to a host and call a script.
+In addition to these behaviors there is another type of action that can be incorporated into an anomaly scenario (use case).  You can shell out to a host and call a script.
 
 A anomaly scenario (use case) is defined by a JSON object which contains a set of anomaly instructions that are executed on demand from the Anomaly generator UI. The default deployment include four pre-defined anomaly scenarios;
 
@@ -95,4 +91,4 @@ A anomaly scenario (use case) is defined by a JSON object which contains a set o
 
 You can add your own anomalies to the default list included with this app. These anomaly scenarios must be constructed as JSON objects and uploaded to the  application.  See the [Anomaly generator](anomaly_generator.md) documentation for more details.
 
-By default an anomaly will shut itself off (that means, stopping all induced anomalies) after 1 hr.  This was added to prevent the anomaly running for long periods of time, when users forget to clear it.  If you absolutely need the anomaly to persist 1 hr., then you can set the enviromment `AUTO_SHUTOFF` on the `qotd-usecase` deployment to `false`.
+By default an anomaly will shut itself off (that means, stopping all induced anomalies) after 1 hr.  This was added to prevent the anomaly running for long periods of time, when users forget to clear it.  If you absolutely need the anomaly to persist 1 hr., then you can set the environment `AUTO_SHUTOFF` on the `qotd-usecase` deployment to `false`.
