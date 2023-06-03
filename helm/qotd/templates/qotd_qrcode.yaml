@@ -19,7 +19,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: qotd-qrcode
-          image: registry.gitlab.com/quote-of-the-day/qotd-qrcode/{{ .Values.imageTag }}:latest
+          image: registry.gitlab.com/quote-of-the-day/qotd-qrcode:{{ .Values.imageTag }}
           imagePullPolicy: Always
           ports:
             - name: http

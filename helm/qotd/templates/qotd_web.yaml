@@ -19,7 +19,7 @@ spec:
       restartPolicy: Always
       containers:
         - name: qotd-web
-          image: registry.gitlab.com/quote-of-the-day/qotd-web/{{ .Values.imageTag }}:latest
+          image: registry.gitlab.com/quote-of-the-day/qotd-web:{{ .Values.imageTag }}
           imagePullPolicy: Always
           ports:
             - name: http
@@ -27,7 +27,7 @@ spec:
               protocol: TCP
           env:
             - name: LOG_LEVEL
-              value: "INFO"
+              value: "info"
             - name: ENABLE_INSTANA
               value: "{{ .Values.enableInstana }}"
             - name: INSTANA_REPORTING_URL
@@ -36,6 +36,10 @@ spec:
               value: "{{ .Values.instanaEnumMinJsUrl }}"
             - name: INSTANA_KEY
               value: "{{ .Values.instanaKey }}"
+            - name: USE_REQ_TOKEN
+              value: "true"
+            - name: POLLING_FREQUENCY
+              value: "5000"
             - name: ANOMALY_GENERATOR_URL
 {{ if eq .Values.useNodePort true }}
               value: "http://qotd-usecase.{{ .Values.loadNamespace }}.svc.cluster.local:3012/services/web"
@@ -56,12 +60,10 @@ spec:
               value: "http://qotd-qrcode.{{ .Values.appNamespace }}.svc.cluster.local:9080/qotd-qrcode/qr"
             - name: BRANDING
               value: "{{ .Values.branding }}"
-{{ if eq .Values.roksCluster true }}
             - name: INSTANA_AGENT_HOST
               valueFrom:
                 fieldRef:
                   fieldPath: status.hostIP
-{{ end }}
           livenessProbe:
             httpGet:
               path: /health
