@@ -1,6 +1,7 @@
 # Quote of the Day - Version 5.1.0
 
 The Quote of the Day (QotD) application is demonstration micro-service application, designed specifically for use with IBM Watson AIOps and Instana.  It is optionally instrumented for Instana, and provides Prometheus compatible metrics.
+
 ![home page](images/home_page.png)
 
 ## Release notes
@@ -20,6 +21,7 @@ Version 5.1.0 has the ability to use TLS/SSL certificates.  While this option is
 - [X] Load generator no longer supports a UI.  Since the log generator can have multiple pods running simultaneously, any simple UI would only show the statistics of a single pod.
 
 - [X] There is a new optional environment variable on the web and anomaly generator components that allows the UI to be "branded" with a simple string (or html).  This was done to support multiple deployments to the same kubernetes cluster (albeit in separate namespaces).  For each deployment the branding string will appear at the bottom left of each screen under a horizontal rule.
+
 ![branding](images/branding.png)
 
 ### Known issues
@@ -52,9 +54,9 @@ The simplest way to install QotD on Kubernetes is with the Helm 3 chart. You can
 
 ## Architecture
 
-The QotD application is spread out over 7 services and one database, as shown in the figure below.  
+The QotD application is spread out over 8 services and one database, as shown in the figure below.  
 
-![Service dependencies overview](images/qotd_service_arch.png)
+![Service dependencies overview](images/qotd-arch.png)
 
 The arrows in the diagram indicate a dependency, or more specifically they represent a call from the one component to another.  All calls of this application are HTTP REST calls.
 
