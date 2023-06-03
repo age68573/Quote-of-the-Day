@@ -18,11 +18,11 @@ Anomalous behaviors can be any of the following.
 
 Both dependent and independent log entries can be added.  Independent log entries appear with a certain frequency, and are independent of incoming load.  Dependent log entries are written each time the endpoint they are attached to is called.  These log entries will vary with the overall load.
 
-When it comes to CPU, memory and latency, the changes are real.  For example to increase the CPU usage, the code continuously computes random numbers.  When it comes to memory consumption, large arrays are created and stuffed with integera (which not surprisingly causes a temporary increase in CPU usage).  Every business service already has a built in latency of 100ms, but this can extended with the anomaly inducer to many seconds.
+When it comes to CPU, memory and latency, the changes are real.  For example to increase the CPU usage, the code continuously computes random numbers.  When it comes to memory consumption, large arrays are created and stuffed with integers (which not surprisingly also causes a temporary increase in CPU usage).  Every business service already has a built in latency of 100ms, but this can extended with the anomaly inducer to many seconds.
 
 Other anomalies include the overriding of status code responses to services.  For example it can be specified that a specific endpoint on a service will fail with 500 error 2 our of 5 times it is called.  And when it does fail a different log message(s) are written to the log.  
 
-![QotD Service Architecture](images/qotd_service_arch.png)
+![QotD Service Architecture](images/qotd-arch.png)
 QotD Service Architecture
 
 ### Web 
