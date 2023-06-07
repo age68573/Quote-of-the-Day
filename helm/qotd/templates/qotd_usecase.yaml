@@ -504,6 +504,7 @@ spec:
   ports:
     - port: 3012
       name: http
+      nodePort: 32001
   selector:
     app: qotd-usecase
 

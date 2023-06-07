@@ -106,6 +106,7 @@ spec:
   ports:
     - port: 3000
       name: http
+      nodePort: 32000
   selector:
     app: qotd-web
 
