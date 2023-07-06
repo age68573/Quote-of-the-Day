@@ -1,6 +1,6 @@
 # Prometheus configuration
 
-As a convenience to those using or wanting to use Prometheus on OpenShift to collect QotD metrics and generate alerts, we have included the OpenShift assets for doing so in the `resources/prometheus` (thanks Ricardo) folder. For deploying such assets to your OpenShift cluster, we assume you will use an OpenShift cluster administrator userID. Otherwise, you'll need to take additional steps for monitoring and collecting QotD metrics (doing so using a **non** administrative userID is beyond the scope of this document). Also, we assume you are using OpenShift version that supports monitoring of user-defined projects (for more details see [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.6/monitoring/enabling-monitoring-for-user-defined-projects.html) -- the commands below were tested on OpenShift v4.10.18).
+As a convenience to those using or wanting to use Prometheus on OpenShift to collect QotD metrics and generate alerts, we have included the OpenShift assets for doing so in the `resources/prometheus` (thanks Ricardo) folder. For deploying such assets to your OpenShift cluster, we assume you will use an OpenShift cluster administrator userID. Otherwise, you'll need to take additional steps for monitoring and collecting QotD metrics (doing so using a **non** administrative userID is beyond the scope of this document). Also, we assume you are using OpenShift version that supports monitoring of user-defined projects (for more details see [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.12/monitoring/enabling-monitoring-for-user-defined-projects.html) -- the commands below were tested on OpenShift v4.12).
 
 1. First navigate to the `resources/prometheus` folder on your local workstation.
 
@@ -89,11 +89,11 @@ Firstly, as a pre-requisite for creating a receiver for the webhook-probe, you c
 
 ## References
 
-* [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.10/monitoring/enabling-monitoring-for-user-defined-projects.html)
-* [Creating alerting rules for user-defined projects](https://docs.openshift.com/container-platform/4.10/monitoring/managing-alerts.html#creating-alerting-rules-for-user-defined-projects_managing-alerts)
-* [Configuring and using the monitoring stack in OpenShift Container Platform](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.10/html/monitoring/configuring-the-monitoring-stack)
-* [Specifying how a service is monitored](https://docs.openshift.com/container-platform/4.10/monitoring/managing-metrics.html#specifying-how-a-service-is-monitored_managing-metrics)
-* [ServiceMonitor](https://docs.openshift.com/container-platform/4.10/rest_api/monitoring_apis/servicemonitor-monitoring-coreos-com-v1.html)
+* [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.12/monitoring/enabling-monitoring-for-user-defined-projects.html)
+* [Creating alerting rules for user-defined projects](https://docs.openshift.com/container-platform/4.12/monitoring/managing-alerts.html)
+* [Configuring and using the monitoring stack in OpenShift Container Platform](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.12/html/monitoring/configuring-the-monitoring-stack)
+* [Specifying how a service is monitored](https://docs.openshift.com/container-platform/4.12/monitoring/managing-metrics.html#specifying-how-a-service-is-monitored_managing-metrics)
+* [ServiceMonitor](https://docs.openshift.com/container-platform/4.12/rest_api/monitoring_apis/servicemonitor-monitoring-coreos-com-v1.html)
 * [How to configure Prometheus-Operator & scrape metrics from Istio 1.6](https://www.tetrate.io/blog/how-to-configure-prometheus-operator-scrape-metrics-from-istio-1-6/)
 * [PromQL / How to return 0 instead of ‘no data’](https://nklya.medium.com/promql-how-to-return-0-instead-of-no-data-9e49f7ccb80d)
-* [Applying a custom alert manager configuration](https://docs.openshift.com/container-platform/4.10/monitoring/managing-alerts.html#applying-custom-alertmanager-configuration_managing-alerts)
+* [Applying a custom alert manager configuration](https://docs.openshift.com/container-platform/4.12/monitoring/managing-alerts.html#applying-custom-alertmanager-configuration_managing-alerts)
