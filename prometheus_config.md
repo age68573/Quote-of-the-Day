@@ -43,11 +43,11 @@ As a convenience to those using or wanting to use Prometheus on OpenShift to col
 
 ## Creating the alerts receiver
 
-After executing the above steps and validating that the Prometheus alerts from QotD are visible on your Openshift console, the next step is to define a receiver for these alerts. In our case, the final receiver is the AI Manager console which will be accessible through it's configured webhook.
+After executing the above steps and validating that the Prometheus alerts from QotD are visible on your Openshift console, the next step is to define a receiver for these alerts. In our case, the final receiver is the CP4AIOps console which will be accessible through it's configured webhook.
 
 ### Creating a receiver for the webhook-site
 
-Before we connect to the webhook probe configured with AI Manager, we will test the flow of alerts to the [webhook site](https://webhook.site/) which is a free to use website that can be used to test, inspect, and automate incoming HTTP requests using an instantly generated unique URL. Before we proceed, ensure you have access to the cluster as a user with the `cluster-admin` role. You can read [this](https://github.ibm.com/AIOps-Elite-Team/Hints-Tips/blob/master/ocp-monitoring/README.md) document to learn more about configuring Alert Manager and it's webhook integration.
+Before we connect to the webhook probe configured with CP4AIOps, we will test the flow of alerts to the [webhook site](https://webhook.site/) which is a free to use website that can be used to test, inspect, and automate incoming HTTP requests using an instantly generated unique URL. Before we proceed, ensure you have access to the cluster as a user with the `cluster-admin` role. You can read [this](https://github.ibm.com/AIOps-Elite-Team/Hints-Tips/blob/master/ocp-monitoring/README.md) document to learn more about configuring Alert Manager and it's webhook integration.
 
 1. Firstly, to find your webhook URL to which you will be sending alerts to, go to the [webhook site](https://webhook.site/) and copy your unique URL. Define the `WEBHOOK_ROUTE` environment varible with the unique URL you copied from the webhook-site.
 
@@ -79,11 +79,11 @@ Before we connect to the webhook probe configured with AI Manager, we will test 
 
     ![webhook-site](./images/webhook-site.png "webhook-site")
 
-Once you have confirmed that the alerts are visible on the webhook-site, you can proceed to create another receiver and this time, to connect to the webhook probe that is configured with AI Manager.
+Once you have confirmed that the alerts are visible on the webhook-site, you can proceed to create another receiver and this time, to connect to the webhook probe that is configured with CP4AIOps.
 
 ### Creating a receiver for the webhook probe configured with CP4AIOps
 
-Firstly, as a pre-requisite for creating a receiver for the webhook-probe, you can follow the steps [here](<https://pages.github.ibm.com/up-and-running/watson-aiops/4.1 PoC Cookbooks/Generic-Webhook-Probe-Setup/>) to setup the generic webhook probe instance that is configured with AI Manager. Make sure you execute the optional steps in the document to configure the webhook probe for accepting Prometheus alerts. After creating the webhook-probe instance, follow the steps in [Creating a receiver for the webhook-site](#creating-a-receiver-for-the-webhook-site) section, but in the first step, initialize the `WEBHOOK_ROUTE` environment variable with your generic webhook probe route URL.
+Firstly, as a pre-requisite for creating a receiver for the webhook-probe, you can follow the steps [here](<https://pages.github.ibm.com/up-and-running/watson-aiops/4.1 PoC Cookbooks/Generic-Webhook-Probe-Setup/>) to setup the generic webhook probe instance that is configured with CP4AIOps. Make sure you execute the optional steps in the document to configure the webhook probe for accepting Prometheus alerts. After creating the webhook-probe instance, follow the steps in [Creating a receiver for the webhook-site](#creating-a-receiver-for-the-webhook-site) section, but in the first step, initialize the `WEBHOOK_ROUTE` environment variable with your generic webhook probe route URL.
 
 **Congratulations! You have successfully created the webhook probe receiver.**
 
