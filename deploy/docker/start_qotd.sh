@@ -100,7 +100,7 @@ docker run -d --name=qotd-web \
     -e AUTHOR_SVC="http://$HOSTNAME:3002" \
     -e RATING_SVC="http://$HOSTNAME:3004" \
     -e PDF_SVC="http://$HOSTNAME:3005" \
-    -e ENGRAVING_SVC="$HOSTNAME:3006" \
+    -e ENGRAVING_SVC="http://$HOSTNAME:3006" \
     -e QRCODE_SVC="http://$HOSTNAME:9080/qotd-qrcode/qr" \
     -e BRANDING="Quote of the Day" \
     -p 3000:3000 \
