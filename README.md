@@ -48,6 +48,8 @@ The simplest way to install QotD on Kubernetes is with the Helm 3 chart. You can
 
 [Helm3 Deployment](helm_deployment.md)
 
+[Docker Deployment](docker_deployment.md)
+
 [Manual Deployment](manual_deployment.md)
 
 [Prometheus Configuration](prometheus_config.md)
