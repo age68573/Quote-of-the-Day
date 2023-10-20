@@ -27,11 +27,15 @@ receivers:
 route:
   receiver: Default
   repeat_interval: 40s
+  group_wait: 30s
+  group_interval: 40s
+  group_by:
+    - alertname
   routes:
     - receiver: webhook-integration
       match:
         namespace: qotd
-  group_by:
-    - alertname
-  group_wait: 30s
-  group_interval: 40s
+
+
+
+

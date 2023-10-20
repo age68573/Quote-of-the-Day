@@ -2,7 +2,12 @@
 
 As a convenience to those using or wanting to use Prometheus on OpenShift to collect QotD metrics and generate alerts, we have included the OpenShift assets for doing so in the `resources/prometheus` (thanks Ricardo) folder. For deploying such assets to your OpenShift cluster, we assume you will use an OpenShift cluster administrator userID. Otherwise, you'll need to take additional steps for monitoring and collecting QotD metrics (doing so using a **non** administrative userID is beyond the scope of this document). Also, we assume you are using OpenShift version that supports monitoring of user-defined projects (for more details see [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.12/monitoring/enabling-monitoring-for-user-defined-projects.html) -- the commands below were tested on OpenShift v4.12).
 
-1. First navigate to the `resources/prometheus` folder on your local workstation.
+1. First git clone the repository to your local workstation 
+    ```
+    git clone https://gitlab.com/quote-of-the-day/quote-of-the-day.git
+    ```
+
+1. Navigate to the `resources/prometheus` folder.
 
 1. Using the OpenShift CLI, create the `cluster-monitoring-config` `ConfigMap` object in the `openshift-monitoring` project:
 
@@ -47,7 +52,7 @@ After executing the above steps and validating that the Prometheus alerts from Q
 
 ### Creating a receiver for the webhook-site
 
-Before we connect to the webhook probe configured with CP4AIOps, we will test the flow of alerts to the [webhook site](https://webhook.site/) which is a free to use website that can be used to test, inspect, and automate incoming HTTP requests using an instantly generated unique URL. Before we proceed, ensure you have access to the cluster as a user with the `cluster-admin` role. You can read [this](https://github.ibm.com/AIOps-Elite-Team/Hints-Tips/blob/master/ocp-monitoring/README.md) document to learn more about configuring Alert Manager and it's webhook integration.
+Before we connect to the "[Generic Webhook connection](https://www.ibm.com/docs/en/cloud-paks/cloud-pak-aiops/4.2.0?topic=connections-generic-webhook)" configured in CP4AIOps, we will test the flow of alerts to the [webhook site](https://webhook.site/) which is a free to use website that can be used to test, inspect, and automate incoming HTTP requests using an instantly generated unique URL. Before we proceed, ensure you have access to the cluster as a user with the `cluster-admin` role. You can read [this](https://github.ibm.com/AIOps-Elite-Team/Hints-Tips/blob/master/ocp-monitoring/README.md) document to learn more about configuring Alert Manager and it's webhook integration.
 
 1. Firstly, to find your webhook URL to which you will be sending alerts to, go to the [webhook site](https://webhook.site/) and copy your unique URL. Define the `WEBHOOK_ROUTE` environment varible with the unique URL you copied from the webhook-site.
 
@@ -79,11 +84,19 @@ Before we connect to the webhook probe configured with CP4AIOps, we will test th
 
     ![webhook-site](./images/webhook-site.png "webhook-site")
 
-Once you have confirmed that the alerts are visible on the webhook-site, you can proceed to create another receiver and this time, to connect to the webhook probe that is configured with CP4AIOps.
+Once you have confirmed that the alerts are visible on the webhook-site, you can proceed to create another receiver and this time, to forward alerts to the CP4AIOps.
 
-### Creating a receiver for the webhook probe configured with CP4AIOps
+### Creating a receiver for the Generic Webhook connection configured in CP4AIOps
 
-Firstly, as a pre-requisite for creating a receiver for the webhook-probe, you can follow the steps [here](<https://pages.github.ibm.com/up-and-running/watson-aiops/4.1 PoC Cookbooks/Generic-Webhook-Probe-Setup/>) to setup the generic webhook probe instance that is configured with CP4AIOps. Make sure you execute the optional steps in the document to configure the webhook probe for accepting Prometheus alerts. After creating the webhook-probe instance, follow the steps in [Creating a receiver for the webhook-site](#creating-a-receiver-for-the-webhook-site) section, but in the first step, initialize the `WEBHOOK_ROUTE` environment variable with your generic webhook probe route URL.
+Firstly, as a pre-requisite for creating a receiver for the CP4AIOps you need to deploy and configure CP4AIOps Generic Webhook connection by following the steps [here](<https://www.ibm.com/docs/en/cloud-paks/cloud-pak-aiops/4.2.0?topic=connections-generic-webhook>). During Configuration of Generic Webhook, load `Prometheus AlertManager` sample mapping.
+
+After Generic Webhook configuration is completed, a `Webhook route` URL is provided as shown on the picture and should look similar to: 
+
+```https://whconn-3e39389c-b2fb-49a9-85be-03abfe35fe0d-cp4waiops.apps.holds.cp.fyre.ibm.com/webhook-connector/1xb5weym7f4h```
+
+![cp4aiops_generic_webhook](./images/cp4aiops-gen-webhook.png "cp4aiops_generic_webhook")
+
+You will need that URL for [Creating a receiver for the webhook-site](#creating-a-receiver-for-the-webhook-site) section, but in the first step, initialize the `WEBHOOK_ROUTE` environment variable with your generic webhook probe route URL.
 
 **Congratulations! You have successfully created the webhook probe receiver.**
 
