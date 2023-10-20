@@ -14,8 +14,6 @@ spec:
         severity: Critical
       annotations:
         summary: Rating service response time over past minute is significantly high (> 1.0s)
-        nodeName: qotd-rating
-        alertGroup: qotd-latency
         expiryTime: "300"
     - alert: RatingVeryHighCPUUsage
       expr: rate(process_cpu_seconds_total{container="qotd-rating"}[1m]) > 0.020
@@ -24,8 +22,6 @@ spec:
         severity: Critical
       annotations:
         summary: Rating service CPU usage very high
-        nodeName: qotd-rating
-        alertGroup: qotd-cpu
         expiryTime: "300"
     - alert: RatingVeryHighMemoryUsage
       expr: nodejs_heap_size_used_bytes{container="qotd-rating"} > 60000000
@@ -34,8 +30,6 @@ spec:
         severity: Critical
       annotations:
         summary: Rating service Mem usage very high
-        nodeName: qotd-rating
-        alertGroup: qotd-memory
         expiryTime: "300"
     - alert: RatingServiceDown
       expr: (up{container="qotd-rating"} OR on() vector(0)) != 1
@@ -44,8 +38,6 @@ spec:
         severity: Critical
       annotations:
         summary: Rating service down.
-        nodeName: qotd-rating
-        alertGroup: qotd-service
         expiryTime: "300"
     - alert: RatingResponse5xxTooHigh
       expr: sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="5XX"}[1m])) / sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 0.3
@@ -54,8 +46,6 @@ spec:
         severity: Critical
       annotations:
         summary: Rating service reponds with 5xx status far more than expected.
-        nodeName: "qotd-rating GET /ratings/#val"
-        alertGroup: http-status
         expiryTime: "300"
     - alert: RatingResponse4xxTooHigh
       expr: sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="4XX"}[1m])) / sum(rate(http_requests_total{container="qotd-rating",method="GET",route="/ratings/#val",status="2XX"}[1m])) > 0.3
@@ -64,6 +54,4 @@ spec:
         severity: Critical
       annotations:
         summary: Rating service reponds with 4xx status far more than expected.
-        nodeName: qotd-rating
-        alertGroup: http-status
         expiryTime: "300"
