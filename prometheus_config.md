@@ -1,6 +1,6 @@
 # Prometheus configuration
 
-As a convenience to those using or wanting to use Prometheus on OpenShift to collect QotD metrics and generate alerts, we have included the OpenShift assets for doing so in the `resources/prometheus` (thanks Ricardo) folder. For deploying such assets to your OpenShift cluster, we assume you will use an OpenShift cluster administrator userID. Otherwise, you'll need to take additional steps for monitoring and collecting QotD metrics (doing so using a **non** administrative userID is beyond the scope of this document). Also, we assume you are using OpenShift version that supports monitoring of user-defined projects (for more details see [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.12/monitoring/enabling-monitoring-for-user-defined-projects.html) -- the commands below were tested on OpenShift v4.12).
+As a convenience to those using or wanting to use Prometheus on OpenShift to collect QotD metrics and generate alerts, we have included the OpenShift assets for doing so in the `resources/prometheus` (thanks Ricardo) folder. For deploying such assets to your OpenShift cluster, we assume you will use an OpenShift cluster administrator userID. Otherwise, you'll need to take additional steps for monitoring and collecting QotD metrics (doing so using a **non** administrative userID is beyond the scope of this document). Also, we assume you are using OpenShift version that supports monitoring of user-defined projects (for more details see [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.14/monitoring/enabling-monitoring-for-user-defined-projects.html) -- the commands below were tested on OpenShift v4.14).
 
 1. First clone the repository to your local workstation.
 
@@ -53,7 +53,7 @@ After executing the above steps and validating that the Prometheus alerts from Q
 
 ### Creating a receiver for the webhook-site
 
-Before we connect to the "[Generic Webhook connection](https://www.ibm.com/docs/en/cloud-paks/cloud-pak-aiops/4.2.0?topic=connections-generic-webhook)" configured in CP4AIOps, let's test the flow of alerts using the [webhook site](https://webhook.site/), which is an excellent free tool to test, inspect, and automate incoming HTTP requests using an instantly generated unique URL. Before we proceed, ensure you have access to the cluster as a user with the `cluster-admin` role. You can read [this](https://github.ibm.com/AIOps-Elite-Team/Hints-Tips/blob/master/ocp-monitoring/README.md) document to learn more about configuring Alertmanager and it's webhook integration.
+Before we connect to the "[Generic Webhook connection](https://www.ibm.com/docs/en/cloud-paks/cloud-pak-aiops/4.3.0?topic=connections-generic-webhook)" configured in CP4AIOps, let's test the flow of alerts using the [webhook site](https://webhook.site/), which is an excellent free tool to test, inspect, and automate incoming HTTP requests using an instantly generated unique URL. Before we proceed, ensure you have access to the cluster as a user with the `cluster-admin` role. You can read [this](https://github.ibm.com/AIOps-Elite-Team/Hints-Tips/blob/master/ocp-monitoring/README.md) document to learn more about configuring Alertmanager and it's webhook integration.
 
 1. Firstly, to find your webhook URL to which you will be sending alerts to, go to the [webhook site](https://webhook.site/) and copy your unique URL. Define the `WEBHOOK_ROUTE` environment varible with the unique URL you copied from the webhook-site.
 
@@ -89,7 +89,7 @@ Once you have confirmed that the alerts are visible on the webhook-site, you can
 
 ### Creating a receiver for the Generic Webhook connection configured in CP4AIOps
 
-Firstly, as a pre-requisite for creating a receiver for the CP4AIOps you need to deploy and configure CP4AIOps Generic Webhook connection by following the steps [here](<https://www.ibm.com/docs/en/cloud-paks/cloud-pak-aiops/4.2.0?topic=connections-generic-webhook>). During Configuration of Generic Webhook, load `Prometheus AlertManager` sample mapping.
+Firstly, as a pre-requisite for creating a receiver for the CP4AIOps you need to deploy and configure CP4AIOps Generic Webhook connection by following the steps [here](<https://www.ibm.com/docs/en/cloud-paks/cloud-pak-aiops/4.3.0?topic=connections-generic-webhook>). During Configuration of Generic Webhook, load `Prometheus AlertManager` sample mapping.
 
 After Generic Webhook configuration is completed, a `Webhook route` URL is provided as shown on the picture and should look similar to: 
 
@@ -105,11 +105,11 @@ You will need that URL for [Creating a receiver for the webhook-site](#creating-
 
 ## References
 
-* [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.12/monitoring/enabling-monitoring-for-user-defined-projects.html)
-* [Creating alerting rules for user-defined projects](https://docs.openshift.com/container-platform/4.12/monitoring/managing-alerts.html)
-* [Configuring and using the monitoring stack in OpenShift Container Platform](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.12/html/monitoring/configuring-the-monitoring-stack)
-* [Specifying how a service is monitored](https://docs.openshift.com/container-platform/4.12/monitoring/managing-metrics.html#specifying-how-a-service-is-monitored_managing-metrics)
-* [ServiceMonitor](https://docs.openshift.com/container-platform/4.12/rest_api/monitoring_apis/servicemonitor-monitoring-coreos-com-v1.html)
+* [Enabling monitoring for user-defined projects](https://docs.openshift.com/container-platform/4.14/monitoring/enabling-monitoring-for-user-defined-projects.html)
+* [Creating alerting rules for user-defined projects](https://docs.openshift.com/container-platform/4.14/monitoring/managing-alerts.html)
+* [Configuring and using the monitoring stack in OpenShift Container Platform](https://access.redhat.com/documentation/en-us/openshift_container_platform/4.14/html/monitoring/configuring-the-monitoring-stack)
+* [Specifying how a service is monitored](https://docs.openshift.com/container-platform/4.14/monitoring/managing-metrics.html#specifying-how-a-service-is-monitored_managing-metrics)
+* [ServiceMonitor](https://docs.openshift.com/container-platform/4.14/rest_api/monitoring_apis/servicemonitor-monitoring-coreos-com-v1.html)
 * [How to configure Prometheus-Operator & scrape metrics from Istio 1.6](https://www.tetrate.io/blog/how-to-configure-prometheus-operator-scrape-metrics-from-istio-1-6/)
 * [PromQL / How to return 0 instead of ‘no data’](https://nklya.medium.com/promql-how-to-return-0-instead-of-no-data-9e49f7ccb80d)
-* [Applying a custom alert manager configuration](https://docs.openshift.com/container-platform/4.12/monitoring/managing-alerts.html#applying-custom-alertmanager-configuration_managing-alerts)
+* [Applying a custom alert manager configuration](https://docs.openshift.com/container-platform/4.14/monitoring/managing-alerts.html#applying-custom-alertmanager-configuration_managing-alerts)
